@@ -38,10 +38,35 @@
   const dialogueTextEl = document.getElementById("dialogue-text");
   const btnDialogueSkip = document.getElementById("btn-dialogue-skip");
 
+  const overlayCharacter = document.getElementById("overlay-character");
   const overlayTitle = document.getElementById("overlay-title");
   const overlayPause = document.getElementById("overlay-pause");
   const overlayStageClear = document.getElementById("overlay-stageclear");
   const overlayGameOver = document.getElementById("overlay-gameover");
+
+  const charHeroStageEl = document.getElementById("char-hero-stage");
+  const charPoseBadgeEl = document.getElementById("char-pose-badge");
+  const charHpBadgeEl = document.getElementById("char-hp-badge");
+  const charFullbodyImg = document.getElementById("char-fullbody-img");
+  const charShieldFxEl = document.getElementById("char-shield-fx");
+  const charWeaponCardEl = document.getElementById("char-weapon-card");
+  const charWeaponIconEl = document.getElementById("char-weapon-icon");
+  const charWeaponNameEl = document.getElementById("char-weapon-name");
+  const charWeaponPerkEl = document.getElementById("char-weapon-perk");
+  const charNameEl = document.getElementById("char-name");
+  const charRoleEl = document.getElementById("char-role");
+  const charBioEl = document.getElementById("char-bio");
+  const charStatsGridEl = document.getElementById("char-stats-grid");
+  const charSkillsListEl = document.getElementById("char-skills-list");
+  const charRosterStripEl = document.getElementById("char-roster-strip");
+  const btnCharToStages = document.getElementById("btn-char-to-stages");
+  const btnCharPlay = document.getElementById("btn-char-play");
+  const tabCharFighters = document.getElementById("tab-char-fighters");
+  const tabCharStages = document.getElementById("tab-char-stages");
+  const tabStagesFighters = document.getElementById("tab-stages-fighters");
+  const tabStagesChapters = document.getElementById("tab-stages-chapters");
+  const btnOpenCharScreen = document.getElementById("btn-open-char-screen");
+  const btnFightersPause = document.getElementById("btn-fighters-pause");
 
   const fighterGridEl = document.getElementById("fighter-grid");
   const fighterActiveLabelEl = document.getElementById("fighter-active-label");
@@ -98,12 +123,25 @@
   // --------------------------------------------------------------------------
   // Playable Ninja Roster: M.Wilder & Valeena
   // --------------------------------------------------------------------------
+  const SKILL_ICONS = {
+    slash: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 4.5L9.5 14.5M14.5 19.5L4.5 9.5M20 4l-6 1-8 8 4 4 8-8 2-5z"/></svg>`,
+    ranged: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2zm0 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg>`,
+    dash: `<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="13.5,2 4.5,13.5 11.2,13.5 9.8,22 19.5,10.2 12.8,10.2"/></svg>`,
+    block: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5L4.5 5.8v5.5c0 4.9 3.2 9.2 7.5 10.5 4.3-1.3 7.5-5.6 7.5-10.5V5.8L12 2.5z"/><path d="M12 6.5v11"/></svg>`,
+    special: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.8 3.2 5 5.7 5 9a5 5 0 1 1-10 0c0-2 1-4.1 2.4-6 .4 1.6 1.2 2.5 2.1 2.8-.2-2 .1-3.9.5-5.8z"/></svg>`,
+  };
+
   const FIGHTERS = [
     {
       index: 0,
       id: "shadow_suit",
       name: "M.Wilder",
+      role: "Precision Striker",
+      bio: "Urban shinobi in an armored black shadow suit. Excels at high-speed rooftop mobility, razor-clean iaido chains, and counter-parries.",
       weapon: "Katana & Shuriken",
+      weaponName: "Shadow Katana & 4-Point Shuriken",
+      weaponPerk: "Fast recovery frames, 405 top speed & lethal Shadow Cut dash.",
+      weaponSvg: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M27 5L11 21"/><path d="M27 5l-5 1-11 11 4 4 11-11 1-5z" fill="rgba(86,232,255,0.22)"/><path d="M9 19l4 4M5 27l5-5"/><path d="M23 20l1.4 3.6L28 25l-3.6 1.4L23 30l-1.4-3.6L18 25l3.6-1.4L23 20z" fill="currentColor" stroke="none"/></svg>`,
       trait: "100 HP • Fast Precision",
       activeLabel: "M.WILDER • KATANA",
       comboTipHtml: "<strong>Combos:</strong> 3x Katana Chain &bull; Tap Block to Perfect Parry &bull; Shadow Dash Cut",
@@ -125,12 +163,64 @@
       dashCallout: "SHADOW CUT!",
       dashColor: "#56e8ff",
       afterimageTint: "shadow",
+      stats: [
+        { label: "Health", value: "100", pct: 86 },
+        { label: "Speed", value: "96", pct: 96 },
+        { label: "Combo", value: "84", pct: 84 },
+      ],
+      skills: [
+        {
+          name: "Iaido 3-Hit Katana Chain",
+          kind: "slash",
+          input: "Slash ×3",
+          tag: "22–38 DMG",
+          isDmg: true,
+          pose: "slash1",
+          poseLabel: "SHADOW FINISHER",
+          desc: "Rapid 3-strike blade combo ending in a heavy Shadow Finisher that restores Chi and slices enemy kunai.",
+        },
+        {
+          name: "Steel Shuriken Throw",
+          kind: "ranged",
+          input: "Star / K",
+          tag: "16 CHI",
+          isDmg: false,
+          pose: "throw",
+          poseLabel: "STEEL SHURIKEN",
+          desc: "Hurls a high-velocity 4-point throwing star (24 dmg) to pick off distant Syndicate snipers.",
+        },
+        {
+          name: "Shadow Dash Cut",
+          kind: "dash",
+          input: "Dash / Shift",
+          tag: "28 CHI",
+          isDmg: false,
+          pose: "dash",
+          poseLabel: "SHADOW CUT!",
+          desc: "Invincible phantom dash leaving cyan afterimages while slicing straight through enemies for 34 dmg.",
+        },
+        {
+          name: "Katana Guard & Perfect Parry",
+          kind: "block",
+          input: "Block / E",
+          tag: "PARRY",
+          isDmg: false,
+          pose: "block",
+          poseLabel: "PERFECT PARRY",
+          desc: "Raises a cyan guard barrier blocking attacks. Tap on impact to stun melee foes & reflect kunai (52 dmg).",
+        },
+      ],
     },
     {
       index: 1,
       id: "crimson_fan",
       name: "Valeena",
+      role: "Combo Brawler",
+      bio: "Fearless crimson kunoichi armed with bladed war fans. Dominates crowds with 5-hit vortex chains, aerial juggles, and blazing shockwaves.",
       weapon: "Blossom War Fan",
+      weaponName: "Crimson Blossom War Fan",
+      weaponPerk: "+15 HP, wider melee reach, piercing fans & 5-hit flame combos.",
+      weaponSvg: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 25L5 11A16 16 0 0 1 27 11L16 25z" fill="rgba(255,93,85,0.34)"/><path d="M16 25V7M16 25L10.5 8.8M16 25L21.5 8.8"/><circle cx="16" cy="26" r="2.2" fill="currentColor" stroke="none"/></svg>`,
       trait: "115 HP • 5-Hit Fan Combos",
       activeLabel: "VALEENA • 5-HIT COMBOS",
       comboTipHtml: "<strong>Valeena Combos:</strong> 5x Tempest &bull; Dash&rarr;Slash Uppercut &bull; Air 3x Meteor Dive &bull; Tap Block to Parry",
@@ -152,6 +242,63 @@
       dashCallout: "BLAZE CUT!",
       dashColor: "#ff5d55",
       afterimageTint: "crimson",
+      stats: [
+        { label: "Health", value: "115", pct: 100 },
+        { label: "Speed", value: "90", pct: 90 },
+        { label: "Combo", value: "99", pct: 99 },
+      ],
+      skills: [
+        {
+          name: "5-Hit Blossom Tempest",
+          kind: "slash",
+          input: "Slash ×5",
+          tag: "52 DMG",
+          isDmg: true,
+          pose: "slash1",
+          poseLabel: "CRIMSON TEMPEST!",
+          desc: "Sweep → Lift → Twin X-Flurry → 360° Cyclone Spin → 52 dmg Tempest finisher launching a piercing Flame Wave.",
+        },
+        {
+          name: "Phoenix Uppercut",
+          kind: "special",
+          input: "Dash → Slash",
+          tag: "46 DMG",
+          isDmg: true,
+          pose: "slash2",
+          poseLabel: "PHOENIX UPPERCUT!",
+          desc: "Cancels Blaze Dash straight into a rising flame spiral that launches enemies skyward for air juggles.",
+        },
+        {
+          name: "Air 3x & Meteor Slam",
+          kind: "dash",
+          input: "Air Slash ×3",
+          tag: "44 AoE",
+          isDmg: true,
+          pose: "dash",
+          poseLabel: "METEOR SLAM!",
+          desc: "Sky Fan Sweep → 360° Blossom Whirlwind → blazing Meteor Dive that erupts into twin ground flame waves.",
+        },
+        {
+          name: "Piercing Fan & 3x Volley",
+          kind: "ranged",
+          input: "Slash → Fan",
+          tag: "18 CHI",
+          isDmg: false,
+          pose: "throw",
+          poseLabel: "BLOSSOM VOLLEY!",
+          desc: "Throws a piercing crimson War Fan (28 dmg), or cancel any slash to unleash a 3-fan spread volley.",
+        },
+        {
+          name: "Crimson Guard & Perfect Parry",
+          kind: "block",
+          input: "Block / E",
+          tag: "PARRY",
+          isDmg: false,
+          pose: "block",
+          poseLabel: "PERFECT PARRY",
+          desc: "Raises a crimson-gold fan barrier blocking strikes. Tap on impact to stun attackers & reflect kunai.",
+        },
+      ],
     },
   ];
 
@@ -945,6 +1092,143 @@
     }
   }
 
+  let activePreviewSkillIdx = -1;
+
+  function applyShowcasePose(pose, label, animatePop = false) {
+    if (!charFullbodyImg) return;
+    const f = currentFighter;
+    const isBlock = pose === "block";
+    const spritePose = isBlock ? "idle" : pose || "idle";
+    charFullbodyImg.src = getAssetUrl(`${f.spritePrefix}_${spritePose}`);
+    charFullbodyImg.alt = `${f.name} — ${label || "Ready Stance"}`;
+    if (charPoseBadgeEl) charPoseBadgeEl.textContent = label || "READY STANCE";
+    if (charShieldFxEl) charShieldFxEl.classList.toggle("visible", isBlock);
+
+    if (animatePop) {
+      charFullbodyImg.classList.remove("pose-pop");
+      void charFullbodyImg.offsetWidth;
+      charFullbodyImg.classList.add("pose-pop");
+    } else {
+      charFullbodyImg.classList.remove("pose-pop");
+    }
+  }
+
+  function renderCharacterScreen() {
+    const f = currentFighter;
+    const isCrimson = f.id === "crimson_fan";
+    activePreviewSkillIdx = -1;
+
+    if (charHeroStageEl) charHeroStageEl.classList.toggle("theme-crimson", isCrimson);
+    if (charWeaponCardEl) charWeaponCardEl.classList.toggle("theme-crimson", isCrimson);
+    if (charHpBadgeEl) charHpBadgeEl.textContent = `${f.maxHp} HP`;
+    applyShowcasePose("idle", "READY STANCE", false);
+
+    if (charWeaponIconEl) charWeaponIconEl.innerHTML = f.weaponSvg || "";
+    if (charWeaponNameEl) charWeaponNameEl.textContent = f.weaponName || f.weapon;
+    if (charWeaponPerkEl) charWeaponPerkEl.textContent = f.weaponPerk || f.trait;
+
+    if (charNameEl) charNameEl.textContent = f.name;
+    if (charRoleEl) {
+      charRoleEl.textContent = f.role || f.weapon;
+      charRoleEl.classList.toggle("theme-crimson", isCrimson);
+    }
+    if (charBioEl) charBioEl.textContent = f.bio || "";
+
+    if (charStatsGridEl && f.stats) {
+      charStatsGridEl.innerHTML = f.stats
+        .map(
+          (st) => `
+          <div class="char-stat-item">
+            <div class="char-stat-top">
+              <span>${st.label}</span>
+              <strong>${st.value}</strong>
+            </div>
+            <div class="char-stat-track">
+              <div class="char-stat-fill${isCrimson ? " fill-crimson" : ""}" style="width: ${st.pct}%"></div>
+            </div>
+          </div>`
+        )
+        .join("");
+    }
+
+    if (charSkillsListEl && f.skills) {
+      charSkillsListEl.innerHTML = "";
+      f.skills.forEach((sk, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `char-skill-card${isCrimson ? " theme-crimson" : ""}`;
+        btn.setAttribute("role", "listitem");
+        btn.dataset.skillIndex = String(idx);
+        btn.innerHTML = `
+          <div class="char-skill-icon kind-${sk.kind}">${SKILL_ICONS[sk.kind] || SKILL_ICONS.slash}</div>
+          <div class="char-skill-body">
+            <div class="char-skill-top">
+              <span class="char-skill-name">${sk.name}</span>
+              <span class="char-skill-tags">
+                <span class="skill-input-tag">${sk.input}</span>
+                <span class="skill-cost-tag${sk.isDmg ? " cost-dmg" : ""}">${sk.tag}</span>
+              </span>
+            </div>
+            <div class="char-skill-desc">${sk.desc}</div>
+          </div>
+        `;
+        btn.addEventListener("click", () => {
+          SFX.ensure();
+          const alreadyActive = activePreviewSkillIdx === idx;
+          charSkillsListEl.querySelectorAll(".char-skill-card").forEach((el) => el.classList.remove("active"));
+          if (alreadyActive) {
+            activePreviewSkillIdx = -1;
+            applyShowcasePose("idle", "READY STANCE", true);
+            SFX.blip();
+          } else {
+            activePreviewSkillIdx = idx;
+            btn.classList.add("active");
+            applyShowcasePose(sk.pose, sk.poseLabel, true);
+            if (sk.kind === "block") SFX.block();
+            else if (sk.kind === "dash") SFX.dash();
+            else if (sk.kind === "ranged") SFX.shuriken();
+            else SFX.slash(idx + 1);
+          }
+        });
+        charSkillsListEl.appendChild(btn);
+      });
+    }
+
+    if (charRosterStripEl) {
+      charRosterStripEl.innerHTML = "";
+      FIGHTERS.forEach((fighter, idx) => {
+        const isSelected = idx === selectedFighterIndex;
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = `fighter-card ${fighter.cardClass}${isSelected ? " selected" : ""}`;
+        card.setAttribute("role", "radio");
+        card.setAttribute("aria-checked", String(isSelected));
+        card.dataset.fighterId = fighter.id;
+        card.innerHTML = `
+          <div class="fighter-thumb">
+            <img src="${getAssetUrl(fighter.portraitKey)}" alt="${fighter.name}" />
+          </div>
+          <div class="fighter-meta">
+            <div class="fighter-name">${fighter.name}</div>
+            <div class="fighter-weapon">${fighter.weapon}</div>
+            <div class="fighter-trait">${fighter.trait}</div>
+          </div>
+        `;
+        card.addEventListener("click", () => {
+          SFX.ensure();
+          SFX.blip();
+          selectFighter(idx);
+        });
+        charRosterStripEl.appendChild(card);
+      });
+    }
+
+    const activeSt = STAGES[selectedStageIndex];
+    if (btnCharPlay && activeSt) {
+      btnCharPlay.textContent = `Play Ch ${activeSt.num} • ${f.name}`;
+    }
+  }
+
   function selectFighter(idx) {
     selectedFighterIndex = Math.max(0, Math.min(FIGHTERS.length - 1, idx));
     currentFighter = FIGHTERS[selectedFighterIndex];
@@ -954,6 +1238,7 @@
     applyFighterChrome();
     if (mode === "title") state = createFreshState(currentStage, currentFighter);
     renderFighterSelector();
+    renderCharacterScreen();
   }
 
   function renderFighterSelector() {
@@ -1001,6 +1286,7 @@
 
     const activeSt = STAGES[selectedStageIndex];
     btnStart.textContent = `Start Chapter ${activeSt.num}: ${activeSt.name}`;
+    if (btnCharPlay) btnCharPlay.textContent = `Play Ch ${activeSt.num} • ${currentFighter.name}`;
 
     stageGridEl.innerHTML = "";
     STAGES.forEach((st, idx) => {
@@ -4196,6 +4482,7 @@
     applyFighterChrome();
     state = createFreshState(currentStage, currentFighter);
 
+    if (overlayCharacter) overlayCharacter.classList.add("hidden");
     overlayTitle.classList.add("hidden");
     overlayPause.classList.add("hidden");
     overlayStageClear.classList.add("hidden");
@@ -4219,6 +4506,23 @@
     }
   }
 
+  function openCharacterSelect() {
+    mode = "title";
+    bossHudEl.classList.remove("visible");
+    waveBannerEl.classList.remove("show");
+    goIndicatorEl.classList.remove("visible");
+    dialogueOverlay.classList.add("hidden");
+    overlayPause.classList.add("hidden");
+    overlayStageClear.classList.add("hidden");
+    overlayGameOver.classList.add("hidden");
+    overlayTitle.classList.add("hidden");
+    if (overlayCharacter) overlayCharacter.classList.remove("hidden");
+    state = createFreshState(STAGES[selectedStageIndex], currentFighter);
+    renderFighterSelector();
+    renderStageSelector();
+    renderCharacterScreen();
+  }
+
   function openStageSelect() {
     mode = "title";
     bossHudEl.classList.remove("visible");
@@ -4228,6 +4532,7 @@
     overlayPause.classList.add("hidden");
     overlayStageClear.classList.add("hidden");
     overlayGameOver.classList.add("hidden");
+    if (overlayCharacter) overlayCharacter.classList.add("hidden");
     overlayTitle.classList.remove("hidden");
     state = createFreshState(STAGES[selectedStageIndex], currentFighter);
     renderFighterSelector();
@@ -4313,10 +4618,24 @@
         if (mode === "playing" || mode === "paused") togglePause();
         return;
       }
-      if (mode === "title" && (e.code === "Enter" || e.code === "Space")) {
-        e.preventDefault();
-        startStage(selectedStageIndex);
-        return;
+      if (mode === "title") {
+        if (overlayCharacter && !overlayCharacter.classList.contains("hidden")) {
+          if (e.code === "ArrowLeft" || e.code === "KeyA") {
+            e.preventDefault();
+            selectFighter((selectedFighterIndex + FIGHTERS.length - 1) % FIGHTERS.length);
+            return;
+          }
+          if (e.code === "ArrowRight" || e.code === "KeyD") {
+            e.preventDefault();
+            selectFighter((selectedFighterIndex + 1) % FIGHTERS.length);
+            return;
+          }
+        }
+        if (e.code === "Enter" || e.code === "Space") {
+          e.preventDefault();
+          startStage(selectedStageIndex);
+          return;
+        }
       }
       if (mode === "stageclear" && (e.code === "Enter" || e.code === "Space")) {
         e.preventDefault();
@@ -4533,6 +4852,15 @@
   // Bootstrap
   // --------------------------------------------------------------------------
   btnStart.addEventListener("click", () => startStage(selectedStageIndex));
+  if (btnCharPlay) btnCharPlay.addEventListener("click", () => startStage(selectedStageIndex));
+  if (btnCharToStages) btnCharToStages.addEventListener("click", () => { SFX.ensure(); SFX.blip(); openStageSelect(); });
+  if (tabCharStages) tabCharStages.addEventListener("click", () => { SFX.ensure(); SFX.blip(); openStageSelect(); });
+  if (tabStagesFighters) tabStagesFighters.addEventListener("click", () => { SFX.ensure(); SFX.blip(); openCharacterSelect(); });
+  if (btnOpenCharScreen) btnOpenCharScreen.addEventListener("click", () => { SFX.ensure(); SFX.blip(); openCharacterSelect(); });
+  if (btnFightersPause) btnFightersPause.addEventListener("click", () => { SFX.ensure(); SFX.blip(); openCharacterSelect(); });
+  if (tabCharFighters) tabCharFighters.addEventListener("click", () => openCharacterSelect());
+  if (tabStagesChapters) tabStagesChapters.addEventListener("click", () => openStageSelect());
+
   btnRetry.addEventListener("click", () => startStage(selectedStageIndex));
   btnResume.addEventListener("click", togglePause);
   btnRestartPause.addEventListener("click", () => startStage(selectedStageIndex));
@@ -4573,6 +4901,7 @@
   state = createFreshState(STAGES[0], currentFighter);
   renderFighterSelector();
   renderStageSelector();
+  renderCharacterScreen();
   handleResize();
   setupKeyboard();
   setupTouchControls();

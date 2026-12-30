@@ -183,20 +183,101 @@
       <span><kbd>L</kbd>/<kbd>Shift</kbd> Dash</span>
     </div>
 
-    <!-- Title, Fighter Select & Stage Select Overlay -->
-    <section id="overlay-title" class="overlay">
-      <div class="modal-card">
-        <div class="title-top-row">
+    <!-- Dedicated Character Select & Skills Showcase Overlay -->
+    <section id="overlay-character" class="overlay" aria-label="Character Select and Skills">
+      <div class="modal-card char-modal-card">
+        <div class="menu-top-bar">
           <div class="title-meta">
-            <div class="title-kicker">2 Ninjas &bull; 4 City Boards</div>
+            <div class="title-kicker">Shadow Suit • Shinobi Roster</div>
+            <h1 class="game-title">Select <span class="accent">Fighter</span></h1>
+          </div>
+          <nav class="menu-tabs" role="tablist" aria-label="Menu Views">
+            <button id="tab-char-fighters" class="menu-tab active" type="button" role="tab" aria-selected="true">Fighters</button>
+            <button id="tab-char-stages" class="menu-tab" type="button" role="tab" aria-selected="false">Chapters</button>
+          </nav>
+        </div>
+
+        <div class="char-showcase-body">
+          <!-- Left: Full-Body Character & Signature Weapon Showcase -->
+          <div class="char-stage-col">
+            <div id="char-hero-stage" class="char-hero-stage">
+              <div class="char-stage-grid-bg" aria-hidden="true"></div>
+              <div class="char-stage-aura" aria-hidden="true"></div>
+              <div class="char-stage-badge-row">
+                <span id="char-pose-badge" class="char-pose-badge">READY STANCE</span>
+                <span id="char-hp-badge" class="char-hp-badge">100 HP</span>
+              </div>
+              <div class="char-fullbody-wrap">
+                <img id="char-fullbody-img" class="char-fullbody-img" src="./assets/ninja_idle.webp" alt="Selected Ninja Full Body with Weapon" />
+                <div id="char-shield-fx" class="char-shield-fx" aria-hidden="true"></div>
+              </div>
+              <div class="char-pedestal" aria-hidden="true"></div>
+            </div>
+
+            <div id="char-weapon-card" class="char-weapon-card">
+              <div id="char-weapon-icon" class="char-weapon-icon" aria-hidden="true"></div>
+              <div class="char-weapon-meta">
+                <div class="char-weapon-kicker">SIGNATURE WEAPON</div>
+                <div id="char-weapon-name" class="char-weapon-name">Shadow Katana &amp; Shuriken</div>
+                <div id="char-weapon-perk" class="char-weapon-perk">Razor-fast precision strikes &amp; steel kunai deflection</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Fighter Identity, Stat Bars & Interactive Skills List -->
+          <div class="char-info-col">
+            <div class="char-header-block">
+              <div class="char-name-row">
+                <h2 id="char-name" class="char-name">M.Wilder</h2>
+                <span id="char-role" class="char-role-pill">PRECISION STRIKER</span>
+              </div>
+              <p id="char-bio" class="char-bio">Armored urban shinobi in a tailored shadow suit. Master of rapid iaido combos, phase dashes, and lethal counter-parries.</p>
+            </div>
+
+            <div id="char-stats-grid" class="char-stats-grid">
+              <!-- Populated dynamically by game.js -->
+            </div>
+
+            <div class="char-skills-header">
+              <span>Skills &amp; Combos</span>
+              <span class="char-skills-hint">Tap a skill to preview pose</span>
+            </div>
+
+            <div id="char-skills-list" class="char-skills-list" role="list" aria-label="Character Skills">
+              <!-- Populated dynamically by game.js -->
+            </div>
+          </div>
+        </div>
+
+        <div class="char-footer">
+          <div id="char-roster-strip" class="char-roster-strip" role="radiogroup" aria-label="Switch Playable Ninja">
+            <!-- Populated dynamically by game.js -->
+          </div>
+          <div class="char-cta-row">
+            <button id="btn-char-to-stages" class="cta-btn secondary" type="button">Choose Chapter (4)</button>
+            <button id="btn-char-play" class="cta-btn" type="button">Play Chapter 1</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter / Stage Select Overlay -->
+    <section id="overlay-title" class="overlay hidden" aria-label="Chapter Select">
+      <div class="modal-card">
+        <div class="menu-top-bar">
+          <div class="title-meta">
+            <div class="title-kicker">2 Ninjas &bull; 4 Story Chapters</div>
             <h1 class="game-title">Shadow <span class="accent">Suit</span></h1>
           </div>
-          <span id="campaign-progress" class="stage-progress-pill">0 / 4 CLEARED</span>
+          <nav class="menu-tabs" role="tablist" aria-label="Menu Views">
+            <button id="tab-stages-fighters" class="menu-tab" type="button" role="tab" aria-selected="false">Fighters</button>
+            <button id="tab-stages-chapters" class="menu-tab active" type="button" role="tab" aria-selected="true">Chapters</button>
+          </nav>
         </div>
 
         <div class="stage-section-header" style="margin-top: 2px;">
-          <span>Choose Your Ninja</span>
-          <span id="fighter-active-label" style="color: var(--chi-cyan-hi);">M.WILDER • KATANA</span>
+          <span>Active Ninja</span>
+          <button id="btn-open-char-screen" class="inline-link-btn" type="button">Inspect Full Body &amp; Skills →</button>
         </div>
 
         <div id="fighter-grid" class="fighter-grid" role="radiogroup" aria-label="Choose Playable Ninja">
@@ -204,23 +285,23 @@
         </div>
 
         <div id="fighter-combo-tip" class="fighter-combo-tip">
-          <strong>Combos:</strong> 3x Katana Chain &bull; Slash Kunai to Parry &bull; Shadow Dash Cut
+          <strong>Combos:</strong> 3x Katana Chain &bull; Tap Block to Perfect Parry &bull; Shadow Dash Cut
         </div>
 
         <div class="stage-section-header">
-          <span>Select Stage / Board</span>
-          <span style="color: var(--text-muted); font-weight: 700;">4 UNIQUE ARENAS</span>
+          <span>Select Story Chapter</span>
+          <span id="campaign-progress" class="stage-progress-pill">0 / 4 CLEARED</span>
         </div>
 
         <div id="stage-grid" class="stage-grid" role="radiogroup" aria-label="Select Stage">
           <!-- Populated dynamically by game.js with all 4 stages -->
         </div>
 
-        <button id="btn-start" class="cta-btn" type="button">Play Stage 1: Dusk Rooftop</button>
+        <button id="btn-start" class="cta-btn" type="button">Start Chapter 1: Dusk Rooftop</button>
 
         <div class="best-strip">
           <span>Total Best: <strong id="title-best-score">0</strong></span>
-          <span>Stages Cleared: <strong id="title-best-wave">0 / 4</strong></span>
+          <span>Chapters Cleared: <strong id="title-best-wave">0 / 4</strong></span>
         </div>
       </div>
     </section>
@@ -233,8 +314,9 @@
         <button id="btn-resume" class="cta-btn" type="button">Resume Fight</button>
         <div class="btn-row">
           <button id="btn-restart-pause" class="cta-btn secondary" type="button">Restart</button>
-          <button id="btn-stages-pause" class="cta-btn secondary" type="button">Stages</button>
+          <button id="btn-stages-pause" class="cta-btn secondary" type="button">Chapters</button>
         </div>
+        <button id="btn-fighters-pause" class="cta-btn secondary" type="button">Character Select &amp; Skills</button>
       </div>
     </section>
 
