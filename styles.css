@@ -1912,6 +1912,17 @@ html, body {
 .diff-hard { background: rgba(245, 164, 83, 0.22); color: #ffd29d; }
 .diff-expert { background: rgba(230, 46, 45, 0.24); color: #ff7b75; }
 .diff-master { background: rgba(255, 209, 102, 0.22); color: #ffe17d; }
+.diff-legend { background: rgba(164, 120, 255, 0.24); color: #c7a6ff; }
+.diff-mythic { background: linear-gradient(90deg, rgba(230, 46, 45, 0.34), rgba(255, 184, 65, 0.28)); color: #ffe17d; }
+
+@media (min-width: 580px) {
+  #overlay-title .modal-card {
+    width: min(650px, 100%);
+  }
+  .stage-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 
 .stage-waves-lbl {
   color: var(--steel-light);

@@ -143,16 +143,16 @@
       weaponName: "Shadow Katana & 4-Point Shuriken",
       weaponPerk: "Fast recovery frames, 405 top speed & lethal Shadow Cut dash.",
       weaponSvg: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M27 5L11 21"/><path d="M27 5l-5 1-11 11 4 4 11-11 1-5z" fill="rgba(86,232,255,0.22)"/><path d="M9 19l4 4M5 27l5-5"/><path d="M23 20l1.4 3.6L28 25l-3.6 1.4L23 30l-1.4-3.6L18 25l3.6-1.4L23 20z" fill="currentColor" stroke="none"/></svg>`,
-      trait: "100 HP • Fast Precision",
-      activeLabel: "M.WILDER • KATANA",
-      comboTipHtml: "<strong>Combos:</strong> 3x Katana Chain &bull; Tap Block to Perfect Parry &bull; Shadow Dash Cut",
+      trait: "100 HP • 5-Hit Iaido Combos",
+      activeLabel: "M.WILDER • 5-HIT IAIDO",
+      comboTipHtml: "<strong>M.Wilder Combos:</strong> 5x Moonlight Iaido &bull; Dash&rarr;Slash Lightning Fang &bull; Air 3x Shadow Drop &bull; Slash&rarr;Star 3x Fan",
       portraitKey: "hero_portrait",
       cardClass: "",
       spritePrefix: "ninja",
       maxHp: 100,
       speed: 405,
-      reachBonus: 0,
-      slashDmg: [22, 26, 38],
+      reachBonus: 4,
+      slashDmg: [22, 26, 18, 34, 54],
       slashColor: "#56e8ff",
       finisherColor: "#f5a453",
       rangedKind: "shuriken",
@@ -167,48 +167,58 @@
       stats: [
         { label: "Health", value: "100", pct: 86 },
         { label: "Speed", value: "96", pct: 96 },
-        { label: "Combo", value: "84", pct: 84 },
+        { label: "Combo", value: "96", pct: 96 },
       ],
       skills: [
         {
-          name: "Iaido 3-Hit Katana Chain",
+          name: "5-Hit Moonlight Iaido",
           kind: "slash",
-          input: "Slash ×3",
-          tag: "22–38 DMG",
+          input: "Slash ×5",
+          tag: "54 DMG",
           isDmg: true,
           pose: "slash1",
-          poseLabel: "SHADOW FINISHER",
-          desc: "Rapid 3-strike blade combo ending in a heavy Shadow Finisher that restores Chi and slices enemy kunai.",
+          poseLabel: "MOONLIGHT IAIDO!",
+          desc: "Iaido Draw → Sky Lift → Twin Cross (2x) → 360° Phantom Spin → 54 dmg finisher launching a piercing Cyan Blade Wave.",
         },
         {
-          name: "Steel Shuriken Throw",
+          name: "Lightning Fang Uppercut",
+          kind: "special",
+          input: "Dash → Slash",
+          tag: "46 DMG",
+          isDmg: true,
+          pose: "slash2",
+          poseLabel: "LIGHTNING FANG!",
+          desc: "Cancels Shadow Dash straight into an electrified upward katana spiral that launches enemies skyward.",
+        },
+        {
+          name: "Air 3x & Shadow Drop",
+          kind: "dash",
+          input: "Air Slash ×3",
+          tag: "44 AoE",
+          isDmg: true,
+          pose: "dash",
+          poseLabel: "SHADOW SLAM!",
+          desc: "Crescent Cut → 360° Gale Slash → cyan Shadow Drop dive-bomb erupting into twin Blade Waves.",
+        },
+        {
+          name: "Triple Shuriken Volley",
           kind: "ranged",
-          input: "Star / K",
+          input: "Slash → Star",
           tag: "16 CHI",
           isDmg: false,
           pose: "throw",
-          poseLabel: "STEEL SHURIKEN",
-          desc: "Hurls a high-velocity 4-point throwing star (24 dmg) to pick off distant Syndicate snipers.",
+          poseLabel: "3x SHURIKEN FAN!",
+          desc: "Throws a steel shuriken (24 dmg), or cancel any katana hit to fire a piercing 3-shuriken spread!",
         },
         {
-          name: "Shadow Dash Cut",
-          kind: "dash",
-          input: "Dash / Shift",
-          tag: "28 CHI",
-          isDmg: false,
-          pose: "dash",
-          poseLabel: "SHADOW CUT!",
-          desc: "Invincible phantom dash leaving cyan afterimages while slicing straight through enemies for 34 dmg.",
-        },
-        {
-          name: "Katana Guard & Perfect Parry",
+          name: "Guard, Parry & Iaido Counter",
           kind: "block",
-          input: "Block / E",
-          tag: "PARRY",
-          isDmg: false,
+          input: "Parry → Slash",
+          tag: "56 DMG",
+          isDmg: true,
           pose: "block",
-          poseLabel: "PERFECT PARRY",
-          desc: "Raises a cyan guard barrier blocking attacks. Tap on impact to stun melee foes & reflect kunai (52 dmg).",
+          poseLabel: "IAIDO COUNTER!",
+          desc: "Block attacks or tap on impact to Perfect Parry, then press Slash to unleash a 56 dmg Iaido Counter Wave!",
         },
       ],
     },
@@ -224,7 +234,7 @@
       weaponSvg: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 25L5 11A16 16 0 0 1 27 11L16 25z" fill="rgba(255,93,85,0.34)"/><path d="M16 25V7M16 25L10.5 8.8M16 25L21.5 8.8"/><circle cx="16" cy="26" r="2.2" fill="currentColor" stroke="none"/></svg>`,
       trait: "115 HP • 5-Hit Fan Combos",
       activeLabel: "VALEENA • 5-HIT COMBOS",
-      comboTipHtml: "<strong>Valeena Combos:</strong> 5x Tempest &bull; Dash&rarr;Slash Uppercut &bull; Air 3x Meteor Dive &bull; Tap Block to Parry",
+      comboTipHtml: "<strong>Valeena Combos:</strong> 5x Tempest &bull; Dash&rarr;Slash Uppercut &bull; Air 3x Meteor Dive &bull; Parry&rarr;Slash Counter",
       portraitKey: "hero2_portrait",
       cardClass: "fighter-crimson",
       spritePrefix: "kunoichi",
@@ -290,14 +300,14 @@
           desc: "Throws a piercing crimson War Fan (28 dmg), or cancel any slash to unleash a 3-fan spread volley.",
         },
         {
-          name: "Crimson Guard & Perfect Parry",
+          name: "Guard, Parry & Crimson Counter",
           kind: "block",
-          input: "Block / E",
-          tag: "PARRY",
-          isDmg: false,
+          input: "Parry → Slash",
+          tag: "56 DMG",
+          isDmg: true,
           pose: "block",
-          poseLabel: "PERFECT PARRY",
-          desc: "Raises a crimson-gold fan barrier blocking strikes. Tap on impact to stun attackers & reflect kunai.",
+          poseLabel: "CRIMSON COUNTER!",
+          desc: "Block attacks or tap on impact to Perfect Parry, then press Slash to unleash a 56 dmg Crimson Counter Wave!",
         },
       ],
     },
@@ -702,7 +712,7 @@
       fullName: "Chapter 4: Crown of Thunder",
       difficulty: "Master",
       diffClass: "diff-master",
-      mechanic: "4.2km Storm Finale",
+      mechanic: "4.2km Storm Spire",
       bgKey: "bg_storm_citadel",
       theme: "citadel",
       worldW: 4200,
@@ -725,17 +735,17 @@
           text:
             f.id === "crimson_fan"
               ? "Above the clouds at last. Rain, thunder, and the entire Syndicate guard between me and the Overlord."
-              : "Storm Citadel spire—the heart of the Crimson Syndicate. Watch the sky for lightning strikes and push to the summit helipad.",
+              : "Storm Citadel spire—the command tower of the Crimson Syndicate. Watch the sky for lightning strikes and push to the summit helipad.",
         },
       ],
       outroDialogue: (f) => [
-        { speaker: "boss", name: "GRAND SHOGUN OVERLORD", text: "Impossible... The entire Syndicate... undone by a single blade..." },
+        { speaker: "boss", name: "GRAND SHOGUN OVERLORD", text: "Fool... You think I was the true master? The Shadow Docks fleet is already launching for Emperor Kurogane!" },
         {
           speaker: "hero",
           text:
             f.id === "crimson_fan"
-              ? "The storm's clearing, and this city belongs to the people again. Valeena, signing off."
-              : "The Crimson Protocol is finished. The skyline is quiet again.",
+              ? "An Emperor behind the Syndicate?! Intercepting the Shadow Docks right now—no warship leaves this bay!"
+              : "Tracked the distress beacon to the Shadow Docks. Heading straight to the harbor before Kurogane escapes.",
         },
       ],
       platforms: [
@@ -816,6 +826,265 @@
         },
       ],
     },
+    {
+      index: 4,
+      id: "shadow_docks",
+      num: 5,
+      name: "Shadow Docks",
+      fullName: "Chapter 5: Harbor Lockdown",
+      difficulty: "Legend",
+      diffClass: "diff-legend",
+      mechanic: "4.3km Port • Coils + Steam",
+      bgKey: "bg_shadow_docks",
+      theme: "docks",
+      worldW: 4300,
+      wallL: 52,
+      wallR: 4248,
+      bossName: "IRON KRAKEN WARLORD",
+      enemyScale: 1.56,
+      bossHp: 620,
+      skyGrad: ["#0e1828", "#172a42", "#22405d", "#0b111c"],
+      floorColors: ["#465568", "#2d3848", "#19202c", "#0e131b"],
+      copingColor: "#22c7e5",
+      railTopColor: "#6f87a3",
+      railMidColor: "#3c4c63",
+      moteColors: ["#56e8ff", "#ffd29d"],
+      weather: "sparks",
+      introDialogue: (f) => [
+        {
+          speaker: "hero",
+          text:
+            f.id === "crimson_fan"
+              ? "Moonlit piers packed with armored cargo crates, live arc coils, and steam pipes. Let's sink this smuggling fleet!"
+              : "Shadow Docks—Pier 7. The Iron Kraken Warlord is guarding the ferry to Kurogane's volcano sanctum. Ride the steam vents and parry every strike.",
+        },
+      ],
+      outroDialogue: (f) => [
+        { speaker: "boss", name: "IRON KRAKEN WARLORD", text: "Ghh... Even if you take the pier... Emperor Kurogane awaits inside the Obsidian Dojo..." },
+        {
+          speaker: "hero",
+          text:
+            f.id === "crimson_fan"
+              ? "Good—I've been waiting to settle the score with the real mastermind. Next stop: the Obsidian Dojo!"
+              : "Harbor secured. One last stronghold left—the volcanic Obsidian Dojo.",
+        },
+      ],
+      platforms: [
+        // Zone 1: Container Pier 7
+        { x: 160, y: 462, w: 280, h: 16, style: "train" },
+        { x: 560, y: 416, w: 300, h: 16, style: "train" },
+        { x: 350, y: 294, w: 220, h: 14, style: "gantry" },
+        { x: 960, y: 454, w: 250, h: 16, style: "hvac" },
+        // Zone 2: Crane Gantry Lockdown
+        { x: 1340, y: 444, w: 270, h: 16, style: "train" },
+        { x: 1680, y: 350, w: 320, h: 15, style: "gantry" },
+        { x: 1440, y: 218, w: 250, h: 14, style: "catwalk" },
+        { x: 2070, y: 452, w: 240, h: 16, style: "hvac" },
+        // Zone 3: High-Voltage Drydock
+        { x: 2440, y: 432, w: 290, h: 16, style: "train" },
+        { x: 2810, y: 336, w: 300, h: 15, style: "gantry" },
+        { x: 2540, y: 206, w: 250, h: 14, style: "overlook" },
+        { x: 3020, y: 452, w: 230, h: 16, style: "hvac" },
+        // Zone 4: Warship Dock Boss Arena (3280..4248)
+        { x: 3360, y: 446, w: 250, h: 16, style: "train" },
+        { x: 3910, y: 446, w: 250, h: 16, style: "train" },
+        { x: 3600, y: 328, w: 320, h: 15, style: "gantry" },
+        { x: 3650, y: 198, w: 220, h: 14, style: "catwalk" },
+      ],
+      pillars: [],
+      steamVents: [
+        { x: 500, w: 54, power: -760 },
+        { x: 1615, w: 56, power: -790 },
+        { x: 2740, w: 56, power: -780 },
+        { x: 3760, w: 58, power: -760 },
+      ],
+      teslaPads: [
+        { x: 760, w: 120, period: 3.4, activeDur: 1.25, phase: 0.2 },
+        { x: 1860, w: 130, period: 3.2, activeDur: 1.3, phase: 1.5 },
+        { x: 2930, w: 130, period: 3.1, activeDur: 1.3, phase: 0.8 },
+      ],
+      lightningEnabled: false,
+      stagePickups: [
+        { x: 1210, y: GROUND_Y - 22, kind: "chi" },
+        { x: 1565, y: 188, kind: "heart" },
+        { x: 2665, y: 176, kind: "heart" },
+        { x: 3210, y: GROUND_Y - 22, kind: "heart" },
+        { x: 3255, y: GROUND_Y - 22, kind: "chi" },
+      ],
+      zones: [
+        {
+          title: "CONTAINER PIER 7",
+          triggerX: 240,
+          lockL: 52,
+          lockR: 1250,
+          queue: ["ronin", "kunai", "ronin", "ronin", "kunai", "ronin", "kunai"],
+        },
+        {
+          title: "CRANE GANTRY LOCKDOWN",
+          triggerX: 1380,
+          lockL: 1220,
+          lockR: 2350,
+          queue: ["kunai", "ronin", "ronin", "kunai", "ronin", "kunai", "ronin", "ronin"],
+          dialogue: () => [
+            { speaker: "boss", name: "IRON KRAKEN WARLORD", text: "Flood the pier with high voltage! Drop those ninjas into the bay!" },
+          ],
+        },
+        {
+          title: "HIGH-VOLTAGE DRYDOCK",
+          triggerX: 2480,
+          lockL: 2300,
+          lockR: 3300,
+          queue: ["ronin", "kunai", "ronin", "ronin", "kunai", "ronin", "kunai", "ronin"],
+        },
+        {
+          title: "IRON KRAKEN WARLORD",
+          isBoss: true,
+          triggerX: 3420,
+          lockL: 3260,
+          lockR: 4248,
+          queue: ["boss", "ronin", "kunai", "ronin", "kunai"],
+          dialogue: (f) => [
+            { speaker: "boss", name: "IRON KRAKEN WARLORD", text: `Nobody boards the Syndicate armada alive, ${f.name}! Feel the iron tide!` },
+            {
+              speaker: "hero",
+              text:
+                f.id === "crimson_fan"
+                  ? "Big armor just means a bigger target for my 5-hit Tempest combo!"
+                  : "Step aside, Warlord. My blade cuts straight through harbor steel.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      index: 5,
+      id: "obsidian_dojo",
+      num: 6,
+      name: "Obsidian Dojo",
+      fullName: "Chapter 6: Heart of the Syndicate",
+      difficulty: "Mythic",
+      diffClass: "diff-mythic",
+      mechanic: "4.5km Finale • Pillars + Storm",
+      bgKey: "bg_obsidian_dojo",
+      theme: "pagoda",
+      worldW: 4500,
+      wallL: 52,
+      wallR: 4448,
+      bossName: "EMPEROR KUROGANE",
+      enemyScale: 1.68,
+      bossHp: 740,
+      skyGrad: ["#190d14", "#33141c", "#54201f", "#12090e"],
+      floorColors: ["#40272f", "#2a1820", "#180e14", "#0e080c"],
+      copingColor: "#f5b841",
+      railTopColor: "#a82428",
+      railMidColor: "#5c171b",
+      moteColors: ["#ff8c42", "#ffe17d"],
+      weather: "embers",
+      introDialogue: (f) => [
+        {
+          speaker: "hero",
+          text:
+            f.id === "crimson_fan"
+              ? "Volcanic lava falls, obsidian pillars, and storm lightning pouring through the temple roof. Time to end Emperor Kurogane's reign!"
+              : "The Obsidian Dojo—innermost sanctum of the Syndicate. Use every combo, parry counter, and wall-jump you have.",
+        },
+      ],
+      outroDialogue: (f) => [
+        { speaker: "boss", name: "EMPEROR KUROGANE", text: "Magnificent... Not in a hundred years has a blade matched my Obsidian Guard... The city is yours..." },
+        {
+          speaker: "hero",
+          text:
+            f.id === "crimson_fan"
+              ? "The Crimson Syndicate is finished for good. Dawn's breaking over the skyline—Valeena out!"
+              : "Emperor Kurogane has fallen. The shadow over this city is finally lifted. M.Wilder, mission complete.",
+        },
+      ],
+      platforms: [
+        // Zone 1: Magma Gate Approach
+        { x: 165, y: 454, w: 260, h: 16, style: "pagoda", lanterns: true },
+        { x: 540, y: 392, w: 290, h: 15, style: "pagoda", lanterns: true },
+        { x: 320, y: 262, w: 220, h: 14, style: "overlook" },
+        { x: 960, y: 446, w: 250, h: 16, style: "pagoda" },
+        // Zone 2: Dragon Pillar Hall
+        { x: 1360, y: 440, w: 250, h: 16, style: "pagoda", lanterns: true },
+        { x: 1710, y: 344, w: 300, h: 15, style: "pagoda", lanterns: true },
+        { x: 1480, y: 214, w: 250, h: 14, style: "overlook" },
+        { x: 2120, y: 446, w: 250, h: 16, style: "pagoda" },
+        // Zone 3: Sanctum of Ember
+        { x: 2520, y: 430, w: 280, h: 16, style: "pagoda", lanterns: true },
+        { x: 2890, y: 334, w: 310, h: 15, style: "pagoda", lanterns: true },
+        { x: 2640, y: 200, w: 240, h: 14, style: "overlook" },
+        { x: 3140, y: 448, w: 240, h: 16, style: "pagoda" },
+        // Zone 4: Emperor's Obsidian Throne (3440..4448)
+        { x: 3540, y: 442, w: 250, h: 16, style: "pagoda", lanterns: true },
+        { x: 4100, y: 442, w: 250, h: 16, style: "pagoda", lanterns: true },
+        { x: 3780, y: 326, w: 320, h: 15, style: "pagoda", lanterns: true },
+        { x: 3830, y: 196, w: 220, h: 14, style: "overlook" },
+      ],
+      pillars: [
+        { x: 1630, y: 225, w: 38, h: GROUND_Y - 225 },
+        { x: 2815, y: 215, w: 38, h: GROUND_Y - 215 },
+        { x: 3920, y: 255, w: 38, h: GROUND_Y - 255 },
+      ],
+      steamVents: [
+        { x: 890, w: 56, power: -780 },
+        { x: 2440, w: 56, power: -790 },
+        { x: 3670, w: 58, power: -770 },
+      ],
+      teslaPads: [],
+      lightningEnabled: true,
+      stagePickups: [
+        { x: 1230, y: GROUND_Y - 22, kind: "chi" },
+        { x: 1605, y: 184, kind: "heart" },
+        { x: 2760, y: 170, kind: "heart" },
+        { x: 3340, y: GROUND_Y - 22, kind: "heart" },
+        { x: 3390, y: GROUND_Y - 22, kind: "chi" },
+      ],
+      zones: [
+        {
+          title: "MAGMA GATE APPROACH",
+          triggerX: 250,
+          lockL: 52,
+          lockR: 1290,
+          queue: ["ronin", "ronin", "kunai", "ronin", "kunai", "ronin", "ronin"],
+        },
+        {
+          title: "DRAGON PILLAR HALL",
+          triggerX: 1420,
+          lockL: 1260,
+          lockR: 2440,
+          queue: ["kunai", "ronin", "ronin", "kunai", "ronin", "kunai", "ronin", "ronin"],
+          dialogue: () => [
+            { speaker: "boss", name: "EMPEROR KUROGANE", text: "Show them the true fury of the Obsidian Guard! Leave no shadow standing!" },
+          ],
+        },
+        {
+          title: "SANCTUM OF EMBER",
+          triggerX: 2560,
+          lockL: 2380,
+          lockR: 3440,
+          queue: ["ronin", "kunai", "ronin", "kunai", "ronin", "ronin", "kunai", "ronin", "kunai"],
+        },
+        {
+          title: "EMPEROR KUROGANE",
+          isBoss: true,
+          triggerX: 3580,
+          lockL: 3420,
+          lockR: 4448,
+          queue: ["boss", "ronin", "kunai", "ronin", "kunai", "ronin"],
+          dialogue: (f) => [
+            { speaker: "boss", name: "EMPEROR KUROGANE", text: `Five strongholds fallen... Now stand before the Sovereign of Obsidian, ${f.name}!` },
+            {
+              speaker: "hero",
+              text:
+                f.id === "crimson_fan"
+                  ? "Every petal, every flame, every combo leads to this fight. Let's dance, Emperor!"
+                  : "No more proxies, Kurogane. Draw your blade and face the Shadow Suit!",
+            },
+          ],
+        },
+      ],
+    },
   ];
 
   // --------------------------------------------------------------------------
@@ -826,6 +1095,8 @@
     "bg_neon_subway",
     "bg_crimson_pagoda",
     "bg_storm_citadel",
+    "bg_shadow_docks",
+    "bg_obsidian_dojo",
     "ninja_idle",
     "ninja_run1",
     "ninja_run2",
@@ -1553,6 +1824,7 @@
         guardEnergy: 100,
         maxGuard: 100,
         parryWindow: 0,
+        counterWindow: 0,
         guardBreakTimer: 0,
         blockFlashTimer: 0,
         landSquash: 0,
@@ -1829,11 +2101,61 @@
     const p = state.player;
     const f = state.fighter;
     const isValeena = f.id === "crimson_fan";
+    const mainCol = isValeena ? "#ff5d55" : "#56e8ff";
+    const subCol = isValeena ? "#ff758f" : "#8ceeff";
+    const finCol = "#ffe17d";
+    const waveCol = isValeena ? "crimson" : "cyan";
 
     if (p.hurtTimer > 0.12) return false;
 
-    // VALEENA SPECIAL 1: Dash -> Slash cancels directly into PHOENIX UPPERCUT!
-    if (isValeena && (p.dashTimer > 0 || p.postDashWindow > 0)) {
+    // SPECIAL 0 (BOTH NINJAS): Perfect Parry -> Slash unleashes devastating COUNTER-STRIKE!
+    if (p.counterWindow > 0 && p.dashTimer <= 0 && !p.meteorDiving) {
+      p.counterWindow = 0;
+      p.attackStep = 5;
+      p.attackKind = "counter";
+      p.attackDuration = 0.28;
+      p.attackTimer = 0.28;
+      p.slashCooldown = 0.22;
+      p.comboWindow = 0.72;
+      p.invulnTimer = Math.max(p.invulnTimer, 0.3);
+      p.attackHitIds.clear();
+      p.vx = p.facing * 390;
+      const moveTitle = isValeena ? "CRIMSON COUNTER!" : "IAIDO COUNTER!";
+      setMoveCallout(moveTitle);
+      SFX.slash(4);
+      SFX.parry();
+      addShake(9);
+      spawnBurst(p.x + p.w / 2 + p.facing * 42, p.y + p.h * 0.42, finCol, 18, 320);
+      spawnBurst(p.x + p.w / 2 + p.facing * 42, p.y + p.h * 0.42, mainCol, 16, 280);
+      spawnFloatText(p.x + p.w / 2, p.y - 14, moveTitle, finCol, 19);
+      state.slashArcs.push({
+        x: p.x + p.w / 2 + p.facing * 54,
+        y: p.y + p.h * 0.42,
+        facing: p.facing,
+        radius: 96,
+        step: 5,
+        style: "cross",
+        life: 0.25,
+        maxLife: 0.25,
+        color: mainCol,
+      });
+      state.shockwaves.push({
+        owner: "player",
+        color: waveCol,
+        x: p.x + p.w / 2 + p.facing * 46,
+        y: p.y + p.h,
+        vx: p.facing * 620,
+        life: 0.75,
+        w: 46,
+        h: 54,
+        dmg: 36,
+        hitIds: new Set(),
+      });
+      return true;
+    }
+
+    // SPECIAL 1 (BOTH NINJAS): Dash -> Slash cancels directly into RISING UPPERCUT LAUNCHER!
+    if (p.dashTimer > 0 || p.postDashWindow > 0) {
       p.dashTimer = 0;
       p.postDashWindow = 0;
       p.attackStep = 2;
@@ -1848,13 +2170,14 @@
       p.onGround = false;
       p.jumpsLeft = Math.max(p.jumpsLeft, 1);
       p.airComboStep = 0;
-      setMoveCallout("PHOENIX UPPERCUT!");
+      const moveTitle = isValeena ? "PHOENIX UPPERCUT!" : "LIGHTNING FANG!";
+      setMoveCallout(moveTitle);
       SFX.slash(3);
       SFX.jump(true);
       addShake(5);
-      spawnBurst(p.x + p.w / 2, p.y + p.h * 0.6, "#ff5d55", 14, 280);
-      spawnBurst(p.x + p.w / 2, p.y + p.h * 0.5, "#ffe17d", 10, 240);
-      spawnFloatText(p.x + p.w / 2, p.y - 10, "PHOENIX UPPERCUT!", "#ffe17d", 16);
+      spawnBurst(p.x + p.w / 2, p.y + p.h * 0.6, mainCol, 14, 280);
+      spawnBurst(p.x + p.w / 2, p.y + p.h * 0.5, finCol, 10, 240);
+      spawnFloatText(p.x + p.w / 2, p.y - 10, moveTitle, finCol, 16);
       state.slashArcs.push({
         x: p.x + p.w / 2 + p.facing * 32,
         y: p.y + p.h * 0.35,
@@ -1864,22 +2187,21 @@
         style: "spiral",
         life: 0.24,
         maxLife: 0.24,
-        color: "#ff5d55",
+        color: mainCol,
       });
       return true;
     }
 
     if (p.slashCooldown > 0 || p.dashTimer > 0 || p.meteorDiving) return false;
 
-    // VALEENA AERIAL 3-HIT COMBO (Sky Fan Sweep -> Blossom Whirlwind -> CRIMSON METEOR DIVE)
-    if (isValeena && !p.onGround) {
+    // AERIAL 3-HIT COMBO (BOTH NINJAS: Air Sweep -> 360° Air Spin -> METEOR DIVE / SHADOW DROP)
+    if (!p.onGround) {
       const airStep = input.down ? 3 : p.airComboStep + 1;
       p.airComboStep = Math.min(3, airStep);
       p.attackHitIds.clear();
       p.comboWindow = 0.62;
 
       if (airStep >= 3) {
-        // CRIMSON METEOR DIVE!
         p.attackStep = 5;
         p.attackKind = "meteor";
         p.meteorDiving = true;
@@ -1888,24 +2210,24 @@
         p.slashCooldown = 0.3;
         p.vx = p.facing * 350;
         p.vy = 880;
-        setMoveCallout("METEOR DIVE!");
+        const diveName = isValeena ? "METEOR DIVE!" : "SHADOW DROP!";
+        setMoveCallout(diveName);
         SFX.dash();
-        spawnBurst(p.x + p.w / 2, p.y + p.h * 0.5, "#ff5d55", 12, 240);
-        spawnFloatText(p.x + p.w / 2, p.y - 8, "METEOR DIVE!", "#ffe17d", 16);
+        spawnBurst(p.x + p.w / 2, p.y + p.h * 0.5, mainCol, 12, 240);
+        spawnFloatText(p.x + p.w / 2, p.y - 8, diveName, finCol, 16);
         return true;
       }
 
       if (airStep === 2) {
-        // Mid-air 360° Blossom Whirlwind (hits both sides!)
         p.attackStep = 4;
         p.attackKind = "air_spin";
         p.attackDuration = 0.22;
         p.attackTimer = 0.22;
         p.slashCooldown = 0.18;
         p.vy = Math.min(p.vy, -190);
-        setMoveCallout("BLOSSOM WHIRLWIND");
+        setMoveCallout(isValeena ? "BLOSSOM WHIRLWIND" : "GALE SPIN SLASH");
         SFX.slash(3);
-        spawnBurst(p.x + p.w / 2, p.y + p.h * 0.45, "#ff758f", 10, 220);
+        spawnBurst(p.x + p.w / 2, p.y + p.h * 0.45, subCol, 10, 220);
         state.slashArcs.push({
           x: p.x + p.w / 2,
           y: p.y + p.h * 0.48,
@@ -1915,19 +2237,18 @@
           style: "ring",
           life: 0.22,
           maxLife: 0.22,
-          color: "#ff5d55",
+          color: mainCol,
         });
         return true;
       }
 
-      // Air Hit 1: Sky Fan Sweep
       p.attackStep = 1;
       p.attackKind = "normal";
       p.attackDuration = 0.19;
       p.attackTimer = 0.19;
       p.slashCooldown = 0.15;
       p.vy = Math.min(p.vy, -160);
-      setMoveCallout("SKY FAN SWEEP");
+      setMoveCallout(isValeena ? "SKY FAN SWEEP" : "CRESCENT AIR CUT");
       SFX.slash(1);
       state.slashArcs.push({
         x: p.x + p.w / 2 + p.facing * 46,
@@ -1938,199 +2259,169 @@
         style: "arc",
         life: 0.17,
         maxLife: 0.17,
-        color: "#ff5d55",
+        color: mainCol,
       });
       return true;
     }
 
-    // VALEENA 5-HIT GROUND WAR-FAN COMBO
-    if (isValeena) {
-      const step = p.comboWindow > 0 ? (p.attackStep % 5) + 1 : 1;
-      p.attackStep = step;
-      p.attackHitIds.clear();
-      p.comboWindow = 0.68;
-
-      if (step === 1) {
-        p.attackKind = "normal";
-        p.attackDuration = 0.18;
-        p.attackTimer = 0.18;
-        p.slashCooldown = 0.14;
-        p.vx = p.facing * 185;
-        setMoveCallout("BLOSSOM SWEEP");
-        SFX.slash(1);
-        state.slashArcs.push({
-          x: p.x + p.w / 2 + p.facing * 46,
-          y: p.y + p.h * 0.44,
-          facing: p.facing,
-          radius: 72,
-          step: 1,
-          style: "arc",
-          life: 0.16,
-          maxLife: 0.16,
-          color: "#ff5d55",
-        });
-      } else if (step === 2) {
-        p.attackKind = "lift";
-        p.attackDuration = 0.19;
-        p.attackTimer = 0.19;
-        p.slashCooldown = 0.15;
-        p.vx = p.facing * 210;
-        setMoveCallout("RISING CRESCENT");
-        SFX.slash(2);
-        state.slashArcs.push({
-          x: p.x + p.w / 2 + p.facing * 48,
-          y: p.y + p.h * 0.38,
-          facing: p.facing,
-          radius: 78,
-          step: 2,
-          style: "arc",
-          life: 0.18,
-          maxLife: 0.18,
-          color: "#ff758f",
-        });
-      } else if (step === 3) {
-        // Twin Fan Flurry: double-hit cross slash!
-        p.attackKind = "flurry";
-        p.attackDuration = 0.24;
-        p.attackTimer = 0.24;
-        p.flurryTimer = 0.095; // Resets hitIds mid-swing for rapid 2nd strike!
-        p.slashCooldown = 0.19;
-        p.vx = p.facing * 240;
-        setMoveCallout("TWIN FAN FLURRY");
-        SFX.slash(2);
-        state.slashArcs.push({
-          x: p.x + p.w / 2 + p.facing * 50,
-          y: p.y + p.h * 0.42,
-          facing: p.facing,
-          radius: 78,
-          step: 3,
-          style: "cross",
-          life: 0.2,
-          maxLife: 0.2,
-          color: "#ff5d55",
-        });
-      } else if (step === 4) {
-        // Cyclone Spin: 360° crimson petal vortex hitting front & back!
-        p.attackKind = "cyclone";
-        p.attackDuration = 0.24;
-        p.attackTimer = 0.24;
-        p.slashCooldown = 0.19;
-        p.vx = p.facing * 260;
-        setMoveCallout("CYCLONE SPIN!");
-        SFX.slash(3);
-        spawnBurst(p.x + p.w / 2, p.y + p.h * 0.48, "#ff758f", 14, 240);
-        state.slashArcs.push({
-          x: p.x + p.w / 2,
-          y: p.y + p.h * 0.48,
-          facing: p.facing,
-          radius: 88,
-          step: 4,
-          style: "ring",
-          life: 0.24,
-          maxLife: 0.24,
-          color: "#ff5d55",
-        });
-      } else {
-        // Hit 5 Finisher: CRIMSON TEMPEST + Flame Wave!
-        p.attackKind = "tempest";
-        p.attackDuration = 0.28;
-        p.attackTimer = 0.28;
-        p.slashCooldown = 0.3;
-        p.vx = p.facing * 350;
-        setMoveCallout("CRIMSON TEMPEST!");
-        SFX.slash(4);
-        addShake(7);
-        spawnBurst(p.x + p.w / 2 + p.facing * 48, p.y + p.h * 0.42, "#ffe17d", 16, 290);
-        spawnBurst(p.x + p.w / 2 + p.facing * 48, p.y + p.h * 0.42, "#ff5d55", 14, 260);
-        state.slashArcs.push({
-          x: p.x + p.w / 2 + p.facing * 56,
-          y: p.y + p.h * 0.42,
-          facing: p.facing,
-          radius: 96,
-          step: 5,
-          style: "arc",
-          life: 0.24,
-          maxLife: 0.24,
-          color: "#ffe17d",
-        });
-        // Launch friendly Crimson Flame Wave forward across the rooftop!
-        state.shockwaves.push({
-          owner: "player",
-          x: p.x + p.w / 2 + p.facing * 42,
-          y: p.y + p.h,
-          vx: p.facing * 560,
-          life: 0.72,
-          w: 44,
-          h: 52,
-          dmg: 32,
-          hitIds: new Set(),
-        });
-      }
-      spawnBurst(p.x + p.w / 2 + p.facing * 42, p.y + p.h * 0.42, "#ff758f", 5, 160);
-      return true;
-    }
-
-    // M.WILDER 3-HIT KATANA COMBO
-    const step = p.comboWindow > 0 ? (p.attackStep % 3) + 1 : 1;
+    // 5-HIT GROUND COMBO CHAIN (BOTH M.WILDER & VALEENA!)
+    const step = p.comboWindow > 0 ? (p.attackStep % 5) + 1 : 1;
     p.attackStep = step;
-    p.attackKind = "normal";
-    p.attackDuration = step === 3 ? 0.25 : 0.19;
-    p.attackTimer = p.attackDuration;
-    p.slashCooldown = step === 3 ? 0.29 : 0.17;
-    p.comboWindow = 0.58;
     p.attackHitIds.clear();
+    p.comboWindow = 0.68;
 
-    if (p.onGround) {
-      p.vx = p.facing * (step === 3 ? 320 : 190);
-    } else if (p.vy > -120) {
-      p.vy = Math.min(p.vy, -135);
+    if (step === 1) {
+      p.attackKind = "normal";
+      p.attackDuration = 0.18;
+      p.attackTimer = 0.18;
+      p.slashCooldown = 0.135;
+      p.vx = p.facing * 190;
+      setMoveCallout(isValeena ? "BLOSSOM SWEEP" : "IAIDO DRAW");
+      SFX.slash(1);
+      state.slashArcs.push({
+        x: p.x + p.w / 2 + p.facing * 46,
+        y: p.y + p.h * 0.44,
+        facing: p.facing,
+        radius: 72,
+        step: 1,
+        style: "arc",
+        life: 0.16,
+        maxLife: 0.16,
+        color: mainCol,
+      });
+    } else if (step === 2) {
+      p.attackKind = "lift";
+      p.attackDuration = 0.19;
+      p.attackTimer = 0.19;
+      p.slashCooldown = 0.145;
+      p.vx = p.facing * 215;
+      setMoveCallout(isValeena ? "RISING CRESCENT" : "SKY FANG LIFT");
+      SFX.slash(2);
+      state.slashArcs.push({
+        x: p.x + p.w / 2 + p.facing * 48,
+        y: p.y + p.h * 0.38,
+        facing: p.facing,
+        radius: 78,
+        step: 2,
+        style: "arc",
+        life: 0.18,
+        maxLife: 0.18,
+        color: subCol,
+      });
+    } else if (step === 3) {
+      // Double-hit X-Slash Flurry!
+      p.attackKind = "flurry";
+      p.attackDuration = 0.24;
+      p.attackTimer = 0.24;
+      p.flurryTimer = 0.095;
+      p.slashCooldown = 0.185;
+      p.vx = p.facing * 245;
+      setMoveCallout(isValeena ? "TWIN FAN FLURRY" : "TWIN SHADOW CROSS");
+      SFX.slash(2);
+      state.slashArcs.push({
+        x: p.x + p.w / 2 + p.facing * 50,
+        y: p.y + p.h * 0.42,
+        facing: p.facing,
+        radius: 78,
+        step: 3,
+        style: "cross",
+        life: 0.2,
+        maxLife: 0.2,
+        color: mainCol,
+      });
+    } else if (step === 4) {
+      // 360° Spin Slash hitting front & back!
+      p.attackKind = "cyclone";
+      p.attackDuration = 0.24;
+      p.attackTimer = 0.24;
+      p.slashCooldown = 0.19;
+      p.vx = p.facing * 265;
+      setMoveCallout(isValeena ? "CYCLONE SPIN!" : "PHANTOM SPIN!");
+      SFX.slash(3);
+      spawnBurst(p.x + p.w / 2, p.y + p.h * 0.48, subCol, 14, 240);
+      state.slashArcs.push({
+        x: p.x + p.w / 2,
+        y: p.y + p.h * 0.48,
+        facing: p.facing,
+        radius: 88,
+        step: 4,
+        style: "ring",
+        life: 0.24,
+        maxLife: 0.24,
+        color: mainCol,
+      });
+    } else {
+      // Hit 5 Finisher: CRIMSON TEMPEST / MOONLIGHT IAIDO + Piercing Energy Wave!
+      p.attackKind = "tempest";
+      p.attackDuration = 0.28;
+      p.attackTimer = 0.28;
+      p.slashCooldown = 0.29;
+      p.vx = p.facing * 355;
+      setMoveCallout(isValeena ? "CRIMSON TEMPEST!" : "MOONLIGHT IAIDO!");
+      SFX.slash(4);
+      addShake(7);
+      spawnBurst(p.x + p.w / 2 + p.facing * 48, p.y + p.h * 0.42, finCol, 16, 290);
+      spawnBurst(p.x + p.w / 2 + p.facing * 48, p.y + p.h * 0.42, mainCol, 14, 260);
+      state.slashArcs.push({
+        x: p.x + p.w / 2 + p.facing * 56,
+        y: p.y + p.h * 0.42,
+        facing: p.facing,
+        radius: 96,
+        step: 5,
+        style: "arc",
+        life: 0.24,
+        maxLife: 0.24,
+        color: isValeena ? finCol : mainCol,
+      });
+      state.shockwaves.push({
+        owner: "player",
+        color: waveCol,
+        x: p.x + p.w / 2 + p.facing * 42,
+        y: p.y + p.h,
+        vx: p.facing * 575,
+        life: 0.72,
+        w: 44,
+        h: 52,
+        dmg: 32,
+        hitIds: new Set(),
+      });
     }
-
-    SFX.slash(step);
-    setMoveCallout(step === 3 ? "SHADOW FINISHER!" : step === 2 ? "KATANA CLEAVE" : "IAIDO SLASH");
-
-    state.slashArcs.push({
-      x: p.x + p.w / 2 + p.facing * (step === 3 ? 52 : 44),
-      y: p.y + p.h * 0.44,
-      facing: p.facing,
-      radius: (step === 3 ? 78 : 64) + f.reachBonus * 0.5,
-      step,
-      style: "arc",
-      life: 0.17,
-      maxLife: 0.17,
-      color: step === 3 ? f.finisherColor : f.slashColor,
-    });
+    spawnBurst(p.x + p.w / 2 + p.facing * 42, p.y + p.h * 0.42, subCol, 5, 160);
     return true;
   }
 
   function tryShuriken() {
     const p = state.player;
     const f = state.fighter;
+    const isValeena = f.id === "crimson_fan";
     const COST = f.rangedCost;
     if (p.throwCooldown > 0 || p.dashTimer > 0 || p.chi < COST) return false;
     p.chi -= COST;
     p.throwTimer = 0.18;
     p.throwCooldown = 0.25;
 
-    // VALEENA COMBO CANCEL: Slash -> Fan unleashes TRIPLE BLOSSOM FAN VOLLEY!
-    if (f.id === "crimson_fan" && p.comboWindow > 0) {
+    // COMBO CANCEL (BOTH NINJAS): Slash -> Star / Fan unleashes 3-PROJECTILE SPREAD VOLLEY!
+    if (p.comboWindow > 0) {
       p.comboWindow = 0.45;
-      setMoveCallout("BLOSSOM FAN VOLLEY!");
-      spawnFloatText(p.x + p.w / 2, p.y - 10, "FAN VOLLEY!", "#ff758f", 16);
+      const moveName = isValeena ? "BLOSSOM FAN VOLLEY!" : "TRIPLE SHURIKEN FAN!";
+      const floatLbl = isValeena ? "FAN VOLLEY!" : "3x SHURIKEN!";
+      const col = isValeena ? "#ff758f" : "#56e8ff";
+      setMoveCallout(moveName);
+      spawnFloatText(p.x + p.w / 2, p.y - 10, floatLbl, col, 16);
       spawnBurst(p.x + p.w / 2 + p.facing * 28, p.y + p.h * 0.38, "#ffe17d", 10, 210);
-      [-0.2, 0, 0.2].forEach((ang) => {
-        const spd = 710;
+      [-0.19, 0, 0.19].forEach((ang) => {
+        const spd = isValeena ? 710 : 770;
         state.projectiles.push({
           id: state.nextEntityId++,
           owner: "player",
-          kind: "fan",
+          kind: f.rangedKind,
           x: p.x + p.w / 2 + p.facing * 32,
           y: p.y + p.h * 0.38,
           vx: Math.cos(ang) * spd * p.facing,
           vy: Math.sin(ang) * spd,
-          r: 16,
+          r: isValeena ? 16 : 13,
           rot: 0,
-          dmg: 22,
+          dmg: isValeena ? 22 : 20,
           pierceLeft: 1,
           hitIds: new Set(),
           life: 1.45,
@@ -2284,8 +2575,9 @@
       }
 
       if (p.parryWindow > 0) {
-        // PERFECT PARRY: Zero damage, refills Chi & Guard, stuns melee attacker!
+        // PERFECT PARRY: Zero damage, refills Chi & Guard, opens Counter-Strike window, stuns melee attacker!
         p.parryWindow = 0;
+        p.counterWindow = 0.65;
         p.blockFlashTimer = 0.3;
         p.guardEnergy = Math.min(p.maxGuard, p.guardEnergy + 30);
         p.chi = Math.min(p.maxChi, p.chi + 25);
@@ -2299,7 +2591,7 @@
         addShake(7);
         spawnBurst(cx + p.facing * 24, cy, "#ffe17d", 18, 320);
         spawnBurst(cx + p.facing * 24, cy, "#56e8ff", 12, 260);
-        spawnFloatText(cx, p.y - 14, "PERFECT PARRY!", "#ffe17d", 20);
+        spawnFloatText(cx, p.y - 14, "PARRY! COUNTER READY!", "#ffe17d", 19);
 
         if (opts.sourceEnemy && !opts.sourceEnemy.dead) {
           const e = opts.sourceEnemy;
@@ -2621,6 +2913,7 @@
     if (p.invulnTimer > 0) p.invulnTimer -= dt;
     if (p.hurtTimer > 0) p.hurtTimer -= dt;
     if (p.parryWindow > 0) p.parryWindow -= dt;
+    if (p.counterWindow > 0) p.counterWindow -= dt;
     if (p.guardBreakTimer > 0) p.guardBreakTimer -= dt;
     if (p.blockFlashTimer > 0) p.blockFlashTimer -= dt;
     if (p.landSquash > 0) p.landSquash = Math.max(0, p.landSquash - dt);
@@ -2630,7 +2923,7 @@
       if (p.lastMoveTimer <= 0) p.lastMoveName = "";
     }
 
-    // Valeena Hit 3 Twin Fan Flurry: trigger rapid 2nd cross-slash hit mid-swing!
+    // Hit 3 Double-Hit Flurry (M.Wilder Twin Shadow Cross / Valeena Twin Fan Flurry)
     if (p.flurryTimer > 0) {
       p.flurryTimer -= dt;
       if (p.flurryTimer <= 0 && p.attackKind === "flurry" && p.attackTimer > 0) {
@@ -2645,7 +2938,7 @@
           style: "arc",
           life: 0.16,
           maxLife: 0.16,
-          color: "#ffe17d",
+          color: f.id === "crimson_fan" ? "#ffe17d" : "#56e8ff",
         });
       }
     }
@@ -2730,20 +3023,21 @@
         }
       }
     } else if (p.meteorDiving) {
-      // Blazing crimson Meteor Dive trail
+      // Fighter-themed Dive Slam trail (Shadow Drop cyan vs Meteor Dive crimson)
+      const isVal = f.id === "crimson_fan";
       p.afterimageTick -= dt;
       if (p.afterimageTick <= 0) {
         p.afterimageTick = 0.035;
         state.afterimages.push({
           spriteKey: `${f.spritePrefix}_dash`,
-          tint: "crimson",
+          tint: isVal ? "crimson" : "shadow",
           x: p.x + p.w / 2,
           y: p.y + p.h,
           facing: p.facing,
           life: 0.18,
           maxLife: 0.18,
         });
-        spawnBurst(p.x + p.w / 2, p.y + p.h * 0.6, "#ff5d55", 2, 130);
+        spawnBurst(p.x + p.w / 2, p.y + p.h * 0.6, isVal ? "#ff5d55" : "#56e8ff", 2, 130);
       }
       p.vy = Math.min(980, p.vy + GRAVITY * 0.6 * dt);
     } else {
@@ -2777,33 +3071,37 @@
       p.wallSlide = 0;
       p.airComboStep = 0;
 
-      // VALEENA METEOR DIVE LANDING SLAM!
+      // DIVE LANDING SLAM (M.Wilder SHADOW SLAM! / Valeena METEOR SLAM!)
       if (p.meteorDiving) {
         p.meteorDiving = false;
         p.attackTimer = 0;
         p.vx = 0;
+        const isVal = f.id === "crimson_fan";
         const cx = p.x + p.w / 2;
         const footY = p.y + p.h;
-        setMoveCallout("METEOR SLAM!");
+        const slamName = isVal ? "METEOR SLAM!" : "SHADOW SLAM!";
+        const slamColor = isVal ? "#ff5d55" : "#56e8ff";
+        const waveCol = isVal ? "crimson" : "cyan";
+        setMoveCallout(slamName);
         SFX.hit(true);
         SFX.thunder();
         addShake(11);
-        spawnBurst(cx, footY - 8, "#ff5d55", 24, 340);
+        spawnBurst(cx, footY - 8, slamColor, 24, 340);
         spawnBurst(cx, footY - 8, "#ffe17d", 16, 280);
-        spawnFloatText(cx, p.y - 12, "METEOR SLAM!", "#ffe17d", 20);
+        spawnFloatText(cx, p.y - 12, slamName, "#ffe17d", 20);
         // AoE Slam damage around landing zone
         for (let i = 0; i < state.enemies.length; i++) {
           const e = state.enemies[i];
           if (!e.dead && Math.abs((e.x + e.w / 2) - cx) < 165 && Math.abs((e.y + e.h) - footY) < 90) {
             const dir = e.x + e.w / 2 >= cx ? 1 : -1;
-            damageEnemy(e, 44, dir, "METEOR 44!", "#ffe17d", true);
+            damageEnemy(e, 44, dir, isVal ? "METEOR 44!" : "SHADOW 44!", "#ffe17d", true);
             if (e.type !== "boss") e.vy = -340;
           }
         }
-        // Twin friendly crimson flame waves outward!
+        // Twin friendly shockwaves outward!
         state.shockwaves.push(
-          { owner: "player", x: cx - 22, y: footY, vx: -460, life: 0.55, w: 38, h: 44, dmg: 26, hitIds: new Set() },
-          { owner: "player", x: cx + 22, y: footY, vx: 460, life: 0.55, w: 38, h: 44, dmg: 26, hitIds: new Set() }
+          { owner: "player", color: waveCol, x: cx - 22, y: footY, vx: -460, life: 0.55, w: 38, h: 44, dmg: 26, hitIds: new Set() },
+          { owner: "player", color: waveCol, x: cx + 22, y: footY, vx: 460, life: 0.55, w: 38, h: 44, dmg: 26, hitIds: new Set() }
         );
       }
 
@@ -2830,12 +3128,14 @@
     }
 
     if (p.attackTimer > 0.03) {
+      const isVal = f.id === "crimson_fan";
       const is360 = p.attackKind === "cyclone" || p.attackKind === "air_spin";
       const isTempest = p.attackKind === "tempest";
       const isUppercut = p.attackKind === "uppercut";
+      const isCounter = p.attackKind === "counter";
       const reach = is360
         ? p.w + 158
-        : (isTempest ? 114 : p.attackStep === 3 ? 98 : 84) + f.reachBonus;
+        : (isCounter ? 122 : isTempest ? 114 : p.attackStep === 3 ? 98 : 84) + f.reachBonus;
       const sx = is360
         ? p.x - 79
         : p.facing === 1
@@ -2850,35 +3150,41 @@
           p.attackHitIds.add(e.id);
           const knockDir = is360 ? (e.x + e.w / 2 >= p.x + p.w / 2 ? 1 : -1) : p.facing;
           let dmg = f.slashDmg[Math.min(f.slashDmg.length - 1, Math.max(0, p.attackStep - 1))];
-          let isFinisher = isTempest || (f.id !== "crimson_fan" && p.attackStep === 3);
+          let isFinisher = isTempest || isCounter || isUppercut;
           let label = isFinisher ? `CRIT ${dmg}!` : null;
           let col = isFinisher ? f.finisherColor : "#ffffff";
 
-          if (isUppercut) {
+          if (isCounter) {
+            dmg = 56;
+            isFinisher = true;
+            label = "COUNTER 56!";
+            col = "#ffe17d";
+          } else if (isUppercut) {
             dmg = 46;
             isFinisher = true;
-            label = "PHOENIX 46!";
-            col = "#ffe17d";
+            label = isVal ? "PHOENIX 46!" : "LIGHTNING 46!";
+            col = isVal ? "#ffe17d" : "#56e8ff";
           } else if (isTempest) {
-            dmg = 52;
-            label = "TEMPEST 52!";
+            dmg = isVal ? 52 : 54;
+            label = isVal ? "TEMPEST 52!" : "IAIDO 54!";
             col = "#ffe17d";
           } else if (is360) {
             dmg = p.attackKind === "air_spin" ? 32 : 34;
             label = `SPIN ${dmg}`;
-            col = "#ff758f";
+            col = isVal ? "#ff758f" : "#56e8ff";
           } else if (p.attackKind === "meteor") {
             dmg = 26;
-            label = "DIVE 26";
-            col = "#ff758f";
+            label = isVal ? "DIVE 26" : "DROP 26";
+            col = isVal ? "#ff758f" : "#56e8ff";
           }
 
-          p.chi = Math.min(p.maxChi, p.chi + (isTempest ? 18 : isFinisher ? 14 : 9));
+          p.chi = Math.min(p.maxChi, p.chi + (isCounter ? 20 : isTempest ? 18 : isFinisher ? 14 : 9));
           damageEnemy(e, dmg, knockDir, label, col, isFinisher);
 
-          // Aerial juggle launch on Phoenix Uppercut & Rising Crescent!
+          // Aerial juggle launch on Uppercut, Lift, and Parry Counter-Strike!
           if (e.type !== "boss") {
             if (isUppercut) e.vy = -460;
+            else if (isCounter) e.vy = -310;
             else if (p.attackKind === "lift") e.vy = -270;
           }
         }
@@ -3240,6 +3546,7 @@
               pr.dmg = 52;
               pr.life = 1.65;
               p.parryWindow = 0;
+              p.counterWindow = 0.65;
               p.blockFlashTimer = 0.3;
               p.guardEnergy = Math.min(p.maxGuard, p.guardEnergy + 25);
               p.chi = Math.min(p.maxChi, p.chi + 25);
@@ -3252,7 +3559,7 @@
               addShake(6);
               spawnBurst(pr.x, pr.y, "#ffe17d", 16, 310);
               spawnBurst(pr.x, pr.y, "#56e8ff", 10, 240);
-              spawnFloatText(pr.x, pr.y - 18, "PERFECT PARRY!", "#ffe17d", 20);
+              spawnFloatText(pr.x, pr.y - 18, "PARRY! COUNTER READY!", "#ffe17d", 19);
             } else {
               // Normal Block deflects/destroys projectile for 0 HP damage
               p.guardEnergy = Math.max(0, p.guardEnergy - 14);
@@ -3290,12 +3597,20 @@
       sw.life -= dt;
       let consumed = false;
       if (sw.owner === "player") {
+        const isCyan = sw.color === "cyan";
         for (let j = 0; j < state.enemies.length; j++) {
           const e = state.enemies[j];
           const hitAlready = sw.hitIds && sw.hitIds.has(e.id);
           if (!e.dead && !hitAlready && rectsOverlap(sw.x - sw.w / 2, sw.y - sw.h, sw.w, sw.h, e.x, e.y, e.w, e.h)) {
             if (sw.hitIds) sw.hitIds.add(e.id);
-            damageEnemy(e, sw.dmg, Math.sign(sw.vx) || 1, `FLAME ${sw.dmg}!`, "#ffe17d", true);
+            damageEnemy(
+              e,
+              sw.dmg,
+              Math.sign(sw.vx) || 1,
+              isCyan ? `BLADE ${sw.dmg}!` : `FLAME ${sw.dmg}!`,
+              isCyan ? "#56e8ff" : "#ffe17d",
+              true
+            );
           }
         }
       } else {
@@ -4589,25 +4904,48 @@
   function drawShockwaves() {
     for (let i = 0; i < state.shockwaves.length; i++) {
       const sw = state.shockwaves[i];
+      const isCyan = sw.color === "cyan";
       ctx.save();
       ctx.translate(sw.x, sw.y);
       ctx.scale(Math.sign(sw.vx) || 1, 1);
-      ctx.fillStyle = "#ff5d38";
-      ctx.strokeStyle = "#111622";
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(-18, 0);
-      ctx.quadraticCurveTo(6, -sw.h * 1.15, 18, 0);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
 
-      ctx.fillStyle = "#ffe08a";
-      ctx.beginPath();
-      ctx.moveTo(-9, 0);
-      ctx.quadraticCurveTo(4, -sw.h * 0.65, 10, 0);
-      ctx.closePath();
-      ctx.fill();
+      if (isCyan) {
+        ctx.fillStyle = "#18b8d6";
+        ctx.strokeStyle = "#111622";
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(-16, 0);
+        ctx.quadraticCurveTo(10, -sw.h * 1.24, 22, -4);
+        ctx.quadraticCurveTo(10, -sw.h * 0.42, 16, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#d9fbff";
+        ctx.beginPath();
+        ctx.moveTo(-8, 0);
+        ctx.quadraticCurveTo(9, -sw.h * 0.85, 16, -2);
+        ctx.quadraticCurveTo(7, -sw.h * 0.35, 10, 0);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        ctx.fillStyle = "#ff5d38";
+        ctx.strokeStyle = "#111622";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(-18, 0);
+        ctx.quadraticCurveTo(6, -sw.h * 1.15, 18, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#ffe08a";
+        ctx.beginPath();
+        ctx.moveTo(-9, 0);
+        ctx.quadraticCurveTo(4, -sw.h * 0.65, 10, 0);
+        ctx.closePath();
+        ctx.fill();
+      }
       ctx.restore();
     }
   }

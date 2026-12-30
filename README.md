@@ -1,39 +1,44 @@
 # Shadow Suit: Rooftop Blade
 
-A 4-stage, 2-character 2D mobile-first ninja action platformer featuring cel-shaded graphic-novel art, unique multi-tier boards with interactive stage mechanics, multi-touch mobile controls, keyboard support, katana & war-fan combo combat, kunai parrying, Shadow/Blaze Dash, and escalating Oni Shogun boss fights.
+A 6-chapter, 2-character 2D mobile-first ninja action platformer featuring cel-shaded graphic-novel art, unique multi-tier boards with interactive stage mechanics, multi-touch mobile controls, keyboard support, 5-hit katana & war-fan combo chains, aerial dive slams, Perfect Parry Counter-Strikes, Shadow/Blaze Dash, and escalating Syndicate boss fights.
 
 ## Playable Ninjas
 
 | Character | Weapon | Max HP | Melee Style | Ranged (`K` / Touch) | Dash (`Shift` / Dash) |
 | --- | --- | --- | --- | --- | --- |
-| **M.Wilder** | Katana & Shuriken | 100 | Fast 3-hit cyan katana combo | 4-point steel Shuriken (16 Chi) | **Shadow Cut** (cyan afterimages, 34 dmg) |
-| **Valeena** | Blossom War Fan | 115 | 5-hit War Fan chain, 360° Cyclone Spin, Crimson Tempest Flame Wave, Phoenix Uppercut & Meteor Dive | **Spinning War Fan** (18 Chi, pierces 1) / **3x Blossom Fan Volley** (Slash → Fan) | **Blaze Cut** (crimson afterimages, 38 dmg) |
+| **M.Wilder** | Shadow Katana & Shuriken | 100 | 5-hit Moonlight Iaido chain, 360° Phantom Spin, Cyan Blade Wave, Lightning Fang Uppercut & Shadow Drop | **Steel Shuriken** (16 Chi) / **3x Triple Shuriken Volley** (Slash → Star) | **Shadow Cut** (cyan afterimages, 34 dmg) |
+| **Valeena** | Crimson Blossom War Fan | 115 | 5-hit War Fan chain, 360° Cyclone Spin, Crimson Tempest Flame Wave, Phoenix Uppercut & Meteor Dive | **Spinning War Fan** (18 Chi, pierces 1) / **3x Blossom Fan Volley** (Slash → Fan) | **Blaze Cut** (crimson afterimages, 38 dmg) |
 
-### Valeena's Attack Combos
-- **5-Hit Ground Chain (`Slash ×5` / `J ×5`)**: *Blossom Sweep* → *Rising Crescent* (lifts foes) → *Twin Fan Flurry* (double-hit X-slash) → *Cyclone Spin* (360° front & back vortex) → **Crimson Tempest** (52 dmg finisher + launches a piercing Crimson Flame Wave!)
-- **Phoenix Uppercut (`Dash → Slash` / `Shift → J`)**: Cancels Blaze Dash straight into a rising crimson-gold flame uppercut (`46` dmg) that launches Valeena and enemies into aerial juggle height.
-- **3-Hit Aerial Combo & Meteor Dive (`Jump + Slash ×3` or `Down + Slash` mid-air)**: *Sky Fan Sweep* → *Blossom Whirlwind* (360° mid-air spin) → **Meteor Dive & Meteor Slam** (fiery dive-bomb dealing `44` AoE damage + twin crimson ground shockwaves on landing).
-- **Blossom Fan Volley (`Slash → Fan` / `J → K`)**: Cancels any melee hit into a 3-fan spread of spinning piercing crimson War Fans.
+### Full Character Attack Combos (M.Wilder & Valeena)
+- **5-Hit Ground Chain (`Slash ×5` / `J ×5`)**:
+  - **M.Wilder**: *Iaido Draw* → *Sky Fang Lift* (lifts foes) → *Twin Shadow Cross* (double-hit X-slash) → *Phantom Spin* (360° slash) → **Moonlight Iaido** (`54` dmg finisher + launches a piercing Cyan Blade Wave!)
+  - **Valeena**: *Blossom Sweep* → *Rising Crescent* (lifts foes) → *Twin Fan Flurry* (double-hit X-slash) → *Cyclone Spin* (360° vortex) → **Crimson Tempest** (`52` dmg finisher + launches a piercing Crimson Flame Wave!)
+- **Dash-Cancel Uppercut (`Dash → Slash` / `Shift → J`)**: Cancels Dash straight into **Lightning Fang** (M.Wilder) or **Phoenix Uppercut** (Valeena) (`46` dmg) launching both hero and enemies into aerial juggle height.
+- **3-Hit Aerial Combo & Dive Slam (`Jump + Slash ×3` or `Down + Slash` mid-air)**: Air Sweep → 360° Mid-Air Spin (*Gale Spin Slash* / *Blossom Whirlwind*) → **Shadow Drop** / **Meteor Dive** (`44` AoE slam damage + twin ground shockwaves on landing).
+- **3-Projectile Combo Volley (`Slash → Star/Fan` / `J → K`)**: Cancels any melee hit into a 3-way spread (**Triple Shuriken Volley** / **Blossom Fan Volley**).
+- **Parry Counter-Strike (`Perfect Parry → Slash` / `E → J`)**: Tap Block right on impact for a **Perfect Parry**, then immediately press Slash within `0.65s` to unleash **Iaido Counter** / **Crimson Counter** (`56` dmg + high-speed piercing shockwave).
 
-## 4-Chapter Storyline & Side-Scrolling Boards
+## 6-Chapter Storyline & Side-Scrolling Boards
 
-Each chapter is a **3,600–4,200px long side-scrolling run** divided into **4 sequential story zones** with checkpoint signposts, placed mid-stage Heart/Chi pickups, pulsing `GO ▶` advance prompts, a live stage progress bar, and character-specific graphic-novel dialogue cutscenes for **M.Wilder** and **Valeena**.
+Each chapter is a **3,600–4,500px long side-scrolling run** divided into **4 sequential story zones** with checkpoint signposts, placed mid-stage Heart/Chi pickups, pulsing `GO ▶` advance prompts, a live stage progress bar, and character-specific graphic-novel dialogue cutscenes for **M.Wilder** and **Valeena**.
 
 | Chapter | Board | Length & Zones | Boss | Signature Story & Board Mechanics |
 | --- | --- | --- | --- | --- |
 | **Chapter 1** | **Dusk Rooftop** (*Ambush at Sundown*) | 3,600px • 4 Zones | Oni Shogun | Penthouse Terrace → Skywalk Crossing → Water-Tower Ridge → East Helipad Boss Deck |
-| **Chapter 2** | **Neon Subway** (*Midnight Express*) | 3,900px • 4 Zones | Cyber Oni Captain | West Rail Yard → High-Voltage Viaduct (**4 Steam Boost Vents** & **4 Live Rail Coils**) → Signal Gantry → Depot Boss |
-| **Chapter 3** | **Crimson Pagoda** (*Moonlit Shrine*) | 3,800px • 4 Zones | Crimson Shogun | Outer Lantern Gate → Twin Torii Courtyard (**4 Wall-Jump Torii Pillars**, swaying lanterns & petals) → Upper Shrine → Sanctum Boss |
-| **Chapter 4** | **Storm Citadel** (*Crown of Thunder*) | 4,200px • 4 Zones | Grand Shogun Overlord | Storm Approach → Thunder Gauntlet (**Telegraphed Storm Lightning Strikes** & pouring rain) → Command Gantry → Summit `H` Helipad Finale |
+| **Chapter 2** | **Neon Subway** (*Midnight Express*) | 3,900px • 4 Zones | Cyber Oni Captain | West Rail Yard → High-Voltage Viaduct (**Steam Boost Vents** & **Live Rail Coils**) → Signal Gantry → Depot Boss |
+| **Chapter 3** | **Crimson Pagoda** (*Moonlit Shrine*) | 3,800px • 4 Zones | Crimson Shogun | Outer Lantern Gate → Twin Torii Courtyard (**Wall-Jump Torii Pillars**, swaying lanterns & petals) → Upper Shrine → Sanctum Boss |
+| **Chapter 4** | **Storm Citadel** (*Crown of Thunder*) | 4,200px • 4 Zones | Grand Shogun Overlord | Storm Approach → Thunder Gauntlet (**Telegraphed Storm Lightning Strikes** & pouring rain) → Command Gantry → Summit `H` Helipad |
+| **Chapter 5** | **Shadow Docks** (*Harbor Lockdown*) | 4,300px • 4 Zones | Iron Kraken Warlord | Container Pier 7 → Crane Gantry Lockdown → High-Voltage Drydock (**4 Steam Vents** + **3 Live Arc Coils**) → Warship Pier Boss |
+| **Chapter 6** | **Obsidian Dojo** (*Heart of the Syndicate*) | 4,500px • 4 Zones | Emperor Kurogane | Magma Gate → Dragon Pillar Hall → Sanctum of Ember (**Wall-Jump Pillars** + **Thermal Vents** + **Storm Lightning**) → Emperor's Throne Finale |
 
 Per-stage clear status, best scores, and Shinobi Ranks (`S` / `A` / `B` / `C`) are saved automatically in `localStorage`.
 
 ## Project Structure
 
-- `index.html` — Game shell, Stage Select board grid, HUD, Stage Clear / Pause / Game Over overlays, and mobile touch controls
-- `styles.css` — Graphic-novel styling, stage cards, comic ink outlines, and narrow-viewport responsive layout
-- `game.js` — 60fps HTML5 Canvas multi-stage engine, physics, board hazards, enemy/boss AI, VFX, and procedural Web Audio SFX
-- `assets/` — Custom transparent character sprites, Syndicate enemies, hero portrait/title artwork, and 4 unique cel-shaded stage backdrops (`.webp` / `.png`)
+- `index.html` — Game shell, Title Cover, Character Select & Skills showcase, 6-Chapter board grid, HUD, and mobile touch controls
+- `styles.css` — Graphic-novel styling, stage cards, comic ink outlines, and responsive mobile/desktop layouts
+- `game.js` — 60fps HTML5 Canvas multi-stage engine, physics, 5-hit combo & parry counter system, board hazards, enemy/boss AI, VFX, and procedural Web Audio SFX
+- `assets/` — Custom transparent character sprites, Syndicate enemies, hero portrait/title artwork, and 6 unique cel-shaded stage backdrops (`.webp` / `.png`)
 
 ## Controls
 
