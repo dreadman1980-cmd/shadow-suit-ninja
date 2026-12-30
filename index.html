@@ -49,6 +49,15 @@
 
       <div class="hud-right">
         <div class="hud-actions">
+          <button id="btn-comms" class="icon-btn comms-btn" type="button" title="Shinobi Comms (T)" aria-label="Open Shinobi Comms">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/>
+              <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/>
+              <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+              <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/>
+              <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/>
+            </svg>
+          </button>
           <button id="btn-touch-toggle" class="icon-btn" type="button" title="Toggle Touch Controls" aria-label="Toggle Touch Controls">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="6" width="20" height="12" rx="3"/>
@@ -106,19 +115,41 @@
       </svg>
     </div>
 
-    <!-- Storyline Dialogue Overlay -->
+    <!-- Live Non-Blocking Partner Comms Toast (Mid-Combat Banter) -->
+    <aside id="comms-toast" class="comms-toast hidden" aria-live="polite" aria-label="Partner Comms">
+      <div class="comms-toast-avatar">
+        <img id="comms-toast-img" src="./assets/hero2_portrait.webp" alt="Partner Portrait" />
+        <div class="comms-scanlines" aria-hidden="true"></div>
+      </div>
+      <div class="comms-toast-body">
+        <div class="comms-toast-meta">
+          <span id="comms-toast-speaker" class="comms-toast-speaker">VALEENA</span>
+          <span class="comms-wave-pill"><span class="comms-bars" aria-hidden="true"><i></i><i></i><i></i></span>COMMS</span>
+        </div>
+        <p id="comms-toast-text" class="comms-toast-text">Clean combo, Wilder! Keep pressing east!</p>
+      </div>
+    </aside>
+
+    <!-- Storyline Dialogue Overlay (M.Wilder <-> Valeena Comms & Boss Banter) -->
     <section id="dialogue-overlay" class="hidden" aria-label="Story Cutscene">
       <div id="dialogue-card" class="dialogue-card">
         <div class="dialogue-portrait">
           <img id="dialogue-portrait-img" src="./assets/hero_portrait.webp" alt="Speaker Portrait" />
+          <div class="comms-scanlines" aria-hidden="true"></div>
         </div>
         <div class="dialogue-body">
           <div class="dialogue-header">
-            <span id="dialogue-speaker" class="dialogue-speaker">M.Wilder</span>
+            <div class="dialogue-speaker-group">
+              <span id="dialogue-speaker" class="dialogue-speaker">M.Wilder</span>
+              <span id="dialogue-channel" class="dialogue-channel">ON FIELD</span>
+            </div>
             <button id="btn-dialogue-skip" class="dialogue-skip" type="button">Skip</button>
           </div>
           <p id="dialogue-text" class="dialogue-text">The Syndicate locked down the skyline. Time to cut through.</p>
-          <div class="dialogue-next">Tap or Press Space ▸</div>
+          <div class="dialogue-footer">
+            <span id="dialogue-progress" class="dialogue-progress">1 / 2</span>
+            <div class="dialogue-next">Tap or Press Space ▸</div>
+          </div>
         </div>
       </div>
     </section>
@@ -181,6 +212,7 @@
       <span><kbd>K</kbd>/<kbd>X</kbd> Star/Fan</span>
       <span><kbd>E</kbd>/<kbd>C</kbd>/<kbd>U</kbd> Block &amp; Parry</span>
       <span><kbd>L</kbd>/<kbd>Shift</kbd> Dash</span>
+      <span><kbd>T</kbd> Comms</span>
     </div>
 
     <!-- Full-Screen Arcade Title Cover Screen -->

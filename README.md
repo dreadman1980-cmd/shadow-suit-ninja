@@ -51,6 +51,7 @@ Per-stage clear status, best scores, and Shinobi Ranks (`S` / `A` / `B` / `C`) a
 | Throw Shuriken / War Fan | `STAR` / `FAN` button | `K` / `X` |
 | **Block & Perfect Parry** | Hold **`BLOCK`** button (tap right on impact to Parry!) | `E` / `C` / `U` |
 | Shadow / Blaze Dash (28 Chi, invincible) | `DASH` button | `L` / `Shift` |
+| **Shinobi Comms (M.Wilder ↔ Valeena)** | Top-right Radio icon | `T` |
 | Pause / Switch Stage | Top-right Pause icon | `P` / `Esc` |
 
 ## Running Locally

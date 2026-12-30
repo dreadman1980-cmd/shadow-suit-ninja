@@ -31,10 +31,18 @@
   const waveBannerSubEl = document.getElementById("wave-banner-sub");
   const goIndicatorEl = document.getElementById("go-indicator");
 
+  const btnComms = document.getElementById("btn-comms");
+  const commsToastEl = document.getElementById("comms-toast");
+  const commsToastImg = document.getElementById("comms-toast-img");
+  const commsToastSpeakerEl = document.getElementById("comms-toast-speaker");
+  const commsToastTextEl = document.getElementById("comms-toast-text");
+
   const dialogueOverlay = document.getElementById("dialogue-overlay");
   const dialogueCard = document.getElementById("dialogue-card");
   const dialoguePortraitImg = document.getElementById("dialogue-portrait-img");
   const dialogueSpeakerEl = document.getElementById("dialogue-speaker");
+  const dialogueChannelEl = document.getElementById("dialogue-channel");
+  const dialogueProgressEl = document.getElementById("dialogue-progress");
   const dialogueTextEl = document.getElementById("dialogue-text");
   const btnDialogueSkip = document.getElementById("btn-dialogue-skip");
 
@@ -348,22 +356,29 @@
       introDialogue: (f) =>
         f.id === "crimson_fan"
           ? [
-              { speaker: "hero", text: "The Crimson Syndicate locked down every tower at dusk. Bad mistake putting a bounty on my head." },
-              { speaker: "hero", text: "Oni Shogun is waiting at the East Helipad. Let's sweep these rooftops clean." },
+              { speaker: "partner", text: "Valeena, you copy? Syndicate squads just locked down the entire penthouse skyline at sundown." },
+              { speaker: "hero", text: "Loud and clear, M.Wilder. Putting a bounty on our heads was their first mistake—getting in my way is their second." },
+              { speaker: "partner", text: "I'm tracking Oni Shogun's signal on the East Helipad. Cut through the rooftops—I've got your overwatch on comms." },
+              { speaker: "hero", text: "Keep the channel open and try to keep up with my combo counter!" },
             ]
           : [
-              { speaker: "hero", text: "Syndicate scouts took the penthouse district at sundown. They want the Shadow Suit buried tonight." },
-              { speaker: "hero", text: "Oni Shogun's signal is coming from the far east deck. Move forward—leave none standing." },
+              { speaker: "partner", text: "M.Wilder, comms check! Crimson Syndicate scouts just sealed the penthouse district." },
+              { speaker: "hero", text: "I read you, Valeena. They want the Shadow Suit buried before nightfall." },
+              { speaker: "partner", text: "Not on our watch. Oni Shogun's waiting on the far east deck—I'll feed you intel from the upper towers." },
+              { speaker: "hero", text: "Copy that. Moving east—watch my six." },
             ],
-      outroDialogue: (f) => [
-        {
-          speaker: "hero",
-          text:
-            f.id === "crimson_fan"
-              ? "Oni Shogun dropped an encrypted rail pass... The Syndicate is moving weapons through the Neon Subway."
-              : "Got his transponder. The Syndicate's next shipment rolls across the Neon Subway viaduct at midnight.",
-        },
-      ],
+      outroDialogue: (f) =>
+        f.id === "crimson_fan"
+          ? [
+              { speaker: "hero", text: "Oni Shogun's down, Wilder! He dropped an encrypted rail pass—looks like a midnight weapons shipment." },
+              { speaker: "partner", text: "Nice work, Valeena. I just triangulated the transponder—it pings straight to the Neon Subway viaduct." },
+              { speaker: "hero", text: "Then I'm catching the midnight express. Meet you on comms underground!" },
+            ]
+          : [
+              { speaker: "hero", text: "Helipad's clear, Valeena. Pulled an encrypted rail transponder off Oni Shogun." },
+              { speaker: "partner", text: "Running a trace now... got it! The Syndicate's weapons train crosses the Neon Subway viaduct at midnight." },
+              { speaker: "hero", text: "Heading down to the tracks now. Keep those eyes sharp." },
+            ],
       platforms: [
         // Zone 1: Penthouse Terrace (0..1050)
         { x: 180, y: 452, w: 230, h: 16, style: "hvac" },
@@ -409,15 +424,16 @@
           lockL: 1020,
           lockR: 1980,
           queue: ["ronin", "kunai", "ronin", "kunai", "ronin"],
-          dialogue: (f) => [
-            {
-              speaker: "hero",
-              text:
-                f.id === "crimson_fan"
-                  ? "Snipers along the upper catwalks—I'll deflect their kunai right back at them!"
-                  : "Ambush on the skywalk. Watch the kunai fire and keep pushing east.",
-            },
-          ],
+          dialogue: (f) =>
+            f.id === "crimson_fan"
+              ? [
+                  { speaker: "partner", text: "Heads up, Valeena—kunai snipers just took position along the upper catwalks!" },
+                  { speaker: "hero", text: "Good eyes, Wilder. I'll deflect their daggers right back in their faces!" },
+                ]
+              : [
+                  { speaker: "partner", text: "Ambush on the skywalk, Wilder! Kunai throwers up high and ronin closing in!" },
+                  { speaker: "hero", text: "Got them in sight, Valeena. Time to test out the 5-hit Moonlight Iaido." },
+                ],
         },
         {
           title: "WATER-TOWER RIDGE",
@@ -436,11 +452,18 @@
           dialogue: (f) => [
             { speaker: "boss", name: "ONI SHOGUN", text: `You made it across my rooftops, ${f.name}. Your run ends on this deck!` },
             {
+              speaker: "partner",
+              text:
+                f.id === "crimson_fan"
+                  ? "Watch his heavy overhead swing, Valeena—parry the glint and punish with Crimson Counter!"
+                  : "Heavy armor, Wilder—watch the blade glint, Perfect Parry, and launch him with Iaido Counter!",
+            },
+            {
               speaker: "hero",
               text:
                 f.id === "crimson_fan"
-                  ? "All that heavy armor won't save you from my war fan, Shogun."
-                  : "You're just the first gatekeeper. Step aside or fall.",
+                  ? "All that steel won't save you from my war fan, Shogun. Watch this, Wilder!"
+                  : "Copy that, Valeena. Step aside or fall, Shogun.",
             },
           ],
         },
@@ -470,24 +493,30 @@
       railMidColor: "#394863",
       moteColors: ["#56e8ff", "#ff8e53"],
       weather: "sparks",
-      introDialogue: (f) => [
-        {
-          speaker: "hero",
-          text:
-            f.id === "crimson_fan"
-              ? "Midnight on the elevated metro viaduct. Watch those steam vents—they'll launch us straight onto the upper gantries!"
-              : "The Syndicate's weapons train runs through this viaduct. Ride the steam vents and stay clear of the live rail coils.",
-        },
-      ],
-      outroDialogue: (f) => [
-        {
-          speaker: "hero",
-          text:
-            f.id === "crimson_fan"
-              ? "The viaduct is clear. Ahead lies the Crimson Pagoda district—time to storm their inner sanctum."
-              : "Captain's down. The trail leads up to the moonlit Crimson Pagoda district.",
-        },
-      ],
+      introDialogue: (f) =>
+        f.id === "crimson_fan"
+          ? [
+              { speaker: "hero", text: "Made it to the elevated Neon Subway viaduct, M.Wilder. These steam vents are howling!" },
+              { speaker: "partner", text: "Use those updrafts to clear the live third-rail coils, Valeena. Cyber Oni Captain is fortifying the east depot." },
+              { speaker: "hero", text: "High voltage and heavy steel—just my style. Stay on my ear, Wilder!" },
+            ]
+          : [
+              { speaker: "hero", text: "Valeena, I'm on the Neon Subway tracks. Syndicate weapons train is locked down up ahead." },
+              { speaker: "partner", text: "Careful on the rails, Wilder! Ride the steam vents to vault the live coils and drop down with Shadow Drop!" },
+              { speaker: "hero", text: "Understood. Cutting straight to the Cyber Oni Captain." },
+            ],
+      outroDialogue: (f) =>
+        f.id === "crimson_fan"
+          ? [
+              { speaker: "hero", text: "Cyber Oni Captain is offline and the midnight train's derailed, Wilder!" },
+              { speaker: "partner", text: "Just intercepted his last transmission—the Syndicate's inner council fell back to the Crimson Pagoda." },
+              { speaker: "hero", text: "Moonlit rooftops and ancient lanterns? Let's storm their shrine next!" },
+            ]
+          : [
+              { speaker: "hero", text: "Captain's down, Valeena. Viaduct is clear." },
+              { speaker: "partner", text: "Awesome run, M.Wilder! His signal leads up to the moonlit Crimson Pagoda district—I'll meet you on overwatch there." },
+              { speaker: "hero", text: "Moving out. Keep comms hot." },
+            ],
       platforms: [
         // Zone 1: West Rail Yard
         { x: 160, y: 452, w: 280, h: 18, style: "train" },
@@ -544,8 +573,19 @@
           lockL: 1160,
           lockR: 2220,
           queue: ["ronin", "ronin", "kunai", "ronin", "kunai", "ronin"],
-          dialogue: () => [
+          dialogue: (f) => [
             { speaker: "boss", name: "SYNDICATE RADIO", text: "Energize the third-rail coils! Don't let the intruder reach the depot!" },
+            {
+              speaker: "partner",
+              text:
+                f.id === "crimson_fan"
+                  ? "They just spiked the track grid, Valeena! Stay on the train roofs and gantries!"
+                  : "Power surge across the viaduct, Wilder! Jump off the steam pipes whenever those pads flash!",
+            },
+            {
+              speaker: "hero",
+              text: f.id === "crimson_fan" ? "Got it, Wilder—let's turn up the heat!" : "Read you, Valeena. Pushing through.",
+            },
           ],
         },
         {
@@ -565,11 +605,18 @@
           dialogue: (f) => [
             { speaker: "boss", name: "CYBER ONI CAPTAIN", text: `End of the line, ${f.name}! Nobody hijacks my midnight express.` },
             {
+              speaker: "partner",
+              text:
+                f.id === "crimson_fan"
+                  ? "He's faster than Oni Shogun, Valeena—use Blaze Dash into Phoenix Uppercut when he recovers!"
+                  : "Careful, Wilder—Cyber Oni chains shockwaves! Jump the wave and slice back with Lightning Fang!",
+            },
+            {
               speaker: "hero",
               text:
                 f.id === "crimson_fan"
-                  ? "I'm not here for a ticket—I'm shutting your whole line down!"
-                  : "Then consider this your final stop, Captain.",
+                  ? "I'm not here for a ticket, Captain—I'm shutting your whole line down!"
+                  : "Consider this your final stop, Captain.",
             },
           ],
         },
@@ -599,24 +646,32 @@
       railMidColor: "#7c2320",
       moteColors: ["#ffb36b", "#ff758f"],
       weather: "petals",
-      introDialogue: (f) => [
-        {
-          speaker: "hero",
-          text:
-            f.id === "crimson_fan"
-              ? "The moonlit pagoda roofs... This is home turf for a kunoichi. Wall-jump off the Torii pillars to take the high ground!"
-              : "The Syndicate's ancient shrine district. Use the crimson Torii pillars to vault above their ambushes.",
-        },
-      ],
-      outroDialogue: (f) => [
-        {
-          speaker: "hero",
-          text:
-            f.id === "crimson_fan"
-              ? "The Crimson Shogun has fallen. Only one target left—the Storm Citadel spire above the clouds."
-              : "Shrine cleared. The Overlord's Citadel spire is lighting up the storm clouds ahead.",
-        },
-      ],
+      introDialogue: (f) =>
+        f.id === "crimson_fan"
+          ? [
+              { speaker: "hero", text: "Moonlit lanterns and cherry blossoms... This shrine district feels like home turf, M.Wilder." },
+              { speaker: "partner", text: "Don't let the view fool you, Valeena—Syndicate elites are hiding in the eaves. Kick off the red Torii pillars to take the high ground." },
+              { speaker: "hero", text: "Already on it. Watch how fast a kunoichi clears these roofs!" },
+            ]
+          : [
+              { speaker: "partner", text: "M.Wilder, welcome to the Crimson Pagoda! Use those tall Torii pillars to wall-jump straight over their traps." },
+              { speaker: "hero", text: "Copy, Valeena. Shrine guards are fanning out beneath the lanterns." },
+              { speaker: "partner", text: "Crimson Shogun is guarding the inner sanctum roof. Chain your air combos and stay sharp!" },
+              { speaker: "hero", text: "Moving in. Keep tracking their reinforcements." },
+            ],
+      outroDialogue: (f) =>
+        f.id === "crimson_fan"
+          ? [
+              { speaker: "hero", text: "Crimson Shogun's down, Wilder! The temple belongs to the city again." },
+              { speaker: "partner", text: "Look up above the storm clouds, Valeena—Storm Citadel's lightning spire just powered on." },
+              { speaker: "hero", text: "Grand Shogun Overlord's calling us out? Tell him we're coming straight to his helipad!" },
+            ]
+          : [
+              { speaker: "hero", text: "Moonlit Sanctum is clear, Valeena. Crimson Shogun won't be standing back up." },
+              { speaker: "partner", text: "Look at the sky, Wilder—Storm Citadel's spire is lighting up above the clouds! That's the Overlord's command tower." },
+              { speaker: "hero", text: "Then we climb into the storm next. Ready on comms?" },
+              { speaker: "partner", text: "Always, Shadow Suit. Let's go!" },
+            ],
       platforms: [
         // Zone 1: Outer Lantern Gate
         { x: 150, y: 452, w: 250, h: 16, style: "pagoda", lanterns: true },
@@ -667,15 +722,16 @@
           lockL: 1120,
           lockR: 2140,
           queue: ["kunai", "ronin", "ronin", "kunai", "ronin", "kunai"],
-          dialogue: (f) => [
-            {
-              speaker: "hero",
-              text:
-                f.id === "crimson_fan"
-                  ? "Their shadow circle is closing in beneath the lanterns. Let's dance!"
-                  : "Elite shrine guards ahead. Stay airborne and parry their daggers.",
-            },
-          ],
+          dialogue: (f) =>
+            f.id === "crimson_fan"
+              ? [
+                  { speaker: "partner", text: "Multiple thermal contacts closing in beneath the lanterns, Valeena—watch your flank!" },
+                  { speaker: "hero", text: "Perfect! More targets for my 360° Cyclone Spin. Let's dance!" },
+                ]
+              : [
+                  { speaker: "partner", text: "Wilder, elite shrine guards just dropped into the courtyard!" },
+                  { speaker: "hero", text: "I see them, Valeena. Staying airborne and parrying their daggers." },
+                ],
         },
         {
           title: "UPPER SHRINE EAVES",
@@ -699,6 +755,13 @@
                 f.id === "crimson_fan"
                   ? "Your Syndicate twisted this temple into a fortress. I'm taking it back!"
                   : "Point me to the Overlord, or meet the same fate as the rest.",
+            },
+            {
+              speaker: "partner",
+              text:
+                f.id === "crimson_fan"
+                  ? "Use the center Torii pillar to break his line of sight, Valeena—then dive-slam him!"
+                  : "Don't let him corner you, Wilder—vault the Torii pillar and hit him with Moonlight Iaido!",
             },
           ],
         },
@@ -729,23 +792,34 @@
       moteColors: ["#8ceeff", "#ffe08a"],
       weather: "rain",
       helipadX: 3670,
-      introDialogue: (f) => [
-        {
-          speaker: "hero",
-          text:
-            f.id === "crimson_fan"
-              ? "Above the clouds at last. Rain, thunder, and the entire Syndicate guard between me and the Overlord."
-              : "Storm Citadel spire—the command tower of the Crimson Syndicate. Watch the sky for lightning strikes and push to the summit helipad.",
-        },
-      ],
+      introDialogue: (f) =>
+        f.id === "crimson_fan"
+          ? [
+              { speaker: "hero", text: "Above the clouds at last, M.Wilder. Pouring rain, live lightning, and the Overlord's whole guard." },
+              { speaker: "partner", text: "Static's trying to jam our frequency, Valeena—watch for the vertical warning beams before lightning strikes!" },
+              { speaker: "hero", text: "I'll dash right past the thunder and meet the Overlord on his summit helipad!" },
+            ]
+          : [
+              { speaker: "partner", text: "M.Wilder, can you hear me through this storm? Storm Citadel's radar is lighting up red!" },
+              { speaker: "hero", text: "Loud enough, Valeena. Lightning's striking right across the approach bridge." },
+              { speaker: "partner", text: "Shadow Dash straight out of the warning beams and hold Block if you get pinned—Grand Shogun Overlord's waiting at the summit!" },
+              { speaker: "hero", text: "On my way. Stay on the line." },
+            ],
       outroDialogue: (f) => [
         { speaker: "boss", name: "GRAND SHOGUN OVERLORD", text: "Fool... You think I was the true master? The Shadow Docks fleet is already launching for Emperor Kurogane!" },
         {
+          speaker: "partner",
+          text:
+            f.id === "crimson_fan"
+              ? "Valeena! I just picked up an encrypted naval beacon down at the Shadow Docks—he wasn't bluffing!"
+              : "Wilder! Radar's going crazy down at Pier 7—the Shadow Docks armada is fueling up right now!",
+        },
+        {
           speaker: "hero",
           text:
             f.id === "crimson_fan"
-              ? "An Emperor behind the Syndicate?! Intercepting the Shadow Docks right now—no warship leaves this bay!"
-              : "Tracked the distress beacon to the Shadow Docks. Heading straight to the harbor before Kurogane escapes.",
+              ? "An Emperor behind the Syndicate?! Drop the coordinates, Wilder—no warship leaves our bay tonight!"
+              : "Lock the coordinates, Valeena. We're hitting the Shadow Docks before Kurogane slips away.",
         },
       ],
       platforms: [
@@ -795,8 +869,15 @@
           lockL: 1200,
           lockR: 2300,
           queue: ["kunai", "ronin", "ronin", "kunai", "ronin", "kunai", "ronin"],
-          dialogue: () => [
+          dialogue: (f) => [
             { speaker: "boss", name: "GRAND OVERLORD", text: "Let the storm strike them down! Hold the bridge at all costs!" },
+            {
+              speaker: "partner",
+              text:
+                f.id === "crimson_fan"
+                  ? "Weather array is surging, Valeena—keep moving between lightning strikes!"
+                  : "Don't stand still on the deck, Wilder—the Overlord's firing up the storm grid!",
+            },
           ],
         },
         {
@@ -816,11 +897,18 @@
           dialogue: (f) => [
             { speaker: "boss", name: "GRAND SHOGUN OVERLORD", text: `So you broke through my entire empire, ${f.name}. Face the Crown of Thunder!` },
             {
+              speaker: "partner",
+              text:
+                f.id === "crimson_fan"
+                  ? "Everything we trained for, Valeena—parry his blade, cancel into Tempest, and bring him down!"
+                  : "Give him everything you've got, Wilder—I've got your back on comms!",
+            },
+            {
               speaker: "hero",
               text:
                 f.id === "crimson_fan"
                   ? "Your lightning won't stop my fire. This ends right here on your helipad!"
-                  : "No more shadows, Overlord. Tonight the Syndicate falls.",
+                  : "No more shadows, Overlord. Tonight your spire falls.",
             },
           ],
         },
@@ -850,23 +938,35 @@
       railMidColor: "#3c4c63",
       moteColors: ["#56e8ff", "#ffd29d"],
       weather: "sparks",
-      introDialogue: (f) => [
-        {
-          speaker: "hero",
-          text:
-            f.id === "crimson_fan"
-              ? "Moonlit piers packed with armored cargo crates, live arc coils, and steam pipes. Let's sink this smuggling fleet!"
-              : "Shadow Docks—Pier 7. The Iron Kraken Warlord is guarding the ferry to Kurogane's volcano sanctum. Ride the steam vents and parry every strike.",
-        },
-      ],
+      introDialogue: (f) =>
+        f.id === "crimson_fan"
+          ? [
+              { speaker: "partner", text: "Valeena, you're inside Pier 7. Watch the deck—armored containers, live arc coils, and high-pressure steam pipes everywhere." },
+              { speaker: "hero", text: "Nothing a little Blaze Dash and a war fan can't handle, M.Wilder. Where's the Iron Kraken Warlord?" },
+              { speaker: "partner", text: "Guarding the flagship at the end of the drydock. Cut through the cranes—I'll jam their harbor alarms from here!" },
+              { speaker: "hero", text: "Best partner in the city. Time to sink this smuggling fleet!" },
+            ]
+          : [
+              { speaker: "partner", text: "M.Wilder, welcome to Shadow Docks Pier 7! Iron Kraken Warlord's got the ferry locked down for Kurogane." },
+              { speaker: "hero", text: "I see the cargo cranes and live arc coils, Valeena. Any bypass?" },
+              { speaker: "partner", text: "Use the steam vents to vault over the energized coils—and save a Perfect Parry Counter for the Warlord!" },
+              { speaker: "hero", text: "Copy that. Clearing the pier now." },
+            ],
       outroDialogue: (f) => [
         { speaker: "boss", name: "IRON KRAKEN WARLORD", text: "Ghh... Even if you take the pier... Emperor Kurogane awaits inside the Obsidian Dojo..." },
         {
+          speaker: "partner",
+          text:
+            f.id === "crimson_fan"
+              ? "Harbor fleet's neutralized, Valeena! I've got the volcanic coordinates for the Obsidian Dojo locked in."
+              : "Clean takedown, M.Wilder! The Syndicate's ferry route points straight to the volcanic Obsidian Dojo.",
+        },
+        {
           speaker: "hero",
           text:
             f.id === "crimson_fan"
-              ? "Good—I've been waiting to settle the score with the real mastermind. Next stop: the Obsidian Dojo!"
-              : "Harbor secured. One last stronghold left—the volcanic Obsidian Dojo.",
+              ? "Good—I've been waiting to settle the score with the real mastermind. Stay on comms for the finale, Wilder!"
+              : "One stronghold left, Valeena. Keep the channel open—we're finishing Emperor Kurogane tonight.",
         },
       ],
       platforms: [
@@ -893,15 +993,15 @@
       ],
       pillars: [],
       steamVents: [
-        { x: 500, w: 54, power: -760 },
-        { x: 1615, w: 56, power: -790 },
-        { x: 2740, w: 56, power: -780 },
-        { x: 3760, w: 58, power: -760 },
+        { x: 500, y: GROUND_Y, w: 66 },
+        { x: 1615, y: GROUND_Y, w: 66 },
+        { x: 2740, y: GROUND_Y, w: 66 },
+        { x: 3760, y: GROUND_Y, w: 66 },
       ],
       teslaPads: [
-        { x: 760, w: 120, period: 3.4, activeDur: 1.25, phase: 0.2 },
-        { x: 1860, w: 130, period: 3.2, activeDur: 1.3, phase: 1.5 },
-        { x: 2930, w: 130, period: 3.1, activeDur: 1.3, phase: 0.8 },
+        { x: 760, y: GROUND_Y, w: 92, phaseOffset: 0.2 },
+        { x: 1860, y: GROUND_Y, w: 96, phaseOffset: 1.5 },
+        { x: 2930, y: GROUND_Y, w: 96, phaseOffset: 2.8 },
       ],
       lightningEnabled: false,
       stagePickups: [
@@ -925,8 +1025,15 @@
           lockL: 1220,
           lockR: 2350,
           queue: ["kunai", "ronin", "ronin", "kunai", "ronin", "kunai", "ronin", "ronin"],
-          dialogue: () => [
+          dialogue: (f) => [
             { speaker: "boss", name: "IRON KRAKEN WARLORD", text: "Flood the pier with high voltage! Drop those ninjas into the bay!" },
+            {
+              speaker: "partner",
+              text:
+                f.id === "crimson_fan"
+                  ? "Drydock coils just spiked red, Valeena! Stay aloft on the cranes!"
+                  : "Pier voltage is surging, Wilder! Use the steam pipes to stay off the deck!",
+            },
           ],
         },
         {
@@ -946,11 +1053,18 @@
           dialogue: (f) => [
             { speaker: "boss", name: "IRON KRAKEN WARLORD", text: `Nobody boards the Syndicate armada alive, ${f.name}! Feel the iron tide!` },
             {
+              speaker: "partner",
+              text:
+                f.id === "crimson_fan"
+                  ? "That harbor armor is thick, Valeena—crack it open with a 5-hit Tempest or Parry Counter!"
+                  : "Watch his shockwave slam, Wilder—jump the wave and punish him with Moonlight Iaido!",
+            },
+            {
               speaker: "hero",
               text:
                 f.id === "crimson_fan"
-                  ? "Big armor just means a bigger target for my 5-hit Tempest combo!"
-                  : "Step aside, Warlord. My blade cuts straight through harbor steel.",
+                  ? "Big armor just means a bigger target for my war fan, Wilder. Watch this!"
+                  : "Understood, Valeena. My blade cuts straight through harbor steel.",
             },
           ],
         },
@@ -980,23 +1094,42 @@
       railMidColor: "#5c171b",
       moteColors: ["#ff8c42", "#ffe17d"],
       weather: "embers",
-      introDialogue: (f) => [
-        {
-          speaker: "hero",
-          text:
-            f.id === "crimson_fan"
-              ? "Volcanic lava falls, obsidian pillars, and storm lightning pouring through the temple roof. Time to end Emperor Kurogane's reign!"
-              : "The Obsidian Dojo—innermost sanctum of the Syndicate. Use every combo, parry counter, and wall-jump you have.",
-        },
-      ],
+      introDialogue: (f) =>
+        f.id === "crimson_fan"
+          ? [
+              { speaker: "partner", text: "Valeena, you made it inside the volcanic Obsidian Dojo. Lava vents, dragon pillars, and storm lightning pouring through the roof." },
+              { speaker: "hero", text: "Every district, every ambush, every boss led straight to this hall, M.Wilder." },
+              { speaker: "partner", text: "I'm sealing off Kurogane's escape tunnels from the outside. End his reign—and come back in one piece." },
+              { speaker: "hero", text: "Save me a seat on the penthouse roof at sunrise, Wilder. Here I go!" },
+            ]
+          : [
+              { speaker: "partner", text: "M.Wilder, this is it—the innermost sanctum of the Crimson Syndicate! Heat sensors are off the charts!" },
+              { speaker: "hero", text: "I can feel the magma updrafts from here, Valeena. Obsidian pillars and storm lightning ahead." },
+              { speaker: "partner", text: "I've cut off Kurogane's outer perimeter—there's nowhere left for him to run. Show him the full Shadow Suit!" },
+              { speaker: "hero", text: "Locking in, Valeena. Let's end the Syndicate for good." },
+            ],
       outroDialogue: (f) => [
         { speaker: "boss", name: "EMPEROR KUROGANE", text: "Magnificent... Not in a hundred years has a blade matched my Obsidian Guard... The city is yours..." },
         {
+          speaker: "partner",
+          text:
+            f.id === "crimson_fan"
+              ? "Valeena! Syndicate signals just went dark across every tower in the city—you actually took down Emperor Kurogane!"
+              : "M.Wilder, you did it!! Every Syndicate frequency across the skyline just collapsed!",
+        },
+        {
           speaker: "hero",
           text:
             f.id === "crimson_fan"
-              ? "The Crimson Syndicate is finished for good. Dawn's breaking over the skyline—Valeena out!"
-              : "Emperor Kurogane has fallen. The shadow over this city is finally lifted. M.Wilder, mission complete.",
+              ? "Couldn't have pulled it off without your overwatch, Wilder. Look—dawn's breaking over the city."
+              : "We took them down together, Valeena. The shadow over this skyline is finally lifted.",
+        },
+        {
+          speaker: "partner",
+          text:
+            f.id === "crimson_fan"
+              ? "Race you back to the penthouse roof, Valeena. First one there buys ramen!"
+              : "Sunrise looks good on the city, Shadow Suit. Race you back to the rooftop—winner calls the next mission!",
         },
       ],
       platforms: [
@@ -1027,9 +1160,9 @@
         { x: 3920, y: 255, w: 38, h: GROUND_Y - 255 },
       ],
       steamVents: [
-        { x: 890, w: 56, power: -780 },
-        { x: 2440, w: 56, power: -790 },
-        { x: 3670, w: 58, power: -770 },
+        { x: 890, y: GROUND_Y, w: 66 },
+        { x: 2440, y: GROUND_Y, w: 66 },
+        { x: 3670, y: GROUND_Y, w: 66 },
       ],
       teslaPads: [],
       lightningEnabled: true,
@@ -1054,8 +1187,15 @@
           lockL: 1260,
           lockR: 2440,
           queue: ["kunai", "ronin", "ronin", "kunai", "ronin", "kunai", "ronin", "ronin"],
-          dialogue: () => [
+          dialogue: (f) => [
             { speaker: "boss", name: "EMPEROR KUROGANE", text: "Show them the true fury of the Obsidian Guard! Leave no shadow standing!" },
+            {
+              speaker: "partner",
+              text:
+                f.id === "crimson_fan"
+                  ? "Obsidian elites inbound, Valeena—wall-jump the dragon pillars and stay ahead of the lightning!"
+                  : "Kurogane's personal guard is rushing the hall, Wilder! Keep those combos flowing!",
+            },
           ],
         },
         {
@@ -1075,10 +1215,17 @@
           dialogue: (f) => [
             { speaker: "boss", name: "EMPEROR KUROGANE", text: `Five strongholds fallen... Now stand before the Sovereign of Obsidian, ${f.name}!` },
             {
+              speaker: "partner",
+              text:
+                f.id === "crimson_fan"
+                  ? "This is the final fight, Valeena! Watch his blade glint, parry everything, and unleash Crimson Tempest!"
+                  : "End of the line, M.Wilder! Combine your 5-hit Moonlight Iaido with Parry Counters—finish him!",
+            },
+            {
               speaker: "hero",
               text:
                 f.id === "crimson_fan"
-                  ? "Every petal, every flame, every combo leads to this fight. Let's dance, Emperor!"
+                  ? "Every petal, every flame, every combo leads right here. Let's dance, Emperor!"
                   : "No more proxies, Kurogane. Draw your blade and face the Shadow Suit!",
             },
           ],
@@ -1303,6 +1450,10 @@
     },
     blip() {
       this.tone(660, 780, 0.045, "triangle", 0.07);
+    },
+    comms() {
+      this.tone(920, 1180, 0.055, "sine", 0.08);
+      setTimeout(() => this.tone(1240, 1480, 0.06, "triangle", 0.07), 58);
     },
   };
 
@@ -1619,17 +1770,60 @@
   }
 
   // --------------------------------------------------------------------------
-  // Story Dialogue Engine
+  // Story Dialogue & Dual-Character Comms Engine (M.Wilder <-> Valeena)
   // --------------------------------------------------------------------------
   let dialogueQueue = [];
+  let dialogueTotalLines = 0;
+  let dialogueLineIndex = 0;
   let dialogueCallback = null;
+  let commsToastTimer = 0;
+  let commsToastCooldown = 0;
+  let commsCallCounter = 0;
+
+  function getPartnerFighter(activeFighter) {
+    const cur = activeFighter || (state && state.fighter) || FIGHTERS[selectedFighterIndex] || FIGHTERS[0];
+    return cur.id === "crimson_fan" ? FIGHTERS[0] : FIGHTERS[1];
+  }
+
+  function hideCommsToast() {
+    commsToastTimer = 0;
+    if (commsToastEl) commsToastEl.classList.add("hidden");
+  }
+
+  function showCommsToast(text, duration = 3.2, force = false) {
+    if (!commsToastEl || !state || mode !== "playing") return;
+    if (!force && commsToastCooldown > 0) return;
+    const partner = getPartnerFighter(state.fighter);
+    const isPartnerValeena = partner.id === "crimson_fan";
+    commsToastImg.src = getAssetUrl(partner.portraitKey);
+    commsToastSpeakerEl.textContent = partner.name;
+    commsToastTextEl.textContent = text;
+    commsToastEl.classList.remove("hidden", "speaker-mwilder", "speaker-valeena");
+    commsToastEl.classList.add(isPartnerValeena ? "speaker-valeena" : "speaker-mwilder");
+    commsToastTimer = duration;
+    commsToastCooldown = force ? 2.6 : 6.2;
+    SFX.comms();
+  }
+
+  function updateCommsToast(dt) {
+    if (commsToastCooldown > 0) commsToastCooldown -= dt;
+    if (commsToastTimer > 0) {
+      commsToastTimer -= dt;
+      if (commsToastTimer <= 0 && commsToastEl) {
+        commsToastEl.classList.add("hidden");
+      }
+    }
+  }
 
   function playDialogue(lines, onDone) {
     if (!lines || lines.length === 0) {
       if (onDone) onDone();
       return;
     }
+    hideCommsToast();
     dialogueQueue = lines.slice();
+    dialogueTotalLines = dialogueQueue.length;
+    dialogueLineIndex = 0;
     dialogueCallback = onDone || null;
     mode = "dialogue";
     input.left = false;
@@ -1653,15 +1847,67 @@
       return;
     }
     const line = dialogueQueue.shift();
-    const isBoss = line.speaker === "boss";
-    const f = state.fighter;
+    dialogueLineIndex++;
+    const active = state.fighter;
+    const partner = getPartnerFighter(active);
+    const sp = line.speaker || "hero";
 
-    dialogueCard.classList.toggle("speaker-boss", isBoss);
-    dialoguePortraitImg.src = getAssetUrl(isBoss ? "boss_portrait" : f.portraitKey);
-    dialogueSpeakerEl.textContent = isBoss ? line.name || state.stage.bossName : f.name;
+    let portraitKey = active.portraitKey;
+    let speakerName = active.name;
+    let isBoss = false;
+    let isPartner = false;
+    let isValeenaSpeaker = active.id === "crimson_fan";
+    let channelHtml = "ON FIELD";
+    let isComms = false;
+
+    if (sp === "boss") {
+      isBoss = true;
+      portraitKey = "boss_portrait";
+      speakerName = line.name || state.stage.bossName;
+      channelHtml = "HOSTILE SIGNAL";
+    } else if (sp === "partner") {
+      isPartner = true;
+      isComms = true;
+      portraitKey = partner.portraitKey;
+      speakerName = line.name || partner.name;
+      isValeenaSpeaker = partner.id === "crimson_fan";
+      channelHtml = `<span class="comms-bars" aria-hidden="true"><i></i><i></i><i></i></span>COMMS LINK`;
+    } else if (sp === "mwilder" || sp === "valeena") {
+      const targetFighter = sp === "valeena" ? FIGHTERS[1] : FIGHTERS[0];
+      isPartner = targetFighter.id !== active.id;
+      isComms = isPartner || Boolean(line.comms);
+      portraitKey = targetFighter.portraitKey;
+      speakerName = line.name || targetFighter.name;
+      isValeenaSpeaker = targetFighter.id === "crimson_fan";
+      channelHtml = isComms
+        ? `<span class="comms-bars" aria-hidden="true"><i></i><i></i><i></i></span>COMMS LINK`
+        : "ON FIELD";
+    } else {
+      // speaker === "hero"
+      isComms = Boolean(line.comms);
+      channelHtml = isComms
+        ? `<span class="comms-bars" aria-hidden="true"><i></i><i></i><i></i></span>COMMS LINK`
+        : "ON FIELD";
+    }
+
+    dialogueCard.classList.remove("speaker-boss", "speaker-partner", "speaker-comms", "speaker-mwilder", "speaker-valeena");
+    if (isBoss) {
+      dialogueCard.classList.add("speaker-boss");
+    } else {
+      dialogueCard.classList.add(isValeenaSpeaker ? "speaker-valeena" : "speaker-mwilder");
+      if (isPartner) dialogueCard.classList.add("speaker-partner");
+      if (isComms) dialogueCard.classList.add("speaker-comms");
+    }
+
+    dialoguePortraitImg.src = getAssetUrl(portraitKey);
+    dialogueSpeakerEl.textContent = speakerName;
+    if (dialogueChannelEl) dialogueChannelEl.innerHTML = channelHtml;
+    if (dialogueProgressEl) dialogueProgressEl.textContent = `${dialogueLineIndex} / ${dialogueTotalLines}`;
     dialogueTextEl.textContent = line.text;
     dialogueOverlay.classList.remove("hidden");
-    SFX.blip();
+
+    if (isComms) SFX.comms();
+    else SFX.blip();
   }
 
   function closeDialogue() {
@@ -1674,6 +1920,117 @@
     if (cb) cb();
   }
 
+  function openPartnerCommsCall() {
+    if (mode !== "playing" || !state) return;
+    const f = state.fighter;
+    const st = state.stage;
+    const p = state.player;
+    const isVal = f.id === "crimson_fan";
+    const bossActive = state.enemies.some((e) => !e.dead && e.type === "boss");
+    const lowHp = p.hp <= p.maxHp * 0.4;
+    commsCallCounter++;
+
+    let lines;
+    if (bossActive) {
+      lines = isVal
+        ? [
+            { speaker: "hero", text: `M.Wilder, ${st.bossName} hits like a freight train! Any weak spots?` },
+            { speaker: "partner", text: `Watch the bright blade glint right before they swing, Valeena. Tap Block for a Perfect Parry, then hit Slash for Crimson Counter!` },
+            { speaker: "hero", text: "Parry into Crimson Counter—got it. Watch this!" },
+          ]
+        : [
+            { speaker: "hero", text: `Valeena, ${st.bossName} is pressuring hard. Read me the opening.` },
+            { speaker: "partner", text: "Wait for their blade glint, Wilder! Perfect Parry stuns them wide open—follow straight into Iaido Counter or a 5-hit Moonlight chain!" },
+            { speaker: "hero", text: "Copy that. Closing the distance now." },
+          ];
+    } else if (lowHp) {
+      lines = isVal
+        ? [
+            { speaker: "partner", text: "Valeena, your vitals are dropping! Pull back behind Block and check the upper platforms for Heart pickups." },
+            { speaker: "hero", text: "Relax, Wilder—a few scratches won't slow me down. I'll grab the next heal and finish this zone." },
+          ]
+        : [
+            { speaker: "partner", text: "Wilder, your armor's taking heavy hits! Hold Block to absorb sword swings and look high for Heart orbs!" },
+            { speaker: "hero", text: "Understood, Valeena. Tightening my guard and resetting tempo." },
+          ];
+    } else {
+      const stageTips = {
+        dusk_rooftop: isVal
+          ? [
+              { speaker: "hero", text: "Comms check, M.Wilder—how's the east helipad looking from your perch?" },
+              { speaker: "partner", text: "Heavy ronin patrols and kunai scouts ahead. Dash into Slash for Phoenix Uppercut to launch them off the catwalks." },
+              { speaker: "hero", text: "Already warming up the war fan. Stay on overwatch!" },
+            ]
+          : [
+              { speaker: "hero", text: "Valeena, status on the penthouse roofline ahead?" },
+              { speaker: "partner", text: "Kunai snipers on the upper catwalks! Remember you can Dash→Slash into Lightning Fang or cancel Slash→Star for a 3-shuriken spread!" },
+              { speaker: "hero", text: "Loud and clear. Cutting straight to the helipad." },
+            ],
+        neon_subway: isVal
+          ? [
+              { speaker: "hero", text: "These subway rail coils are buzzing loud, Wilder. Got a read on the timing?" },
+              { speaker: "partner", text: "They cycle every few seconds. Ride the steam vents to stay above the live tracks and drop down with Meteor Dive." },
+              { speaker: "hero", text: "Air superiority it is. Thanks for the eyes!" },
+            ]
+          : [
+              { speaker: "hero", text: "Valeena, checking in from the Neon Subway viaduct." },
+              { speaker: "partner", text: "Watch the sparking third-rail pads, Wilder! Use the steam vents for free lift and drop a Shadow Slam right on their heads." },
+              { speaker: "hero", text: "Good call. Moving on the Cyber Oni Captain." },
+            ],
+        crimson_pagoda: isVal
+          ? [
+              { speaker: "partner", text: "You're flying through the pagoda courtyard, Valeena. Use the crimson Torii pillars to wall-jump above the kunai volleys." },
+              { speaker: "hero", text: "You know I love the high ground, Wilder. Meet you at the Moonlit Sanctum!" },
+            ]
+          : [
+              { speaker: "partner", text: "Shrine guards are boxing you in, Wilder! Kick off the red Torii pillars and chain your 3-hit air combo." },
+              { speaker: "hero", text: "Copy, Valeena. Taking the upper eaves now." },
+            ],
+        storm_citadel: isVal
+          ? [
+              { speaker: "hero", text: "Lightning's striking right on the bridge, Wilder—barely missed my boots!" },
+              { speaker: "partner", text: "Track the bright warning column on the deck and Blaze Dash clear. Hold the line—the Overlord's right ahead." },
+            ]
+          : [
+              { speaker: "hero", text: "Visibility's rough up here in the storm, Valeena." },
+              { speaker: "partner", text: "I'm tracking every lightning surge on radar—dash out of the vertical strike beams and keep pushing to the summit helipad!" },
+            ],
+        shadow_docks: isVal
+          ? [
+              { speaker: "hero", text: "Harbor security's cranking voltage through the drydock, Wilder!" },
+              { speaker: "partner", text: "Use the container stacks and steam pipes to flank them. Iron Kraken Warlord's heavy—save a Parry Counter for his charge." },
+            ]
+          : [
+              { speaker: "hero", text: "Valeena, Pier 7 is crawling with Syndicate troops." },
+              { speaker: "partner", text: "Clear the crane gantry with your 360° Phantom Spin, Wilder. Keep that combo meter climbing—I've got the harbor exit covered!" },
+            ],
+        obsidian_dojo: isVal
+          ? [
+              { speaker: "partner", text: "Heat sensors are spiking off the charts, Valeena. Are you holding up inside the Obsidian Dojo?" },
+              { speaker: "hero", text: "It's hot, loud, and Emperor Kurogane's whole guard is here—just how I like it. Stay on the line till he's down!" },
+            ]
+          : [
+              { speaker: "partner", text: "This is the final stronghold, Wilder—pillars, thermal vents, and storm strikes all at once!" },
+              { speaker: "hero", text: "We didn't fight through five districts to stop now, Valeena. Ending Kurogane tonight." },
+            ],
+      };
+
+      const banterAlt = isVal
+        ? [
+            { speaker: "hero", text: "Hey Wilder, still keeping count of who's faster?" },
+            { speaker: "partner", text: "Finish the mission first, Valeena—we'll compare combo ranks on the skyline afterward." },
+          ]
+        : [
+            { speaker: "hero", text: "Valeena, comms check. Signal still crisp?" },
+            { speaker: "partner", text: "Five by five, Shadow Suit! Keep chaining those 5-hit Moonlight Iaidos and make it look effortless." },
+          ];
+
+      lines = commsCallCounter % 2 === 1 && stageTips[st.id] ? stageTips[st.id] : banterAlt;
+    }
+
+    playDialogue(lines);
+  }
+
   dialogueOverlay.addEventListener("click", (e) => {
     if (e.target === btnDialogueSkip) return;
     if (mode === "dialogue") showNextDialogueLine();
@@ -1682,6 +2039,13 @@
     e.stopPropagation();
     if (mode === "dialogue") closeDialogue();
   });
+  if (btnComms) {
+    btnComms.addEventListener("click", (e) => {
+      e.stopPropagation();
+      SFX.ensure();
+      openPartnerCommsCall();
+    });
+  }
 
   // --------------------------------------------------------------------------
   // Ambient Weather Particles (Per-Stage)
@@ -2023,9 +2387,24 @@
   }
 
   function addCombo(amount = 1) {
+    const prev = state.combo;
     state.combo += amount;
     if (state.combo > state.maxCombo) state.maxCombo = state.combo;
     state.comboTimer = 3.0;
+    const isVal = state.fighter.id === "crimson_fan";
+    if (prev < 8 && state.combo >= 8) {
+      showCommsToast(
+        isVal
+          ? "8-hit chain, Valeena! Clean war-fan work—keep the pressure on."
+          : "8-hit streak, M.Wilder! That Shadow Katana is on fire!"
+      );
+    } else if (prev < 16 && state.combo >= 16) {
+      showCommsToast(
+        isVal
+          ? "16x combo! You're tearing right through their whole squad, Valeena."
+          : "16 hits straight, Wilder?! Save a few for me!"
+      );
+    }
   }
 
   // --------------------------------------------------------------------------
@@ -2592,6 +2971,11 @@
         spawnBurst(cx + p.facing * 24, cy, "#ffe17d", 18, 320);
         spawnBurst(cx + p.facing * 24, cy, "#56e8ff", 12, 260);
         spawnFloatText(cx, p.y - 14, "PARRY! COUNTER READY!", "#ffe17d", 19);
+        showCommsToast(
+          state.fighter.id === "crimson_fan"
+            ? "Textbook parry, Valeena! Tap Slash now for Crimson Counter!"
+            : "Clean parry, Wilder! Counter window's wide open—strike!"
+        );
 
         if (opts.sourceEnemy && !opts.sourceEnemy.dead) {
           const e = opts.sourceEnemy;
@@ -2636,7 +3020,15 @@
     spawnBurst(cx, cy, "#e62e2d", 14, 270);
     spawnFloatText(cx, p.y - 8, customLabel || `-${dmg}`, "#ff5d55", 18);
 
-    if (p.hp <= 0) triggerGameOver();
+    if (p.hp <= 0) {
+      triggerGameOver();
+    } else if (p.hp <= p.maxHp * 0.35) {
+      showCommsToast(
+        state.fighter.id === "crimson_fan"
+          ? "Watch your guard, Valeena! Vitals are low—use Block and grab a Heart orb!"
+          : "Armor's taking heavy fire, Wilder! Hold Block and look for a Heart pickup!"
+      );
+    }
     return "hit";
   }
 
@@ -2879,6 +3271,7 @@
     updatePickups(dt);
     updateParticlesAndFX(dt);
     updateZoneProgression(dt);
+    updateCommsToast(dt);
     updateCamera(dt);
     updateShake(dt);
     syncHUD();
@@ -3743,6 +4136,18 @@
           showBanner(`ZONE ${state.zoneIndex} CLEARED!`, "ADVANCE RIGHT → (+18 HP)", 1.55);
           goIndicatorEl.classList.add("visible");
           updateWaveBadgeText();
+          const isVal = state.fighter.id === "crimson_fan";
+          showCommsToast(
+            nextZone.isBoss
+              ? isVal
+                ? `Sector clear, Valeena! ${st.bossName} is waiting straight ahead—get ready!`
+                : `Area clear, M.Wilder! ${st.bossName}'s signal is dead ahead—showtime!`
+              : isVal
+              ? `Sector clear, Valeena! Move east—${nextZone.title} is up next.`
+              : `Clean sweep, Wilder! Push east toward ${nextZone.title}.`,
+            3.6,
+            true
+          );
         }
       }
     } else if (state.zoneState === "clearing") {
@@ -5121,6 +5526,7 @@
   function togglePause() {
     if (mode === "playing") {
       mode = "paused";
+      hideCommsToast();
       pauseStageLabelEl.textContent = `${state.fighter.name} • Chapter ${state.stage.num}`;
       overlayPause.classList.remove("hidden");
     } else if (mode === "paused") {
@@ -5131,6 +5537,7 @@
 
   function triggerStageClear() {
     mode = "stageclear";
+    hideCommsToast();
     goIndicatorEl.classList.remove("visible");
     const st = state.stage;
     const rank = computeStageRank(true);
@@ -5161,6 +5568,7 @@
 
   function triggerGameOver() {
     mode = "gameover";
+    hideCommsToast();
     goIndicatorEl.classList.remove("visible");
     const st = state.stage;
     const rank = computeStageRank(false);
@@ -5181,7 +5589,7 @@
   // --------------------------------------------------------------------------
   function setupKeyboard() {
     window.addEventListener("keydown", (e) => {
-      if (e.repeat && ["Space", "KeyW", "ArrowUp", "KeyJ", "KeyZ", "KeyK", "KeyX", "KeyL", "ShiftLeft", "ShiftRight"].includes(e.code)) {
+      if (e.repeat && ["Space", "KeyW", "ArrowUp", "KeyJ", "KeyZ", "KeyK", "KeyX", "KeyL", "ShiftLeft", "ShiftRight", "KeyT"].includes(e.code)) {
         return;
       }
       if (mode === "dialogue") {
@@ -5191,6 +5599,12 @@
         } else if (e.code === "Escape") {
           closeDialogue();
         }
+        return;
+      }
+      if (e.code === "KeyT" && mode === "playing") {
+        e.preventDefault();
+        SFX.ensure();
+        openPartnerCommsCall();
         return;
       }
       if (e.code === "Escape" || e.code === "KeyP") {

@@ -413,6 +413,162 @@ html, body {
   to { transform: translate(6px, -50%) scale(1.04); opacity: 1; }
 }
 
+/* ==================== LIVE PARTNER COMMS TOAST ==================== */
+.comms-toast {
+  position: absolute;
+  top: max(68px, calc(env(safe-area-inset-top) + 60px));
+  left: max(12px, env(safe-area-inset-left));
+  z-index: 26;
+  width: min(332px, calc(100% - 24px));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: linear-gradient(135deg, rgba(16, 24, 39, 0.94) 0%, rgba(11, 17, 29, 0.96) 100%);
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 0 5px 0 var(--ink), 0 10px 24px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.comms-toast.hidden {
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.comms-toast.speaker-mwilder {
+  box-shadow: 0 5px 0 var(--ink), inset 0 0 0 1.5px rgba(86, 232, 255, 0.5), 0 10px 24px rgba(0, 0, 0, 0.55);
+}
+
+.comms-toast.speaker-valeena {
+  box-shadow: 0 5px 0 var(--ink), inset 0 0 0 1.5px rgba(255, 93, 85, 0.55), 0 10px 24px rgba(0, 0, 0, 0.55);
+}
+
+.comms-toast-avatar {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 9px;
+  border: 2px solid var(--ink);
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #182234;
+}
+
+.comms-toast-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.comms-toast-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.comms-toast-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.comms-toast-speaker {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--chi-cyan-hi);
+}
+
+.comms-toast.speaker-valeena .comms-toast-speaker {
+  color: #ff758f;
+}
+
+.comms-toast-text {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--text-light);
+}
+
+.comms-wave-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(24, 184, 214, 0.2);
+  border: 1px solid rgba(86, 232, 255, 0.45);
+  color: #8ceeff;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.comms-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 8px;
+}
+
+.comms-bars i {
+  display: block;
+  width: 2px;
+  height: 4px;
+  border-radius: 2px;
+  background: currentColor;
+  animation: commsWave 680ms ease-in-out infinite alternate;
+}
+
+.comms-bars i:nth-child(2) {
+  height: 8px;
+  animation-delay: 140ms;
+}
+
+.comms-bars i:nth-child(3) {
+  height: 5px;
+  animation-delay: 280ms;
+}
+
+@keyframes commsWave {
+  0% { transform: scaleY(0.4); }
+  100% { transform: scaleY(1.1); }
+}
+
+.comms-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(86, 232, 255, 0.14) 0px,
+    rgba(86, 232, 255, 0.14) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+.comms-toast .comms-scanlines,
+.dialogue-card.speaker-comms .comms-scanlines {
+  opacity: 0.85;
+}
+
+.comms-btn {
+  color: var(--chi-cyan-hi);
+}
+
 /* ==================== STORY DIALOGUE CUTSCENE BOX ==================== */
 #dialogue-overlay {
   position: absolute;
@@ -431,7 +587,7 @@ html, body {
 }
 
 .dialogue-card {
-  width: min(560px, 100%);
+  width: min(580px, 100%);
   background: linear-gradient(180deg, rgba(24, 32, 48, 0.96) 0%, rgba(15, 21, 33, 0.98) 100%);
   border: 3px solid var(--ink);
   border-radius: 14px;
@@ -440,22 +596,48 @@ html, body {
   display: flex;
   align-items: center;
   gap: 12px;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.dialogue-card.speaker-mwilder {
+  box-shadow: 0 7px 0 var(--ink), inset 0 0 0 1.5px rgba(86, 232, 255, 0.45), 0 14px 36px rgba(0, 0, 0, 0.65);
+}
+
+.dialogue-card.speaker-valeena {
+  box-shadow: 0 7px 0 var(--ink), inset 0 0 0 1.5px rgba(255, 93, 85, 0.48), 0 14px 36px rgba(0, 0, 0, 0.65);
+}
+
+.dialogue-card.speaker-partner {
+  flex-direction: row-reverse;
 }
 
 .dialogue-card.speaker-boss {
   border-color: #8f161b;
-  box-shadow: 0 7px 0 var(--ink), inset 0 0 0 1.5px rgba(255, 93, 85, 0.45);
+  box-shadow: 0 7px 0 var(--ink), inset 0 0 0 1.5px rgba(255, 93, 85, 0.5);
 }
 
 .dialogue-portrait {
-  width: 68px;
-  height: 68px;
+  position: relative;
+  width: 72px;
+  height: 72px;
   border-radius: 10px;
   border: 2.5px solid var(--ink);
   box-shadow: 0 3px 0 var(--ink);
   overflow: hidden;
   flex-shrink: 0;
   background: #1b2335;
+}
+
+.dialogue-card.speaker-mwilder .dialogue-portrait {
+  border-color: #22c7e5;
+}
+
+.dialogue-card.speaker-valeena .dialogue-portrait {
+  border-color: #ff5d55;
+}
+
+.dialogue-card.speaker-boss .dialogue-portrait {
+  border-color: #c82224;
 }
 
 .dialogue-portrait img {
@@ -476,19 +658,68 @@ html, body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
+}
+
+.dialogue-speaker-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
 }
 
 .dialogue-speaker {
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 900;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--sunset-gold);
 }
 
+.dialogue-card.speaker-mwilder .dialogue-speaker {
+  color: #56e8ff;
+}
+
+.dialogue-card.speaker-valeena .dialogue-speaker {
+  color: #ff758f;
+}
+
 .dialogue-card.speaker-boss .dialogue-speaker {
   color: #ff6b63;
+}
+
+.dialogue-channel {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--steel-light);
+}
+
+.dialogue-card.speaker-comms .dialogue-channel {
+  background: rgba(24, 184, 214, 0.2);
+  border-color: rgba(86, 232, 255, 0.5);
+  color: #8ceeff;
+}
+
+.dialogue-card.speaker-valeena.speaker-comms .dialogue-channel {
+  background: rgba(230, 46, 45, 0.22);
+  border-color: rgba(255, 117, 143, 0.55);
+  color: #ffb3c1;
+}
+
+.dialogue-card.speaker-boss .dialogue-channel {
+  background: rgba(200, 34, 36, 0.26);
+  border-color: rgba(255, 93, 85, 0.5);
+  color: #ff9c97;
 }
 
 .dialogue-skip {
@@ -502,6 +733,7 @@ html, body {
   padding: 2px 8px;
   cursor: pointer;
   text-transform: uppercase;
+  flex-shrink: 0;
 }
 
 .dialogue-skip:hover {
@@ -510,13 +742,27 @@ html, body {
 
 .dialogue-text {
   font-size: 14px;
-  line-height: 1.38;
+  line-height: 1.4;
   color: var(--text-light);
   margin: 0;
 }
 
+.dialogue-footer {
+  margin-top: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dialogue-progress {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
 .dialogue-next {
-  margin-top: 6px;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -2076,46 +2322,49 @@ html, body {
     gap: 4px;
   }
   .hud-left {
-    gap: 6px;
+    gap: 5px;
   }
   .hero-avatar {
-    width: 38px;
-    height: 38px;
+    width: 34px;
+    height: 34px;
     border-radius: 8px;
   }
   .bar-row {
-    gap: 4px;
+    gap: 3px;
   }
   .bar-icon {
-    width: 15px;
-    height: 15px;
+    width: 14px;
+    height: 14px;
   }
   .bar-track.hp-track {
-    width: clamp(72px, 22vw, 108px);
-    height: 12px;
+    width: clamp(58px, 17vw, 86px);
+    height: 11px;
   }
   .bar-track.chi-track {
-    width: clamp(56px, 17vw, 84px);
-    height: 10px;
+    width: clamp(46px, 13.5vw, 70px);
+    height: 9px;
   }
   .wave-badge {
-    padding: 2px 7px;
-    font-size: 11px;
+    padding: 2px 6px;
+    font-size: 10px;
   }
   .score-readout {
-    font-size: 12px;
+    font-size: 11.5px;
+  }
+  .stage-track-wrap {
+    width: 68px;
   }
   .hud-actions {
-    gap: 4px;
+    gap: 3px;
   }
   .icon-btn {
-    width: 30px;
-    height: 30px;
+    width: 28px;
+    height: 28px;
     border-radius: 7px;
   }
   .icon-btn svg {
-    width: 15px;
-    height: 15px;
+    width: 14px;
+    height: 14px;
   }
   .move-btn {
     width: 54px;
