@@ -42,9 +42,10 @@ Per-stage clear status, best scores, and Shinobi Ranks (`S` / `A` / `B` / `C`) a
 | Move Left / Right | Sliding D-Pad (`<` / `>`) | `A` / `D` or `←` / `→` |
 | Jump / Double-Jump / Wall-Jump | `JUMP` button | `W` / `↑` / `Space` |
 | Drop Through Platform | — | `S` / `↓` + `Space` |
-| 3-Hit Katana Slash & Kunai Parry | `SLASH` button | `J` / `Z` |
-| Throw Shuriken (16 Chi) | `STAR` button | `K` / `X` |
-| Shadow Dash (28 Chi, invincible) | `DASH` button | `L` / `Shift` |
+| Katana / War Fan Slash & Combos | `SLASH` button | `J` / `Z` |
+| Throw Shuriken / War Fan | `STAR` / `FAN` button | `K` / `X` |
+| **Block & Perfect Parry** | Hold **`BLOCK`** button (tap right on impact to Parry!) | `E` / `C` / `U` |
+| Shadow / Blaze Dash (28 Chi, invincible) | `DASH` button | `L` / `Shift` |
 | Pause / Switch Stage | Top-right Pause icon | `P` / `Esc` |
 
 ## Running Locally

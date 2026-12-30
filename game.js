@@ -78,6 +78,7 @@
   const btnStar = document.getElementById("btn-star");
   const btnStarLabel = btnStar ? btnStar.querySelector("span") : null;
   const btnDash = document.getElementById("btn-dash");
+  const btnBlock = document.getElementById("btn-block");
 
   const btnStart = document.getElementById("btn-start");
   const btnResume = document.getElementById("btn-resume");
@@ -105,7 +106,7 @@
       weapon: "Katana & Shuriken",
       trait: "100 HP • Fast Precision",
       activeLabel: "M.WILDER • KATANA",
-      comboTipHtml: "<strong>Combos:</strong> 3x Katana Chain &bull; Slash Kunai to Parry &bull; Shadow Dash Cut",
+      comboTipHtml: "<strong>Combos:</strong> 3x Katana Chain &bull; Tap Block to Perfect Parry &bull; Shadow Dash Cut",
       portraitKey: "hero_portrait",
       cardClass: "",
       spritePrefix: "ninja",
@@ -132,7 +133,7 @@
       weapon: "Blossom War Fan",
       trait: "115 HP • 5-Hit Fan Combos",
       activeLabel: "VALEENA • 5-HIT COMBOS",
-      comboTipHtml: "<strong>Valeena Combos:</strong> 5x Slash Tempest &bull; Dash&rarr;Slash Uppercut &bull; Air 3x Meteor Dive &bull; Slash&rarr;Fan 3x Volley",
+      comboTipHtml: "<strong>Valeena Combos:</strong> 5x Tempest &bull; Dash&rarr;Slash Uppercut &bull; Air 3x Meteor Dive &bull; Tap Block to Parry",
       portraitKey: "hero2_portrait",
       cardClass: "fighter-crimson",
       spritePrefix: "kunoichi",
@@ -801,6 +802,18 @@
       this.tone(2640, 1980, 0.22, "sine", 0.14);
       this.noise(0.06, 4200, 4.0, 0.14, "bandpass");
     },
+    guardUp() {
+      this.tone(420, 620, 0.055, "triangle", 0.065);
+    },
+    block() {
+      this.tone(680, 260, 0.11, "triangle", 0.16);
+      this.tone(1240, 880, 0.09, "sine", 0.11);
+      this.noise(0.07, 2600, 3.2, 0.18, "bandpass");
+    },
+    guardBreak() {
+      this.tone(280, 68, 0.28, "sawtooth", 0.2);
+      this.noise(0.18, 950, 1.5, 0.22, "bandpass");
+    },
     shuriken() {
       this.noise(0.08, 3400, 3.5, 0.15, "highpass");
       this.tone(920, 420, 0.07, "sine", 0.09);
@@ -1044,8 +1057,14 @@
     input.left = false;
     input.right = false;
     input.down = false;
+    input.block = false;
+    input.blockJustPressed = false;
     btnLeft.classList.remove("pressed");
     btnRight.classList.remove("pressed");
+    if (btnBlock) {
+      btnBlock.classList.remove("pressed");
+      btnBlock.classList.remove("blocking");
+    }
     kbHintEl.style.visibility = "hidden";
     showNextDialogueLine();
   }
@@ -1129,6 +1148,8 @@
     left: false,
     right: false,
     down: false,
+    block: false,
+    blockJustPressed: false,
     jumpBuffer: 0,
     slashBuffer: 0,
     starBuffer: 0,
@@ -1221,6 +1242,12 @@
         invulnTimer: 0,
         hurtTimer: 0,
         afterimageTick: 0,
+        blocking: false,
+        guardEnergy: 100,
+        maxGuard: 100,
+        parryWindow: 0,
+        guardBreakTimer: 0,
+        blockFlashTimer: 0,
       },
       enemies: [],
       projectiles: [],
@@ -1898,12 +1925,102 @@
     }
   }
 
-  function damagePlayer(dmg, knockDir, customLabel = null) {
+  function triggerGuardBreak(p, knockDir) {
+    p.guardEnergy = 0;
+    p.guardBreakTimer = 0.72;
+    p.blocking = false;
+    p.parryWindow = 0;
+    p.hurtTimer = 0.3;
+    p.vx = knockDir * 250;
+    p.vy = -160;
+    SFX.guardBreak();
+    addShake(7);
+    spawnBurst(p.x + p.w / 2, p.y + p.h * 0.45, "#ff5d55", 16, 260);
+    spawnFloatText(p.x + p.w / 2, p.y - 16, "GUARD BREAK!", "#ff5d55", 18);
+    setMoveCallout("GUARD BROKEN!");
+  }
+
+  function damagePlayer(dmg, knockDir, customLabel = null, options = null) {
     const p = state.player;
-    if (p.invulnTimer > 0 || p.dashTimer > 0 || mode !== "playing") return;
+    if (p.invulnTimer > 0 || p.dashTimer > 0 || mode !== "playing") return "ignored";
+
+    const opts = options || {};
+    const cx = p.x + p.w / 2;
+    const cy = p.y + p.h * 0.45;
+
+    // Active Block / Perfect Parry interception!
+    if (p.blocking && p.guardBreakTimer <= 0) {
+      // Face the incoming threat automatically on block impact
+      if (knockDir !== 0) p.facing = -Math.sign(knockDir);
+
+      if (opts.isHazard) {
+        // Blocking environmental hazards mitigates 60% damage
+        const reduced = Math.max(4, Math.round(dmg * 0.4));
+        p.hp = Math.max(0, p.hp - reduced);
+        p.guardEnergy = Math.max(0, p.guardEnergy - 18);
+        p.blockFlashTimer = 0.2;
+        p.invulnTimer = 0.65;
+        p.vx = knockDir * 200;
+        SFX.block();
+        addShake(5);
+        spawnBurst(cx, cy, "#48d5ab", 12, 230);
+        spawnFloatText(cx, p.y - 10, `GUARD -${reduced}`, "#48d5ab", 16);
+        setMoveCallout("HAZARD GUARD");
+        if (p.guardEnergy <= 0) triggerGuardBreak(p, knockDir);
+        if (p.hp <= 0) triggerGameOver();
+        return "blocked";
+      }
+
+      if (p.parryWindow > 0) {
+        // PERFECT PARRY: Zero damage, refills Chi & Guard, stuns melee attacker!
+        p.parryWindow = 0;
+        p.blockFlashTimer = 0.3;
+        p.guardEnergy = Math.min(p.maxGuard, p.guardEnergy + 30);
+        p.chi = Math.min(p.maxChi, p.chi + 25);
+        p.invulnTimer = Math.max(p.invulnTimer, 0.32);
+        state.parries++;
+        state.score += 180;
+        addCombo(2);
+        setMoveCallout("PERFECT PARRY!");
+        SFX.parry();
+        state.hitStop = 0.07;
+        addShake(7);
+        spawnBurst(cx + p.facing * 24, cy, "#ffe17d", 18, 320);
+        spawnBurst(cx + p.facing * 24, cy, "#56e8ff", 12, 260);
+        spawnFloatText(cx, p.y - 14, "PERFECT PARRY!", "#ffe17d", 20);
+
+        if (opts.sourceEnemy && !opts.sourceEnemy.dead) {
+          const e = opts.sourceEnemy;
+          e.flashTimer = 0.24;
+          e.state = "hurt";
+          e.stateTimer = e.type === "boss" ? 0.55 : 0.9;
+          e.vx = -knockDir * (e.type === "boss" ? 190 : 310);
+          if (e.type !== "boss") e.vy = -160;
+        }
+        return "parried";
+      }
+
+      // NORMAL BLOCK: Zero HP damage, drains Guard meter + slight pushback
+      const guardCost = opts.isHeavy ? 34 : 22;
+      p.guardEnergy = Math.max(0, p.guardEnergy - guardCost);
+      p.blockFlashTimer = 0.18;
+      p.vx = knockDir * (opts.isHeavy ? 250 : 185);
+      p.invulnTimer = Math.max(p.invulnTimer, 0.2);
+      SFX.block();
+      addShake(4);
+      state.hitStop = 0.032;
+      spawnBurst(cx + p.facing * 22, cy, "#48d5ab", 12, 240);
+      spawnBurst(cx + p.facing * 22, cy, "#ffffff", 6, 190);
+      spawnFloatText(cx, p.y - 10, "BLOCK!", "#48d5ab", 17);
+      setMoveCallout("GUARD BLOCK");
+      if (p.guardEnergy <= 0) triggerGuardBreak(p, knockDir);
+      return "blocked";
+    }
+
     p.hp = Math.max(0, p.hp - dmg);
     p.invulnTimer = 0.85;
     p.hurtTimer = 0.22;
+    p.blocking = false;
     p.vx = knockDir * 290;
     p.vy = -240;
     state.combo = 0;
@@ -1912,10 +2029,11 @@
     SFX.hurt();
     addShake(9);
     state.hitStop = 0.05;
-    spawnBurst(p.x + p.w / 2, p.y + p.h * 0.45, "#e62e2d", 14, 270);
-    spawnFloatText(p.x + p.w / 2, p.y - 8, customLabel || `-${dmg}`, "#ff5d55", 18);
+    spawnBurst(cx, cy, "#e62e2d", 14, 270);
+    spawnFloatText(cx, p.y - 8, customLabel || `-${dmg}`, "#ff5d55", 18);
 
     if (p.hp <= 0) triggerGameOver();
+    return "hit";
   }
 
   function spawnPickup(x, y, kind) {
@@ -2073,7 +2191,7 @@
           });
         }
         if (rectsOverlap(p.x + 4, p.y + p.h - 24, p.w - 8, 24, pad.x + 6, pad.y - 30, pad.w - 12, 30)) {
-          damagePlayer(14, p.facing * -1, "SHOCKED!");
+          damagePlayer(14, p.facing * -1, "SHOCKED!", { isHazard: true });
         }
         for (let j = 0; j < state.enemies.length; j++) {
           const e = state.enemies[j];
@@ -2116,7 +2234,7 @@
           const half = ls.w / 2;
           if (!ls.hitPlayer && rectsOverlap(ls.x - half, 0, ls.w, GROUND_Y, p.x + 6, p.y + 8, p.w - 12, p.h - 10)) {
             ls.hitPlayer = true;
-            damagePlayer(18, p.x + p.w / 2 < ls.x ? -1 : 1, "LIGHTNING!");
+            damagePlayer(18, p.x + p.w / 2 < ls.x ? -1 : 1, "LIGHTNING!", { isHazard: true });
           }
           for (let j = 0; j < state.enemies.length; j++) {
             const e = state.enemies[j];
@@ -2190,6 +2308,9 @@
     if (p.postDashWindow > 0) p.postDashWindow -= dt;
     if (p.invulnTimer > 0) p.invulnTimer -= dt;
     if (p.hurtTimer > 0) p.hurtTimer -= dt;
+    if (p.parryWindow > 0) p.parryWindow -= dt;
+    if (p.guardBreakTimer > 0) p.guardBreakTimer -= dt;
+    if (p.blockFlashTimer > 0) p.blockFlashTimer -= dt;
     if (p.lastMoveTimer > 0) {
       p.lastMoveTimer -= dt;
       if (p.lastMoveTimer <= 0) p.lastMoveName = "";
@@ -2225,10 +2346,48 @@
       if (state.comboTimer <= 0) state.combo = 0;
     }
 
-    if (input.dashBuffer > 0 && tryDash()) input.dashBuffer = 0;
-    if (input.jumpBuffer > 0 && tryJump()) input.jumpBuffer = 0;
-    if (input.slashBuffer > 0 && trySlash()) input.slashBuffer = 0;
-    if (input.starBuffer > 0 && tryShuriken()) input.starBuffer = 0;
+    // Fresh Block press opens a 0.21s Perfect Parry window and cancels attack recovery cleanly
+    if (input.blockJustPressed) {
+      input.blockJustPressed = false;
+      if (p.guardBreakTimer <= 0 && p.dashTimer <= 0 && p.hurtTimer <= 0.08 && !p.meteorDiving) {
+        if (p.attackTimer < 0.14) p.attackTimer = 0;
+        p.parryWindow = 0.21;
+        SFX.guardUp();
+      }
+    }
+
+    if (input.dashBuffer > 0 && tryDash()) {
+      input.dashBuffer = 0;
+      p.blocking = false;
+    }
+    if (input.jumpBuffer > 0 && tryJump()) {
+      input.jumpBuffer = 0;
+      p.blocking = false;
+    }
+    if (input.slashBuffer > 0 && trySlash()) {
+      input.slashBuffer = 0;
+      p.blocking = false;
+    }
+    if (input.starBuffer > 0 && tryShuriken()) {
+      input.starBuffer = 0;
+      p.blocking = false;
+    }
+
+    const canBlock =
+      input.block &&
+      p.guardBreakTimer <= 0 &&
+      p.dashTimer <= 0 &&
+      p.hurtTimer <= 0 &&
+      p.attackTimer <= 0.04 &&
+      !p.meteorDiving;
+    p.blocking = Boolean(canBlock);
+
+    if (p.blocking) {
+      p.guardEnergy = Math.max(8, p.guardEnergy - 4 * dt);
+    } else {
+      const regenRate = p.guardBreakTimer > 0 ? 28 : 34;
+      p.guardEnergy = Math.min(p.maxGuard, p.guardEnergy + regenRate * dt);
+    }
 
     const moveDir = (input.right ? 1 : 0) - (input.left ? 1 : 0);
 
@@ -2274,9 +2433,9 @@
       }
       p.vy = Math.min(980, p.vy + GRAVITY * 0.6 * dt);
     } else {
-      const maxSpeed = f.speed;
+      const maxSpeed = p.blocking ? f.speed * 0.32 : f.speed;
       const accel = p.onGround ? 3100 : 2100;
-      const friction = p.onGround ? 2800 : 900;
+      const friction = p.onGround ? (p.blocking ? 3600 : 2800) : 900;
 
       if (p.hurtTimer <= 0) {
         if (moveDir !== 0) {
@@ -2539,7 +2698,10 @@
           const hx = e.facing === 1 ? e.x + e.w * 0.4 : e.x + e.w * 0.6 - reach;
           if (rectsOverlap(hx, e.y + 8, reach, e.h - 12, p.x, p.y, p.w, p.h)) {
             e.attackHitDone = true;
-            damagePlayer(e.type === "boss" ? 22 : 14, e.facing);
+            damagePlayer(e.type === "boss" ? 22 : 14, e.facing, null, {
+              sourceEnemy: e,
+              isHeavy: e.type === "boss",
+            });
           }
         }
 
@@ -2682,9 +2844,62 @@
           }
         }
       } else if (!remove && pr.owner === "enemy") {
-        if (rectsOverlap(pr.x - pr.r, pr.y - pr.r, pr.r * 2, pr.r * 2, p.x + 4, p.y + 6, p.w - 8, p.h - 10)) {
-          damagePlayer(pr.dmg, Math.sign(pr.vx) || 1);
-          remove = true;
+        const hitBoxExpand = p.blocking && p.guardBreakTimer <= 0 ? 12 : 0;
+        if (
+          rectsOverlap(
+            pr.x - pr.r,
+            pr.y - pr.r,
+            pr.r * 2,
+            pr.r * 2,
+            p.x + 4 - hitBoxExpand,
+            p.y + 4,
+            p.w - 8 + hitBoxExpand * 2,
+            p.h - 8
+          )
+        ) {
+          if (p.blocking && p.guardBreakTimer <= 0 && p.dashTimer <= 0) {
+            const incomingDir = Math.sign(pr.vx) || 1;
+            p.facing = -incomingDir;
+            if (p.parryWindow > 0) {
+              // PERFECT PARRY reflects kunai straight back at double power!
+              pr.owner = "player";
+              pr.parried = true;
+              pr.vx = -pr.vx * 1.65;
+              pr.vy = -pr.vy * 0.45;
+              pr.dmg = 52;
+              pr.life = 1.65;
+              p.parryWindow = 0;
+              p.blockFlashTimer = 0.3;
+              p.guardEnergy = Math.min(p.maxGuard, p.guardEnergy + 25);
+              p.chi = Math.min(p.maxChi, p.chi + 25);
+              state.parries++;
+              state.score += 150;
+              addCombo(2);
+              setMoveCallout("PERFECT PARRY!");
+              SFX.parry();
+              state.hitStop = 0.06;
+              addShake(6);
+              spawnBurst(pr.x, pr.y, "#ffe17d", 16, 310);
+              spawnBurst(pr.x, pr.y, "#56e8ff", 10, 240);
+              spawnFloatText(pr.x, pr.y - 18, "PERFECT PARRY!", "#ffe17d", 20);
+            } else {
+              // Normal Block deflects/destroys projectile for 0 HP damage
+              p.guardEnergy = Math.max(0, p.guardEnergy - 14);
+              p.blockFlashTimer = 0.16;
+              p.vx += incomingDir * 85;
+              SFX.block();
+              addShake(3);
+              spawnBurst(pr.x, pr.y, "#48d5ab", 10, 220);
+              spawnBurst(pr.x, pr.y, "#ffffff", 6, 170);
+              spawnFloatText(p.x + p.w / 2, p.y - 10, "BLOCK!", "#48d5ab", 16);
+              setMoveCallout("KUNAI BLOCK");
+              if (p.guardEnergy <= 0) triggerGuardBreak(p, incomingDir);
+              remove = true;
+            }
+          } else {
+            damagePlayer(pr.dmg, Math.sign(pr.vx) || 1);
+            remove = true;
+          }
         }
       }
 
@@ -2702,6 +2917,7 @@
       const sw = state.shockwaves[i];
       sw.x += sw.vx * dt;
       sw.life -= dt;
+      let consumed = false;
       if (sw.owner === "player") {
         for (let j = 0; j < state.enemies.length; j++) {
           const e = state.enemies[j];
@@ -2713,10 +2929,11 @@
         }
       } else {
         if (rectsOverlap(sw.x - sw.w / 2, sw.y - sw.h, sw.w, sw.h, p.x + 4, p.y + 8, p.w - 8, p.h - 8)) {
-          damagePlayer(sw.dmg, Math.sign(sw.vx) || 1);
+          const res = damagePlayer(sw.dmg, Math.sign(sw.vx) || 1, null, { isShockwave: true, isHeavy: true });
+          if (res === "blocked" || res === "parried") consumed = true;
         }
       }
-      if (sw.life <= 0 || sw.x < state.activeMinX || sw.x > state.activeMaxX) {
+      if (consumed || sw.life <= 0 || sw.x < state.activeMinX || sw.x > state.activeMaxX) {
         state.shockwaves.splice(i, 1);
       }
     }
@@ -2917,6 +3134,10 @@
 
     btnStar.classList.toggle("low-chi", p.chi < state.fighter.rangedCost);
     btnDash.classList.toggle("low-chi", p.chi < 28);
+    if (btnBlock) {
+      btnBlock.classList.toggle("blocking", p.blocking);
+      btnBlock.classList.toggle("low-chi", p.guardBreakTimer > 0);
+    }
 
     const boss = state.enemies.find((e) => e.type === "boss" && !e.dead);
     if (boss) {
@@ -3513,6 +3734,7 @@
   function drawPlayer() {
     const p = state.player;
     const prefix = state.fighter.spritePrefix;
+    const isValeena = state.fighter.id === "crimson_fan";
     const cx = p.x + p.w / 2;
     const footY = p.y + p.h;
     drawGroundShadow(cx, footY, 26);
@@ -3526,7 +3748,10 @@
           ? "slash2"
           : "slash1";
     } else if (p.throwTimer > 0) pose = "throw";
-    else if (!p.onGround) pose = "jump";
+    else if (p.blocking) {
+      pose = p.onGround ? "idle" : "jump";
+      bobY = 3;
+    } else if (!p.onGround) pose = "jump";
     else if (Math.abs(p.vx) > 45) {
       pose = Math.floor(p.runAnim) % 2 === 0 ? "run1" : "run2";
       bobY = Math.sin(p.runAnim * Math.PI) * -2.5;
@@ -3535,13 +3760,89 @@
     }
 
     const key = `${prefix}_${pose}`;
-    const blinkAlpha = p.invulnTimer > 0 && p.dashTimer <= 0 && Math.floor(state.time * 22) % 2 === 0 ? 0.45 : 1;
+    const blinkAlpha = p.invulnTimer > 0 && p.dashTimer <= 0 && !p.blocking && Math.floor(state.time * 22) % 2 === 0 ? 0.45 : 1;
 
     drawSpriteEntity(key, cx, footY, p.facing, {
       bobY,
       alpha: blinkAlpha,
       tint: p.hurtTimer > 0.1 ? "flash" : null,
     });
+
+    // Cel-shaded Guard Shield Barrier when Blocking!
+    if (p.blocking) {
+      const isParryFlash = p.parryWindow > 0;
+      const isImpactFlash = p.blockFlashTimer > 0;
+      const shieldColor = isParryFlash
+        ? "#ffe17d"
+        : isValeena
+        ? "#ff6b63"
+        : "#48d5ab";
+      const shieldGlow = isParryFlash
+        ? "rgba(255, 225, 125, 0.34)"
+        : isValeena
+        ? "rgba(255, 93, 85, 0.24)"
+        : "rgba(72, 213, 171, 0.26)";
+      const pulse = 1 + Math.sin(state.time * 18) * 0.04;
+
+      ctx.save();
+      ctx.translate(cx + p.facing * 12, p.y + p.h * 0.46);
+      ctx.scale(p.facing * pulse, pulse);
+
+      // Soft inner barrier fill
+      ctx.fillStyle = isImpactFlash ? "rgba(255, 255, 255, 0.42)" : shieldGlow;
+      ctx.beginPath();
+      ctx.arc(0, 0, 50, -Math.PI * 0.43, Math.PI * 0.43);
+      ctx.quadraticCurveTo(10, 0, Math.cos(-Math.PI * 0.43) * 50, Math.sin(-Math.PI * 0.43) * 50);
+      ctx.closePath();
+      ctx.fill();
+
+      // Comic ink outer edge
+      ctx.strokeStyle = "#111622";
+      ctx.lineWidth = 7.5;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.arc(0, 0, 50, -Math.PI * 0.43, Math.PI * 0.43);
+      ctx.stroke();
+
+      // Primary glowing shield arc
+      ctx.strokeStyle = isImpactFlash ? "#ffffff" : shieldColor;
+      ctx.lineWidth = isParryFlash ? 5.2 : 4.2;
+      ctx.beginPath();
+      ctx.arc(0, 0, 50, -Math.PI * 0.43, Math.PI * 0.43);
+      ctx.stroke();
+
+      // Inner specular highlight & parry chevrons
+      ctx.strokeStyle = isParryFlash ? "#ffffff" : "#d9fff4";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, 0, 44, -Math.PI * 0.32, Math.PI * 0.32);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    // Compact Guard Meter beneath feet while blocking or recharging
+    if (p.blocking || p.guardEnergy < p.maxGuard - 1 || p.guardBreakTimer > 0) {
+      const bw = 48;
+      const bx = cx - bw / 2;
+      const by = footY + 8;
+      const frac = Math.max(0, Math.min(1, p.guardEnergy / p.maxGuard));
+      ctx.save();
+      ctx.fillStyle = "#111622";
+      ctx.fillRect(bx - 1.5, by - 1.5, bw + 3, 7);
+      ctx.fillStyle = "#2b3549";
+      ctx.fillRect(bx, by, bw, 4);
+      ctx.fillStyle =
+        p.guardBreakTimer > 0
+          ? "#ff4d4d"
+          : p.parryWindow > 0
+          ? "#ffe17d"
+          : frac < 0.3
+          ? "#f5a453"
+          : "#48d5ab";
+      ctx.fillRect(bx, by, bw * frac, 4);
+      ctx.restore();
+    }
   }
 
   function drawEnemies() {
@@ -4061,6 +4362,12 @@
         case "ShiftRight":
           input.dashBuffer = 0.13;
           break;
+        case "KeyE":
+        case "KeyC":
+        case "KeyU":
+          if (!input.block) input.blockJustPressed = true;
+          input.block = true;
+          break;
       }
     });
 
@@ -4077,6 +4384,11 @@
         case "ArrowDown":
         case "KeyS":
           input.down = false;
+          break;
+        case "KeyE":
+        case "KeyC":
+        case "KeyU":
+          input.block = false;
           break;
       }
     });
@@ -4158,6 +4470,34 @@
     bindActionBtn(btnSlash, () => { input.slashBuffer = 0.14; });
     bindActionBtn(btnStar, () => { input.starBuffer = 0.14; });
     bindActionBtn(btnDash, () => { input.dashBuffer = 0.14; });
+
+    // Hold-to-Block button with pointer capture for reliable mobile release
+    if (btnBlock) {
+      let blockPointerId = null;
+      const releaseBlock = () => {
+        blockPointerId = null;
+        input.block = false;
+        btnBlock.classList.remove("pressed");
+      };
+      btnBlock.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        SFX.ensure();
+        blockPointerId = e.pointerId;
+        try {
+          btnBlock.setPointerCapture(e.pointerId);
+        } catch (_) {}
+        btnBlock.classList.add("pressed");
+        if (!input.block) input.blockJustPressed = true;
+        input.block = true;
+      });
+      btnBlock.addEventListener("pointerup", (e) => {
+        if (blockPointerId === null || e.pointerId === blockPointerId) releaseBlock();
+      });
+      btnBlock.addEventListener("pointercancel", (e) => {
+        if (blockPointerId === null || e.pointerId === blockPointerId) releaseBlock();
+      });
+      btnBlock.addEventListener("lostpointercapture", releaseBlock);
+    }
   }
 
   // --------------------------------------------------------------------------
@@ -4218,6 +4558,12 @@
     input.left = false;
     input.right = false;
     input.down = false;
+    input.block = false;
+    input.blockJustPressed = false;
+    if (btnBlock) {
+      btnBlock.classList.remove("pressed");
+      btnBlock.classList.remove("blocking");
+    }
     if (mode === "playing") togglePause();
   });
 
