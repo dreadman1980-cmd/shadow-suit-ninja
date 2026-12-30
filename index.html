@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="description" content="Shadow Suit: Rooftop Blade — A fast-paced 2D mobile ninja action platformer set across a dusk city skyline." />
+  <title>Shadow Suit: Rooftop Blade</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161d2c'/%3E%3Cpath d='M16 3l3.2 9.8L29 16l-9.8 3.2L16 29l-3.2-9.8L3 16l9.8-3.2z' fill='%2356e8ff' stroke='%23111622' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23111622'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game-canvas" aria-label="Shadow Suit Rooftop Blade 2D Ninja Game"></canvas>
+
+    <!-- Top Comic-Book HUD (Heart HP + Lightning Chi inspired by hero artwork) -->
+    <header id="hud">
+      <div class="hud-left">
+        <div class="hero-avatar">
+          <img id="hud-avatar-img" src="./assets/hero_portrait.webp" alt="Shadow Suit Ninja Portrait" />
+        </div>
+        <div class="hud-bars">
+          <div class="bar-row" aria-label="Health">
+            <svg class="bar-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21.2s-8.5-5.3-8.5-11.2A4.8 4.8 0 0 1 12 6.8 4.8 4.8 0 0 1 20.5 10c0 5.9-8.5 11.2-8.5 11.2z" fill="#e62e2d" stroke="#111622" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M7.5 8.8c.5-.8 1.4-1.3 2.4-1.2" stroke="#ff9a95" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+            </svg>
+            <div class="bar-track hp-track">
+              <div id="hp-fill" class="bar-fill hp-fill"></div>
+            </div>
+          </div>
+          <div class="bar-row" aria-label="Shadow Energy">
+            <svg class="bar-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <polygon points="13.5,2 4.5,13.5 11.2,13.5 9.8,22 19.5,10.2 12.8,10.2" fill="#22c7e5" stroke="#111622" stroke-width="2.1" stroke-linejoin="round"/>
+            </svg>
+            <div class="bar-track chi-track">
+              <div id="chi-fill" class="bar-fill chi-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div id="wave-badge" class="wave-badge">CH 1 • ZONE 1/4</div>
+        <div id="score-readout" class="score-readout">00000</div>
+        <div class="stage-track-wrap" aria-label="Stage Progress">
+          <div id="stage-track-fill" class="stage-track-fill"></div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="hud-actions">
+          <button id="btn-touch-toggle" class="icon-btn" type="button" title="Toggle Touch Controls" aria-label="Toggle Touch Controls">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="6" width="20" height="12" rx="3"/>
+              <path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/>
+            </svg>
+          </button>
+          <button id="btn-mute" class="icon-btn" type="button" title="Toggle Sound" aria-label="Toggle Sound">
+            <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.5 8.5a5 5 0 0 1 0 7M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/>
+            </svg>
+            <svg id="icon-sound-off" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <line x1="22" y1="9" x2="16" y2="15"/>
+              <line x1="16" y1="9" x2="22" y2="15"/>
+            </svg>
+          </button>
+          <button id="btn-pause" class="icon-btn" type="button" title="Pause Game" aria-label="Pause Game">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="4" width="4" height="16" rx="1"/>
+              <rect x="14" y="4" width="4" height="16" rx="1"/>
+            </svg>
+          </button>
+        </div>
+        <div id="combo-box" class="combo-box">
+          <div id="combo-count" class="combo-count">0x</div>
+          <div class="combo-label">COMBO</div>
+          <div id="combo-move" class="combo-move"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Boss Health Bar -->
+    <div id="boss-hud">
+      <div class="boss-name">
+        <span id="boss-title">ONI SHOGUN</span>
+        <span id="boss-hp-text">100%</span>
+      </div>
+      <div class="boss-track">
+        <div id="boss-fill" class="boss-fill"></div>
+      </div>
+    </div>
+
+    <!-- Wave / Zone Announcement Banner -->
+    <div id="wave-banner">
+      <div id="wave-banner-title">CHAPTER 1</div>
+      <div id="wave-banner-sub">THE AMBUSH AT SUNDOWN</div>
+    </div>
+
+    <!-- Side-Scrolling Advance Prompt -->
+    <div id="go-indicator" aria-live="polite">
+      <span>GO</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <polygon points="5,4 19,12 5,20"/>
+      </svg>
+    </div>
+
+    <!-- Storyline Dialogue Overlay -->
+    <section id="dialogue-overlay" class="hidden" aria-label="Story Cutscene">
+      <div id="dialogue-card" class="dialogue-card">
+        <div class="dialogue-portrait">
+          <img id="dialogue-portrait-img" src="./assets/hero_portrait.webp" alt="Speaker Portrait" />
+        </div>
+        <div class="dialogue-body">
+          <div class="dialogue-header">
+            <span id="dialogue-speaker" class="dialogue-speaker">M.Wilder</span>
+            <button id="btn-dialogue-skip" class="dialogue-skip" type="button">Skip</button>
+          </div>
+          <p id="dialogue-text" class="dialogue-text">The Syndicate locked down the skyline. Time to cut through.</p>
+          <div class="dialogue-next">Tap or Press Space ▸</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile On-Screen Controls -->
+    <div id="touch-controls" aria-label="Touch Controls">
+      <div class="dpad-zone" id="dpad-zone">
+        <button id="btn-left" class="move-btn" type="button" aria-label="Move Left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <button id="btn-right" class="move-btn" type="button" aria-label="Move Right">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="action-cluster">
+        <button id="btn-dash" class="act-btn" type="button" aria-label="Shadow Dash">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="13.5,2 4.5,13.5 11.2,13.5 9.8,22 19.5,10.2 12.8,10.2"/>
+          </svg>
+          <span>Dash</span>
+        </button>
+        <button id="btn-star" class="act-btn" type="button" aria-label="Throw Shuriken">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1.5l2.7 7.8L22.5 12l-7.8 2.7L12 22.5l-2.7-7.8L1.5 12l7.8-2.7L12 1.5zm0 8a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/>
+          </svg>
+          <span>Star</span>
+        </button>
+        <button id="btn-jump" class="act-btn" type="button" aria-label="Jump">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"/>
+          </svg>
+          <span>Jump</span>
+        </button>
+        <button id="btn-slash" class="act-btn" type="button" aria-label="Katana Slash">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19.5 4.5L9.5 14.5M14.5 19.5L4.5 9.5M20 4l-6 1-8 8 4 4 8-8 2-5z"/>
+          </svg>
+          <span>Slash</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop Keyboard Hint -->
+    <div id="kb-hint" class="show-hint">
+      <span><kbd>A</kbd><kbd>D</kbd> Move</span>
+      <span><kbd>W</kbd>/<kbd>Space</kbd> Jump ×2</span>
+      <span><kbd>J</kbd>/<kbd>Z</kbd> Slash &amp; Parry</span>
+      <span><kbd>K</kbd>/<kbd>X</kbd> Shuriken</span>
+      <span><kbd>L</kbd>/<kbd>Shift</kbd> Shadow Dash</span>
+    </div>
+
+    <!-- Title, Fighter Select & Stage Select Overlay -->
+    <section id="overlay-title" class="overlay">
+      <div class="modal-card">
+        <div class="title-top-row">
+          <div class="title-meta">
+            <div class="title-kicker">2 Ninjas &bull; 4 City Boards</div>
+            <h1 class="game-title">Shadow <span class="accent">Suit</span></h1>
+          </div>
+          <span id="campaign-progress" class="stage-progress-pill">0 / 4 CLEARED</span>
+        </div>
+
+        <div class="stage-section-header" style="margin-top: 2px;">
+          <span>Choose Your Ninja</span>
+          <span id="fighter-active-label" style="color: var(--chi-cyan-hi);">M.WILDER • KATANA</span>
+        </div>
+
+        <div id="fighter-grid" class="fighter-grid" role="radiogroup" aria-label="Choose Playable Ninja">
+          <!-- Populated dynamically by game.js -->
+        </div>
+
+        <div id="fighter-combo-tip" class="fighter-combo-tip">
+          <strong>Combos:</strong> 3x Katana Chain &bull; Slash Kunai to Parry &bull; Shadow Dash Cut
+        </div>
+
+        <div class="stage-section-header">
+          <span>Select Stage / Board</span>
+          <span style="color: var(--text-muted); font-weight: 700;">4 UNIQUE ARENAS</span>
+        </div>
+
+        <div id="stage-grid" class="stage-grid" role="radiogroup" aria-label="Select Stage">
+          <!-- Populated dynamically by game.js with all 4 stages -->
+        </div>
+
+        <button id="btn-start" class="cta-btn" type="button">Play Stage 1: Dusk Rooftop</button>
+
+        <div class="best-strip">
+          <span>Total Best: <strong id="title-best-score">0</strong></span>
+          <span>Stages Cleared: <strong id="title-best-wave">0 / 4</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pause Overlay -->
+    <section id="overlay-pause" class="overlay hidden">
+      <div class="modal-card" style="max-width: 350px; text-align: center;">
+        <div id="pause-stage-label" class="title-kicker">Stage 1 • Paused</div>
+        <h2 class="game-title" style="font-size: 25px; margin-bottom: 14px;">Catch Your Breath</h2>
+        <button id="btn-resume" class="cta-btn" type="button">Resume Fight</button>
+        <div class="btn-row">
+          <button id="btn-restart-pause" class="cta-btn secondary" type="button">Restart</button>
+          <button id="btn-stages-pause" class="cta-btn secondary" type="button">Stages</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage Clear Victory Overlay -->
+    <section id="overlay-stageclear" class="overlay hidden">
+      <div class="modal-card">
+        <div id="sc-kicker" class="title-kicker">Stage 1 Complete</div>
+        <h2 id="sc-title" class="game-title" style="font-size: 25px;">Rooftop <span class="accent">Cleared!</span></h2>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div id="sc-score" class="stat-val">0</div>
+            <div class="stat-lbl">Score</div>
+          </div>
+          <div class="stat-box">
+            <div id="sc-kills" class="stat-val">0</div>
+            <div class="stat-lbl">Defeated</div>
+          </div>
+          <div class="stat-box">
+            <div id="sc-combo" class="stat-val">0x</div>
+            <div class="stat-lbl">Max Combo</div>
+          </div>
+        </div>
+
+        <div class="rank-row">
+          <div>
+            <div style="font-size: 12px; font-weight: 800; color: var(--chi-cyan-hi); text-transform: uppercase;">Stage Rank</div>
+            <div id="sc-rank-desc" style="font-size: 13px; color: var(--steel-light); margin-top: 2px;">Parries: 0 • HP Left: 100%</div>
+          </div>
+          <div id="sc-rank" class="rank-grade">S</div>
+        </div>
+
+        <button id="btn-next-stage" class="cta-btn success" type="button">Next Stage →</button>
+        <div class="btn-row">
+          <button id="btn-replay-clear" class="cta-btn secondary" type="button">Replay Stage</button>
+          <button id="btn-stages-clear" class="cta-btn secondary" type="button">Stage Select</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Over Overlay -->
+    <section id="overlay-gameover" class="overlay hidden">
+      <div class="modal-card">
+        <div id="go-stage-label" class="title-kicker">Stage 1 • Mission Ended</div>
+        <h2 class="game-title" style="font-size: 25px;">Fallen At <span class="accent">Dusk</span></h2>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div id="go-score" class="stat-val">0</div>
+            <div class="stat-lbl">Score</div>
+          </div>
+          <div class="stat-box">
+            <div id="go-wave" class="stat-val">1/3</div>
+            <div class="stat-lbl">Wave</div>
+          </div>
+          <div class="stat-box">
+            <div id="go-kills" class="stat-val">0</div>
+            <div class="stat-lbl">Defeated</div>
+          </div>
+        </div>
+
+        <div class="rank-row">
+          <div>
+            <div style="font-size: 12px; font-weight: 800; color: var(--chi-cyan-hi); text-transform: uppercase;">Shinobi Rank</div>
+            <div id="go-rank-desc" style="font-size: 13px; color: var(--steel-light); margin-top: 2px;">Max Combo: 0x &bull; Parries: 0</div>
+          </div>
+          <div id="go-rank" class="rank-grade">B</div>
+        </div>
+
+        <button id="btn-retry" class="cta-btn" type="button">Retry Stage</button>
+        <button id="btn-stages-gameover" class="cta-btn secondary" type="button">Switch Stage / Board</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="./game.js"></script>
+</body>
+</html>
