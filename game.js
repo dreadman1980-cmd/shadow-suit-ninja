@@ -38,6 +38,7 @@
   const dialogueTextEl = document.getElementById("dialogue-text");
   const btnDialogueSkip = document.getElementById("btn-dialogue-skip");
 
+  const overlaySplash = document.getElementById("overlay-splash");
   const overlayCharacter = document.getElementById("overlay-character");
   const overlayTitle = document.getElementById("overlay-title");
   const overlayPause = document.getElementById("overlay-pause");
@@ -4475,6 +4476,23 @@
     return "B";
   }
 
+  let splashDismissing = false;
+
+  function dismissSplashScreen() {
+    if (splashDismissing || !overlaySplash || overlaySplash.classList.contains("hidden")) return;
+    splashDismissing = true;
+    SFX.ensure();
+    SFX.slash(2);
+    SFX.blip();
+    overlaySplash.classList.add("fading-out");
+    setTimeout(() => {
+      overlaySplash.classList.add("hidden");
+      overlaySplash.classList.remove("fading-out");
+      splashDismissing = false;
+      openCharacterSelect();
+    }, 220);
+  }
+
   function startStage(stageIdx) {
     SFX.ensure();
     selectedStageIndex = Math.max(0, Math.min(STAGES.length - 1, stageIdx));
@@ -4482,6 +4500,7 @@
     applyFighterChrome();
     state = createFreshState(currentStage, currentFighter);
 
+    if (overlaySplash) overlaySplash.classList.add("hidden");
     if (overlayCharacter) overlayCharacter.classList.add("hidden");
     overlayTitle.classList.add("hidden");
     overlayPause.classList.add("hidden");
@@ -4516,6 +4535,7 @@
     overlayStageClear.classList.add("hidden");
     overlayGameOver.classList.add("hidden");
     overlayTitle.classList.add("hidden");
+    if (overlaySplash) overlaySplash.classList.add("hidden");
     if (overlayCharacter) overlayCharacter.classList.remove("hidden");
     state = createFreshState(STAGES[selectedStageIndex], currentFighter);
     renderFighterSelector();
@@ -4532,6 +4552,7 @@
     overlayPause.classList.add("hidden");
     overlayStageClear.classList.add("hidden");
     overlayGameOver.classList.add("hidden");
+    if (overlaySplash) overlaySplash.classList.add("hidden");
     if (overlayCharacter) overlayCharacter.classList.add("hidden");
     overlayTitle.classList.remove("hidden");
     state = createFreshState(STAGES[selectedStageIndex], currentFighter);
@@ -4619,6 +4640,13 @@
         return;
       }
       if (mode === "title") {
+        if (overlaySplash && !overlaySplash.classList.contains("hidden")) {
+          if (!e.metaKey && !e.ctrlKey && !e.altKey) {
+            e.preventDefault();
+            dismissSplashScreen();
+          }
+          return;
+        }
         if (overlayCharacter && !overlayCharacter.classList.contains("hidden")) {
           if (e.code === "ArrowLeft" || e.code === "KeyA") {
             e.preventDefault();
@@ -4851,6 +4879,12 @@
   // --------------------------------------------------------------------------
   // Bootstrap
   // --------------------------------------------------------------------------
+  if (overlaySplash) {
+    overlaySplash.addEventListener("click", (e) => {
+      e.preventDefault();
+      dismissSplashScreen();
+    });
+  }
   btnStart.addEventListener("click", () => startStage(selectedStageIndex));
   if (btnCharPlay) btnCharPlay.addEventListener("click", () => startStage(selectedStageIndex));
   if (btnCharToStages) btnCharToStages.addEventListener("click", () => { SFX.ensure(); SFX.blip(); openStageSelect(); });

@@ -788,6 +788,255 @@ html, body {
   color: var(--sunset-gold);
 }
 
+/* ==================== FULL-SCREEN ARCADE TITLE SCREEN ==================== */
+.splash-overlay {
+  z-index: 50;
+  padding: max(20px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+  background: radial-gradient(circle at 50% 38%, rgba(20, 30, 48, 0.34) 0%, rgba(10, 14, 24, 0.84) 85%);
+  backdrop-filter: blur(2.5px);
+  cursor: pointer;
+  transition: opacity 240ms ease, transform 240ms ease;
+}
+
+.splash-overlay.fading-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.splash-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 22% 56%, rgba(24, 184, 214, 0.24) 0%, transparent 44%),
+    radial-gradient(circle at 78% 56%, rgba(230, 46, 45, 0.26) 0%, transparent 44%),
+    linear-gradient(180deg, rgba(12, 18, 30, 0.72) 0%, rgba(12, 18, 30, 0.16) 44%, rgba(10, 14, 24, 0.88) 100%);
+  pointer-events: none;
+}
+
+.splash-stage {
+  position: relative;
+  z-index: 2;
+  width: min(980px, 100%);
+  height: 100%;
+  max-height: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  pointer-events: none;
+}
+
+.splash-center {
+  position: relative;
+  z-index: 3;
+  margin-top: clamp(6px, 3vh, 28px);
+}
+
+.splash-kicker {
+  display: inline-block;
+  background: rgba(14, 20, 34, 0.86);
+  border: 2px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink), inset 0 0 0 1px rgba(86, 232, 255, 0.35);
+  border-radius: 99px;
+  padding: 4px 14px;
+  font-size: clamp(10px, 2.5vw, 12px);
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--chi-cyan-hi);
+  margin-bottom: 10px;
+}
+
+.splash-logo {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.9;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  filter: drop-shadow(0 6px 0 var(--ink)) drop-shadow(0 14px 26px rgba(0, 0, 0, 0.72));
+}
+
+.splash-logo-top {
+  font-size: clamp(46px, 11vw, 88px);
+  background: linear-gradient(180deg, #ffffff 0%, #d8e5f8 58%, #8ea4c4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--ink);
+}
+
+.splash-logo-bot {
+  font-size: clamp(50px, 12vw, 96px);
+  background: linear-gradient(180deg, #ffe999 0%, #f5a453 55%, #d9462b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--ink);
+  margin-top: -4px;
+}
+
+.splash-sub-ribbon {
+  display: inline-block;
+  margin-top: 10px;
+  background: linear-gradient(90deg, #8f161b 0%, #c82224 50%, #8f161b 100%);
+  border: 2.5px solid var(--ink);
+  box-shadow: 0 4px 0 var(--ink);
+  border-radius: 7px;
+  padding: 4px 18px;
+  font-size: clamp(12px, 3vw, 15px);
+  font-weight: 900;
+  letter-spacing: 0.24em;
+  color: #fff3d1;
+  text-shadow: 1.5px 1.5px 0 var(--ink);
+}
+
+.splash-heroes {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 14px 72px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.splash-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: clamp(150px, 28vw, 270px);
+}
+
+.splash-hero img {
+  width: 100%;
+  max-height: clamp(220px, 50vh, 360px);
+  object-fit: contain;
+  animation: heroFloat 3.1s ease-in-out infinite;
+}
+
+.splash-hero-left img {
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 18px rgba(86, 232, 255, 0.34));
+}
+
+.splash-hero-right img {
+  transform: scaleX(-1);
+  animation: splashHeroRightFloat 3.1s ease-in-out infinite 0.5s;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 20px rgba(255, 93, 85, 0.4));
+}
+
+@keyframes splashHeroRightFloat {
+  0%, 100% { transform: scaleX(-1) translateY(0px); }
+  50% { transform: scaleX(-1) translateY(-6px); }
+}
+
+.splash-hero-tag {
+  margin-top: 4px;
+  background: rgba(14, 20, 34, 0.9);
+  border: 2px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  border-radius: 6px;
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.splash-hero-tag.cyan {
+  color: var(--chi-cyan-hi);
+  border-color: rgba(86, 232, 255, 0.65);
+}
+
+.splash-hero-tag.crimson {
+  color: #ff8e88;
+  border-color: rgba(255, 93, 85, 0.65);
+}
+
+.splash-prompt-wrap {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: clamp(4px, 2vh, 14px);
+}
+
+.splash-tap-prompt {
+  background: linear-gradient(180deg, rgba(22, 31, 49, 0.94) 0%, rgba(13, 19, 31, 0.98) 100%);
+  border: 2.5px solid var(--sunset-gold);
+  box-shadow: 0 5px 0 var(--ink), 0 0 22px rgba(245, 164, 83, 0.42);
+  border-radius: 999px;
+  padding: 11px 28px;
+  font-size: clamp(13px, 3.6vw, 17px);
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff5d6;
+  text-shadow: 1.5px 1.5px 0 var(--ink);
+  animation: splashTapPulse 1.25s ease-in-out infinite;
+}
+
+@keyframes splashTapPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 5px 0 var(--ink), 0 0 16px rgba(245, 164, 83, 0.35);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.045);
+    box-shadow: 0 5px 0 var(--ink), 0 0 28px rgba(255, 225, 125, 0.72);
+    opacity: 1;
+  }
+}
+
+.splash-key-hint {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--steel-light);
+  text-shadow: 0 1.5px 0 var(--ink);
+}
+
+@media (max-width: 700px) {
+  .splash-stage {
+    max-height: 100%;
+    justify-content: space-between;
+    padding-top: 8px;
+  }
+  .splash-heroes {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    justify-content: center;
+    gap: 10px;
+    padding: 4px 0;
+    margin: auto 0;
+  }
+  .splash-hero {
+    width: 46%;
+    max-width: 175px;
+  }
+  .splash-hero img {
+    max-height: 36vh;
+  }
+  .splash-center {
+    order: -1;
+    margin-top: 6px;
+  }
+  .splash-tap-prompt {
+    padding: 10px 22px;
+  }
+}
+
 /* ==================== MENU TABS & CHARACTER SELECT SCREEN ==================== */
 .menu-top-bar {
   display: flex;
