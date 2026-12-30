@@ -829,6 +829,8 @@
     "ninja_idle",
     "ninja_run1",
     "ninja_run2",
+    "ninja_run3",
+    "ninja_run4",
     "ninja_jump",
     "ninja_slash1",
     "ninja_slash2",
@@ -837,15 +839,23 @@
     "kunoichi_idle",
     "kunoichi_run1",
     "kunoichi_run2",
+    "kunoichi_run3",
+    "kunoichi_run4",
     "kunoichi_jump",
     "kunoichi_slash1",
     "kunoichi_slash2",
     "kunoichi_throw",
     "kunoichi_dash",
     "enemy_ronin_idle",
+    "enemy_ronin_run1",
+    "enemy_ronin_run2",
+    "enemy_ronin_windup",
     "enemy_ronin_atk",
     "enemy_kunai",
     "enemy_boss",
+    "enemy_boss_run",
+    "enemy_boss_windup",
+    "enemy_boss_atk",
   ];
 
   const sprites = {};
@@ -865,25 +875,35 @@
 
   const SPRITE_META = {
     ninja_idle: { h: 108, offsetX: 8 },
-    ninja_run1: { h: 104, offsetX: 4 },
-    ninja_run2: { h: 104, offsetX: 4 },
+    ninja_run1: { h: 106, offsetX: 4 },
+    ninja_run2: { h: 106, offsetX: 4 },
+    ninja_run3: { h: 106, offsetX: 4 },
+    ninja_run4: { h: 106, offsetX: 4 },
     ninja_jump: { h: 100, offsetX: 0 },
     ninja_slash1: { h: 112, offsetX: 28 },
     ninja_slash2: { h: 118, offsetX: 12 },
     ninja_throw: { h: 108, offsetX: 10 },
     ninja_dash: { h: 98, offsetX: -12 },
     kunoichi_idle: { h: 108, offsetX: 6 },
-    kunoichi_run1: { h: 104, offsetX: 6 },
-    kunoichi_run2: { h: 104, offsetX: 6 },
+    kunoichi_run1: { h: 106, offsetX: 6 },
+    kunoichi_run2: { h: 106, offsetX: 6 },
+    kunoichi_run3: { h: 106, offsetX: 6 },
+    kunoichi_run4: { h: 106, offsetX: 6 },
     kunoichi_jump: { h: 100, offsetX: 4 },
     kunoichi_slash1: { h: 110, offsetX: 20 },
     kunoichi_slash2: { h: 118, offsetX: 8 },
     kunoichi_throw: { h: 108, offsetX: 12 },
     kunoichi_dash: { h: 100, offsetX: -8 },
     enemy_ronin_idle: { h: 108, offsetX: 4 },
-    enemy_ronin_atk: { h: 106, offsetX: 20 },
+    enemy_ronin_run1: { h: 106, offsetX: 4 },
+    enemy_ronin_run2: { h: 106, offsetX: 4 },
+    enemy_ronin_windup: { h: 118, offsetX: 2 },
+    enemy_ronin_atk: { h: 106, offsetX: 22 },
     enemy_kunai: { h: 104, offsetX: 14 },
     enemy_boss: { h: 144, offsetX: 14 },
+    enemy_boss_run: { h: 144, offsetX: 14 },
+    enemy_boss_windup: { h: 160, offsetX: 8 },
+    enemy_boss_atk: { h: 146, offsetX: 30 },
   };
 
   // --------------------------------------------------------------------------
@@ -1535,6 +1555,8 @@
         parryWindow: 0,
         guardBreakTimer: 0,
         blockFlashTimer: 0,
+        landSquash: 0,
+        jumpStretch: 0,
       },
       enemies: [],
       projectiles: [],
@@ -1756,6 +1778,7 @@
       p.facing = -p.wallSlide;
       p.wallSlide = 0;
       p.jumpsLeft = 1;
+      p.jumpStretch = 0.14;
       SFX.jump(true);
       spawnBurst(p.x + p.w / 2, p.y + p.h * 0.55, state.fighter.slashColor, 8, 200);
       return true;
@@ -1767,6 +1790,7 @@
       p.onPlatform = false;
       p.coyoteTimer = 0;
       p.jumpsLeft = 1;
+      p.jumpStretch = 0.14;
       SFX.jump(false);
       spawnDust(p.x + p.w / 2, p.y + p.h, 0);
       return true;
@@ -1775,6 +1799,7 @@
     if (p.jumpsLeft > 0) {
       p.vy = -610;
       p.jumpsLeft--;
+      p.jumpStretch = 0.14;
       SFX.jump(true);
       for (let i = 0; i < 10; i++) {
         const a = (i / 10) * Math.PI * 2;
@@ -2598,6 +2623,8 @@
     if (p.parryWindow > 0) p.parryWindow -= dt;
     if (p.guardBreakTimer > 0) p.guardBreakTimer -= dt;
     if (p.blockFlashTimer > 0) p.blockFlashTimer -= dt;
+    if (p.landSquash > 0) p.landSquash = Math.max(0, p.landSquash - dt);
+    if (p.jumpStretch > 0) p.jumpStretch = Math.max(0, p.jumpStretch - dt);
     if (p.lastMoveTimer > 0) {
       p.lastMoveTimer -= dt;
       if (p.lastMoveTimer <= 0) p.lastMoveName = "";
@@ -2780,10 +2807,15 @@
         );
       }
 
-      if (!wasGround) spawnDust(p.x + p.w / 2, p.y + p.h, 0);
-      if (Math.abs(p.vx) > 70 && p.dashTimer <= 0) {
-        p.runAnim += dt * 11.5;
-        if (Math.random() < dt * 7) spawnDust(p.x + p.w / 2 - p.facing * 12, p.y + p.h, p.facing);
+      if (!wasGround) {
+        p.landSquash = 0.13;
+        spawnDust(p.x + p.w / 2, p.y + p.h, 0);
+      }
+      if (Math.abs(p.vx) > 35 && p.dashTimer <= 0) {
+        p.runAnim += dt * (4.8 + Math.abs(p.vx) * 0.024);
+        if (Math.abs(p.vx) > 120 && Math.random() < dt * 7.5) {
+          spawnDust(p.x + p.w / 2 - p.facing * 12, p.y + p.h, p.facing);
+        }
       }
     } else {
       if (hitWall !== 0 && p.vy > 40 && ((hitWall === -1 && input.left) || (hitWall === 1 && input.right))) {
@@ -2890,6 +2922,10 @@
       }
 
       e.animT += dt * 9;
+      if (e.runAnim === undefined) e.runAnim = Math.random() * 4;
+      if (e.onGround && Math.abs(e.vx) > 35) {
+        e.runAnim += dt * (4.4 + Math.abs(e.vx) * 0.022);
+      }
       if (e.flashTimer > 0) e.flashTimer -= dt;
       if (e.hazardCooldown > 0) e.hazardCooldown -= dt;
       if (e.aiCooldown > 0) e.aiCooldown -= dt;
@@ -2913,9 +2949,23 @@
           e.state = "attack";
           e.attackHitDone = false;
           if (e.type === "ronin") {
-            e.stateTimer = 0.24;
-            e.vx = e.facing * (390 + st.index * 22);
-            SFX.slash(1);
+            e.stateTimer = 0.27;
+            e.vx = e.facing * (410 + st.index * 24);
+            e.swingStep = (e.swingStep || 0) === 1 ? 2 : 1;
+            SFX.slash(e.swingStep);
+            // Visible crimson Ronin katana slash arc!
+            state.slashArcs.push({
+              x: ex + e.facing * 42,
+              y: e.y + e.h * 0.44,
+              facing: e.facing,
+              radius: 68,
+              step: e.swingStep,
+              style: "arc",
+              life: 0.2,
+              maxLife: 0.2,
+              color: "#ff3b3b",
+            });
+            spawnBurst(ex + e.facing * 44, e.y + e.h * 0.44, "#ff6b63", 6, 170);
           } else if (e.type === "kunai") {
             e.stateTimer = 0.22;
             const ang = Math.atan2(py - (e.y + e.h * 0.38), px - ex);
@@ -2936,11 +2986,26 @@
             });
             SFX.shuriken();
           } else if (e.type === "boss") {
-            if (e.attackKind === "charge") {
-              e.stateTimer = 0.34;
-              e.vx = e.facing * (520 + st.index * 32);
-              SFX.slash(3);
-              addShake(5);
+            if (e.attackKind === "cleave" || e.attackKind === "charge") {
+              const isCharge = e.attackKind === "charge";
+              e.stateTimer = isCharge ? 0.36 : 0.32;
+              e.vx = e.facing * (isCharge ? 540 + st.index * 32 : 340 + st.index * 20);
+              SFX.slash(4);
+              addShake(isCharge ? 6 : 8);
+              // Massive Oni Shogun crimson-gold sword cleave arc!
+              state.slashArcs.push({
+                x: ex + e.facing * 64,
+                y: e.y + e.h * 0.46,
+                facing: e.facing,
+                radius: 108,
+                step: 5,
+                style: "arc",
+                life: 0.26,
+                maxLife: 0.26,
+                color: "#ff3b2f",
+              });
+              spawnBurst(ex + e.facing * 72, e.y + e.h * 0.48, "#ffe17d", 12, 240);
+              spawnBurst(ex + e.facing * 72, e.y + e.h * 0.48, "#ff3b2f", 10, 210);
             } else if (e.attackKind === "slam") {
               e.stateTimer = 0.34;
               addShake(11);
@@ -2980,10 +3045,11 @@
         e.stateTimer -= dt;
         e.vx *= Math.pow(0.08, dt);
 
-        if ((e.type === "ronin" || (e.type === "boss" && e.attackKind === "charge")) && !e.attackHitDone) {
-          const reach = e.type === "boss" ? 96 : 66;
-          const hx = e.facing === 1 ? e.x + e.w * 0.4 : e.x + e.w * 0.6 - reach;
-          if (rectsOverlap(hx, e.y + 8, reach, e.h - 12, p.x, p.y, p.w, p.h)) {
+        const isBossSword = e.type === "boss" && (e.attackKind === "charge" || e.attackKind === "cleave");
+        if ((e.type === "ronin" || isBossSword) && !e.attackHitDone) {
+          const reach = e.type === "boss" ? 112 : 78;
+          const hx = e.facing === 1 ? e.x + e.w * 0.35 : e.x + e.w * 0.65 - reach;
+          if (rectsOverlap(hx, e.y + 4, reach, e.h - 6, p.x, p.y, p.w, p.h)) {
             e.attackHitDone = true;
             damagePlayer(e.type === "boss" ? 22 : 14, e.facing, null, {
               sourceEnemy: e,
@@ -2993,19 +3059,33 @@
         }
 
         if (e.stateTimer <= 0) {
-          e.state = "recover";
-          e.stateTimer = e.type === "boss" ? Math.max(0.36, 0.54 - st.index * 0.04) : 0.44;
+          // Ronin occasionally chains a rapid 2nd reverse katana swing when player stays close!
+          if (
+            e.type === "ronin" &&
+            !e.chainedSwing &&
+            distX < 115 &&
+            Math.abs(dy) < 84 &&
+            Math.random() < 0.32 + st.index * 0.08
+          ) {
+            e.chainedSwing = true;
+            e.state = "windup";
+            e.stateTimer = 0.22;
+          } else {
+            e.chainedSwing = false;
+            e.state = "recover";
+            e.stateTimer = e.type === "boss" ? Math.max(0.34, 0.5 - st.index * 0.04) : 0.38;
+          }
         }
       } else if (e.state === "recover") {
         e.stateTimer -= dt;
         e.vx *= Math.pow(0.02, dt);
         if (e.stateTimer <= 0) {
           e.state = "chase";
-          e.aiCooldown = e.type === "boss" ? Math.max(0.38, 0.55 - st.index * 0.04) : 0.48 + Math.random() * 0.4;
+          e.aiCooldown = e.type === "boss" ? Math.max(0.34, 0.5 - st.index * 0.04) : 0.36 + Math.random() * 0.34;
         }
       } else {
         e.facing = dx >= 0 ? 1 : -1;
-        const speed = e.type === "boss" ? 215 + st.index * 16 : e.type === "kunai" ? 215 : 235 + st.index * 18;
+        const speed = e.type === "boss" ? 225 + st.index * 16 : e.type === "kunai" ? 215 : 245 + st.index * 18;
 
         if (e.type === "kunai") {
           if (distX < 185) e.vx = -e.facing * speed;
@@ -3018,23 +3098,27 @@
             }
           }
         } else if (e.type === "ronin") {
-          if (distX > 76) e.vx = e.facing * speed;
+          if (distX > 98) e.vx = e.facing * speed;
           else {
-            e.vx *= Math.pow(0.05, dt);
-            if (e.aiCooldown <= 0 && Math.abs(dy) < 88) {
+            e.vx *= Math.pow(0.06, dt);
+            if (e.aiCooldown <= 0 && Math.abs(dy) < 92) {
+              e.chainedSwing = false;
               e.state = "windup";
-              e.stateTimer = Math.max(0.28, 0.35 - st.index * 0.015);
+              e.stateTimer = Math.max(0.28, 0.36 - st.index * 0.015);
             }
           }
         } else if (e.type === "boss") {
-          if (distX > 118) e.vx = e.facing * speed;
+          if (distX > 128) e.vx = e.facing * speed;
           else e.vx *= Math.pow(0.05, dt);
           if (e.aiCooldown <= 0) {
             const roll = Math.random();
-            if (distX < 175 && roll < 0.5) {
+            if (distX < 155 && roll < 0.48) {
+              e.attackKind = "cleave";
+              e.stateTimer = 0.44;
+            } else if (distX < 250 && roll < 0.72) {
               e.attackKind = "charge";
-              e.stateTimer = 0.42;
-            } else if (roll < 0.77) {
+              e.stateTimer = 0.44;
+            } else if (roll < 0.87) {
               e.attackKind = "slam";
               e.stateTimer = 0.5;
             } else {
@@ -3979,7 +4063,10 @@
     ctx.save();
     ctx.translate(centerX, footY);
     if (opts.bobY) ctx.translate(0, opts.bobY);
-    ctx.scale(facing, 1);
+    const sx = (opts.scaleX || 1) * facing;
+    const sy = opts.scaleY || 1;
+    ctx.scale(sx, sy);
+    if (opts.rotation) ctx.rotate(opts.rotation);
     if (opts.alpha !== undefined) ctx.globalAlpha = opts.alpha;
     if (opts.tint === "flash") {
       ctx.filter = "brightness(2.4) contrast(1.1)";
@@ -4028,22 +4115,61 @@
 
     let pose = "idle";
     let bobY = 0;
-    if (p.dashTimer > 0 || p.meteorDiving) pose = "dash";
-    else if (p.attackTimer > 0) {
+    let rotation = 0;
+    let scaleX = 1;
+    let scaleY = 1;
+
+    if (p.dashTimer > 0 || p.meteorDiving) {
+      pose = "dash";
+      rotation = p.meteorDiving ? 0.32 : 0.09;
+      scaleX = 1.08;
+      scaleY = 0.94;
+    } else if (p.attackTimer > 0) {
       pose =
         p.attackStep === 2 || p.attackStep === 4 || p.attackKind === "uppercut" || p.attackKind === "air_spin"
           ? "slash2"
           : "slash1";
-    } else if (p.throwTimer > 0) pose = "throw";
-    else if (p.blocking) {
+      const atkFrac = p.attackDuration > 0 ? p.attackTimer / p.attackDuration : 0.5;
+      rotation = p.attackKind === "uppercut" ? -0.1 * atkFrac : 0.08 * atkFrac;
+      scaleX = 1 + 0.06 * atkFrac;
+      scaleY = 1 - 0.03 * atkFrac;
+    } else if (p.throwTimer > 0) {
+      pose = "throw";
+      rotation = 0.06;
+    } else if (p.blocking) {
       pose = p.onGround ? "idle" : "jump";
       bobY = 3;
-    } else if (!p.onGround) pose = "jump";
-    else if (Math.abs(p.vx) > 45) {
-      pose = Math.floor(p.runAnim) % 2 === 0 ? "run1" : "run2";
-      bobY = Math.sin(p.runAnim * Math.PI) * -2.5;
+      rotation = -0.04;
+      scaleX = 1.04;
+      scaleY = 0.95;
+    } else if (!p.onGround) {
+      pose = "jump";
+      // Dynamic airborne pitch: knees tucked rising -> leaning forward descending
+      rotation = p.vy < -120 ? -0.09 : p.vy > 180 ? 0.1 : 0;
+    } else if (Math.abs(p.vx) > 35) {
+      // Full 4-frame alternating arm-and-leg running stride (Contact A -> Passing A -> Contact B -> Passing B)
+      const frame = Math.floor(p.runAnim) % 4;
+      pose = `run${frame + 1}`;
+      const speedFrac = Math.min(1, Math.abs(p.vx) / Math.max(1, state.fighter.speed));
+      bobY = frame === 1 || frame === 3 ? -3.8 * speedFrac : 0.5;
+      rotation = 0.055 * speedFrac;
     } else {
-      bobY = Math.sin(state.time * 3.4) * 1.6;
+      // Subtle athletic idle breathing
+      const breath = Math.sin(state.time * 3.6);
+      bobY = breath * 1.4;
+      scaleY = 1 + breath * 0.015;
+      scaleX = 1 - breath * 0.01;
+    }
+
+    // Apply tactile jump takeoff stretch & landing knee-bend squash
+    if (p.jumpStretch > 0) {
+      const jt = p.jumpStretch / 0.14;
+      scaleX *= 1 - 0.09 * jt;
+      scaleY *= 1 + 0.1 * jt;
+    } else if (p.landSquash > 0 && p.onGround) {
+      const lt = p.landSquash / 0.13;
+      scaleX *= 1 + 0.11 * lt;
+      scaleY *= 1 - 0.1 * lt;
     }
 
     const key = `${prefix}_${pose}`;
@@ -4051,6 +4177,9 @@
 
     drawSpriteEntity(key, cx, footY, p.facing, {
       bobY,
+      rotation,
+      scaleX,
+      scaleY,
       alpha: blinkAlpha,
       tint: p.hurtTimer > 0.1 ? "flash" : null,
     });
@@ -4132,6 +4261,28 @@
     }
   }
 
+  function drawBladeGlint(x, y, radius, color) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(0, -radius);
+    ctx.lineTo(radius * 0.24, -radius * 0.24);
+    ctx.lineTo(radius, 0);
+    ctx.lineTo(radius * 0.24, radius * 0.24);
+    ctx.lineTo(0, radius);
+    ctx.lineTo(-radius * 0.24, radius * 0.24);
+    ctx.lineTo(-radius, 0);
+    ctx.lineTo(-radius * 0.24, -radius * 0.24);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.arc(0, 0, radius * 0.26, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
   function drawEnemies() {
     for (let i = 0; i < state.enemies.length; i++) {
       const e = state.enemies[i];
@@ -4139,22 +4290,91 @@
       const footY = e.y + e.h;
       drawGroundShadow(cx, footY, e.type === "boss" ? 38 : 25);
 
-      let key = "enemy_ronin_idle";
-      if (e.type === "boss") key = "enemy_boss";
-      else if (e.type === "kunai") key = "enemy_kunai";
-      else if (e.state === "attack" || e.state === "windup") key = "enemy_ronin_atk";
+      const isMoving = e.onGround && Math.abs(e.vx) > 35;
+      const strideFrame = Math.floor(e.runAnim || 0) % 2;
 
-      const bobY = e.onGround && Math.abs(e.vx) > 35 ? Math.sin(e.animT) * -3.5 : Math.sin(e.animT * 0.4) * 1.5;
+      let key = "enemy_ronin_idle";
+      let bobY = Math.sin(e.animT * 0.45) * 1.4;
+      let rotation = 0;
+      let scaleX = 1;
+      let scaleY = 1;
+
+      if (e.type === "boss") {
+        if (e.state === "windup") {
+          key = "enemy_boss_windup";
+          rotation = -0.07;
+          scaleY = 1.04;
+          bobY = 0;
+        } else if (e.state === "attack") {
+          key = "enemy_boss_atk";
+          rotation = 0.09;
+          scaleX = 1.06;
+          scaleY = 0.95;
+          bobY = 2;
+        } else if (isMoving) {
+          key = strideFrame === 0 ? "enemy_boss_run" : "enemy_boss";
+          bobY = strideFrame === 0 ? -4.2 : 0.5;
+          rotation = 0.04;
+        } else {
+          key = "enemy_boss";
+        }
+      } else if (e.type === "kunai") {
+        key = "enemy_kunai";
+        if (e.state === "windup") {
+          rotation = -0.1;
+          bobY = 2;
+        } else if (e.state === "attack") {
+          rotation = 0.12;
+          scaleX = 1.05;
+        } else if (isMoving) {
+          bobY = Math.sin((e.runAnim || 0) * Math.PI) * -4.2;
+          rotation = Math.sign(e.vx) === e.facing ? 0.07 : -0.06;
+        }
+      } else {
+        // Syndicate Ronin: full 2-frame sprint stride -> overhead sword wind-up -> lunging katana slash!
+        if (e.state === "windup") {
+          key = "enemy_ronin_windup";
+          rotation = -0.08;
+          scaleY = 1.05;
+          bobY = 0;
+        } else if (e.state === "attack") {
+          key = "enemy_ronin_atk";
+          rotation = 0.1;
+          scaleX = 1.07;
+          scaleY = 0.94;
+          bobY = 2;
+        } else if (isMoving) {
+          key = strideFrame === 0 ? "enemy_ronin_run1" : "enemy_ronin_run2";
+          bobY = strideFrame === 0 ? -3.8 : 0.5;
+          rotation = 0.05;
+        } else {
+          key = "enemy_ronin_idle";
+        }
+      }
+
+      if (e.state === "hurt") {
+        rotation = -0.14;
+      }
 
       drawSpriteEntity(key, cx, footY, e.facing, {
         bobY,
+        rotation,
+        scaleX,
+        scaleY,
         tint: e.flashTimer > 0 ? "flash" : null,
       });
 
       if (e.state === "windup") {
+        // Steel glint star right on the raised katana blade to telegraph the incoming swing!
+        if (e.type === "ronin" || e.type === "boss") {
+          const glintX = cx + e.facing * (e.type === "boss" ? 36 : 22);
+          const glintY = e.y - (e.type === "boss" ? 16 : 12);
+          const glintR = (e.type === "boss" ? 20 : 14) + Math.sin(state.time * 48) * 4;
+          drawBladeGlint(glintX, glintY, glintR, e.type === "boss" ? "#ffe17d" : "#ff5247");
+        }
         const pulse = 1 + Math.sin(state.time * 45) * 0.2;
         ctx.save();
-        ctx.translate(cx, e.y - 18);
+        ctx.translate(cx, e.y - (e.type === "boss" ? 36 : 24));
         ctx.scale(pulse, pulse);
         ctx.fillStyle = "#ff2e2e";
         ctx.strokeStyle = "#111622";
