@@ -4207,7 +4207,7 @@
     const st = state.stage;
     hpFillEl.style.width = `${Math.max(0, (p.hp / p.maxHp) * 100)}%`;
     chiFillEl.style.width = `${Math.max(0, (p.chi / p.maxChi) * 100)}%`;
-    scoreReadoutEl.textContent = String(state.score).padStart(5, "0");
+    scoreReadoutEl.textContent = `SCORE: ${String(state.score).padStart(5, "0")}`;
 
     // Stage progress track (0% start -> 100% end of chapter)
     const pct = Math.max(0, Math.min(100, ((p.x - st.wallL) / (st.wallR - st.wallL - 80)) * 100));
@@ -4513,10 +4513,28 @@
           });
         }
       } else {
-        const trussH = 8;
-        ctx.fillStyle = "#1b2232";
+        const trussH = 9;
+        // Draped hanging power cables underneath truss
+        ctx.save();
+        ctx.strokeStyle = "#111622";
+        ctx.lineWidth = 2.2;
+        const sag1 = 16 + Math.sin(state.time * 1.4 + i) * 1.5;
+        const sag2 = 20 + Math.cos(state.time * 1.2 + i) * 1.5;
+        ctx.beginPath();
+        ctx.moveTo(pl.x + 22, pl.y + pl.h + trussH - 1);
+        ctx.quadraticCurveTo(pl.x + pl.w * 0.28, pl.y + pl.h + trussH + sag1, pl.x + pl.w * 0.48, pl.y + pl.h + trussH - 1);
+        ctx.moveTo(pl.x + pl.w * 0.52, pl.y + pl.h + trussH - 1);
+        ctx.quadraticCurveTo(pl.x + pl.w * 0.74, pl.y + pl.h + trussH + sag2, pl.x + pl.w - 22, pl.y + pl.h + trussH - 1);
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(120, 146, 178, 0.32)";
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+        ctx.restore();
+
+        // Steel lattice truss under-frame
+        ctx.fillStyle = "#171f2e";
         ctx.fillRect(pl.x + 8, pl.y + pl.h, pl.w - 16, trussH);
-        ctx.strokeStyle = pl.style === "train" ? "#22a7c7" : "#3a4861";
+        ctx.strokeStyle = pl.style === "train" ? "#29b7d6" : "#44546e";
         ctx.lineWidth = 1.6;
         ctx.beginPath();
         for (let tx = pl.x + 12; tx < pl.x + pl.w - 20; tx += 22) {
@@ -4529,46 +4547,114 @@
         ctx.lineWidth = 2;
         ctx.strokeRect(pl.x + 8, pl.y + pl.h, pl.w - 16, trussH);
 
+        // Main steel deck body
         const pGrad = ctx.createLinearGradient(0, pl.y, 0, pl.y + pl.h);
         if (pl.style === "train") {
-          pGrad.addColorStop(0, "#637b9e");
-          pGrad.addColorStop(1, "#2a3752");
+          pGrad.addColorStop(0, "#6c84a8");
+          pGrad.addColorStop(1, "#2a3852");
         } else if (pl.style === "citadel") {
-          pGrad.addColorStop(0, "#6d7d99");
-          pGrad.addColorStop(1, "#2f394d");
-        } else if (pl.style === "overlook") {
-          pGrad.addColorStop(0, "#d89a64");
-          pGrad.addColorStop(1, "#5c4a54");
-        } else if (pl.style === "hvac") {
           pGrad.addColorStop(0, "#7687a3");
-          pGrad.addColorStop(1, "#39465e");
+          pGrad.addColorStop(1, "#2e394d");
+        } else if (pl.style === "overlook") {
+          pGrad.addColorStop(0, "#d4a472");
+          pGrad.addColorStop(1, "#5c4d57");
+        } else if (pl.style === "hvac") {
+          pGrad.addColorStop(0, "#7e90ad");
+          pGrad.addColorStop(1, "#37445c");
         } else {
-          pGrad.addColorStop(0, "#64748f");
-          pGrad.addColorStop(1, "#2a354a");
+          pGrad.addColorStop(0, "#7284a1");
+          pGrad.addColorStop(1, "#2d394e");
         }
         ctx.fillStyle = pGrad;
         ctx.fillRect(pl.x, pl.y, pl.w, pl.h);
 
+        // Top metallic specular rim
         ctx.fillStyle =
           pl.style === "overlook" || pl.style === "citadel"
-            ? "#ffd29d"
+            ? "#ffe0a8"
             : pl.style === "train"
-            ? "#56e8ff"
-            : "#a9bad4";
+            ? "#6ef0ff"
+            : "#c7d6ea";
         ctx.fillRect(pl.x + 2, pl.y + 1, pl.w - 4, 3);
 
+        // Yellow-and-black diagonal hazard warning stripes on both ends
+        ctx.save();
+        const stripeW = Math.min(34, Math.floor(pl.w * 0.18));
+        [pl.x + 2, pl.x + pl.w - stripeW - 2].forEach((sx) => {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(sx, pl.y + 5, stripeW, pl.h - 7);
+          ctx.clip();
+          ctx.fillStyle = "#e0b33a";
+          ctx.fillRect(sx, pl.y + 5, stripeW, pl.h - 7);
+          ctx.fillStyle = "#19202e";
+          for (let hx = sx - 12; hx < sx + stripeW + 12; hx += 10) {
+            ctx.beginPath();
+            ctx.moveTo(hx, pl.y + pl.h);
+            ctx.lineTo(hx + 5, pl.y + pl.h);
+            ctx.lineTo(hx + 11, pl.y + 4);
+            ctx.lineTo(hx + 6, pl.y + 4);
+            ctx.closePath();
+            ctx.fill();
+          }
+          ctx.restore();
+        });
+        ctx.restore();
+
+        // Center rivets / recessed steel vents
+        ctx.fillStyle = "#1e2738";
+        for (let rx = pl.x + stripeW + 14; rx < pl.x + pl.w - stripeW - 14; rx += 28) {
+          ctx.fillRect(rx, pl.y + 7, 10, 4);
+        }
+
+        // Crisp dark ink outline
         ctx.strokeStyle = "#111622";
         ctx.lineWidth = 2.5;
         ctx.strokeRect(pl.x, pl.y, pl.w, pl.h);
 
-        ctx.fillStyle = "#1e2738";
-        for (let rx = pl.x + 16; rx < pl.x + pl.w - 12; rx += 32) {
-          ctx.fillRect(rx, pl.y + 7, 10, 4);
-        }
+        // Glowing Red Warning Beacons mounted on both ends of platform
+        const beaconPulse = 0.72 + Math.sin(state.time * 4.2 + i * 1.3) * 0.28;
+        [pl.x + 12, pl.x + pl.w - 12].forEach((bx) => {
+          const by = pl.y - 5;
+          ctx.save();
+          // Soft outer red-orange bloom
+          const glow = ctx.createRadialGradient(bx, by - 2, 1, bx, by - 2, 18);
+          glow.addColorStop(0, `rgba(255, 82, 56, ${0.65 * beaconPulse})`);
+          glow.addColorStop(0.45, `rgba(255, 48, 38, ${0.28 * beaconPulse})`);
+          glow.addColorStop(1, "rgba(255, 48, 38, 0)");
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(bx, by - 2, 18, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Metallic pedestal base
+          ctx.fillStyle = "#2b354a";
+          ctx.strokeStyle = "#111622";
+          ctx.lineWidth = 1.6;
+          ctx.fillRect(bx - 5, pl.y - 3, 10, 4);
+          ctx.strokeRect(bx - 5, pl.y - 3, 10, 4);
+
+          // Red glowing beacon dome
+          ctx.fillStyle = "#ff453a";
+          ctx.beginPath();
+          ctx.arc(bx, pl.y - 4, 4.2, Math.PI, 0);
+          ctx.lineTo(bx + 4.2, pl.y - 3);
+          ctx.lineTo(bx - 4.2, pl.y - 3);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Bright hot core glint
+          ctx.fillStyle = "#ffd9b3";
+          ctx.beginPath();
+          ctx.arc(bx - 0.8, pl.y - 5.2, 1.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
       }
     }
 
-    // 6. Main Stage Deck Floor + Extended Penthouse Facade
+    // 6. Main Stage Deck Floor + Ambient Steam Grates + Detailed Building Under-Facade
     const floorGrad = ctx.createLinearGradient(0, GROUND_Y, 0, GROUND_Y + 260);
     floorGrad.addColorStop(0, st.floorColors[0]);
     floorGrad.addColorStop(0.24, st.floorColors[1]);
@@ -4577,8 +4663,11 @@
     ctx.fillStyle = floorGrad;
     ctx.fillRect(visL - 100, GROUND_Y, visR - visL + 200, 1200);
 
+    // Sunlit / themed coping ledge
     ctx.fillStyle = st.copingColor;
     ctx.fillRect(railL, GROUND_Y, railR - railL, 7);
+    ctx.fillStyle = "rgba(255, 232, 194, 0.28)";
+    ctx.fillRect(railL, GROUND_Y + 1, railR - railL, 2);
 
     // Helipad "H" Deck Marking on Stage 4 Boss Arena (and Stage 1 East Deck)
     if (st.helipadX && Math.abs(st.helipadX - state.camX) < 850) {
@@ -4611,9 +4700,59 @@
     ctx.lineTo(railR, GROUND_Y + 46);
     ctx.stroke();
 
+    // Ambient Rooftop Floor Exhaust Grates + Soft Rising White Steam Wisps
+    if (st.theme !== "pagoda") {
+      const ventStep = 360;
+      const firstVent = Math.max(st.wallL + 160, Math.floor(railL / ventStep) * ventStep + 180);
+      for (let vx = firstVent; vx <= railR - 80; vx += ventStep) {
+        const vy = GROUND_Y + 18;
+        ctx.save();
+        // Slanted perspective steel grate
+        ctx.fillStyle = "#182030";
+        ctx.strokeStyle = "#0e131e";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(vx - 28, vy);
+        ctx.lineTo(vx + 28, vy);
+        ctx.lineTo(vx + 22, vy + 18);
+        ctx.lineTo(vx - 34, vy + 18);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        // Grate slats
+        ctx.strokeStyle = "#4d5e78";
+        ctx.lineWidth = 1.6;
+        for (let sl = -20; sl <= 18; sl += 9) {
+          ctx.beginPath();
+          ctx.moveTo(vx + sl, vy + 2);
+          ctx.lineTo(vx + sl - 5, vy + 16);
+          ctx.stroke();
+        }
+        // Soft rising white translucent steam puffs
+        for (let puff = 0; puff < 4; puff++) {
+          const cycle = (state.time * 0.45 + puff * 0.25 + (vx % 7) * 0.13) % 1;
+          const px = vx + Math.sin(cycle * Math.PI * 2 + puff) * 14 + cycle * 12;
+          const py = vy - cycle * 88;
+          const rad = 12 + cycle * 24;
+          const alpha = Math.sin(cycle * Math.PI) * 0.2;
+          const sg = ctx.createRadialGradient(px, py, 2, px, py, rad);
+          sg.addColorStop(0, `rgba(232, 244, 255, ${alpha})`);
+          sg.addColorStop(1, "rgba(232, 244, 255, 0)");
+          ctx.fillStyle = sg;
+          ctx.beginPath();
+          ctx.arc(px, py, rad, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+
+    // Heavy Cornice Ledge & Detailed Industrial Building Under-Facade (pipes, AC condenser units, steel panels)
     const corniceY = GROUND_Y + 112;
-    ctx.fillStyle = st.theme === "pagoda" ? "#3b222a" : "#2b354a";
+    ctx.fillStyle = st.theme === "pagoda" ? "#3b222a" : "#2e394f";
     ctx.fillRect(visL - 100, corniceY, visR - visL + 200, 14);
+    ctx.fillStyle = "rgba(180, 204, 232, 0.16)";
+    ctx.fillRect(visL - 100, corniceY + 1, visR - visL + 200, 3);
     ctx.strokeStyle = "#111622";
     ctx.lineWidth = 2.5;
     ctx.beginPath();
@@ -4623,14 +4762,85 @@
     ctx.lineTo(visR + 100, corniceY + 14);
     ctx.stroke();
 
-    ctx.strokeStyle = "rgba(11, 15, 24, 0.5)";
-    ctx.lineWidth = 2;
+    // Horizontal utility pipe running below the cornice
+    const pipeY = corniceY + 26;
+    ctx.fillStyle = st.theme === "pagoda" ? "#45232b" : "#242e42";
+    ctx.fillRect(visL - 100, pipeY, visR - visL + 200, 8);
+    ctx.fillStyle = "rgba(148, 178, 214, 0.18)";
+    ctx.fillRect(visL - 100, pipeY + 1, visR - visL + 200, 2);
+    ctx.strokeStyle = "#111622";
+    ctx.lineWidth = 1.6;
+    ctx.strokeRect(visL - 100, pipeY, visR - visL + 200, 8);
+
+    // Steel facade vertical seams + AC condenser fan units + pipe clamps
     const firstPanel = Math.max(st.wallL, Math.floor(railL / 130) * 130);
     for (let bx = firstPanel; bx <= railR; bx += 130) {
+      ctx.strokeStyle = "rgba(11, 15, 24, 0.55)";
+      ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(bx, corniceY + 14);
       ctx.lineTo(bx, corniceY + 520);
       ctx.stroke();
+
+      // Pipe clamp bracket
+      ctx.fillStyle = "#3c4b66";
+      ctx.fillRect(bx - 3, pipeY - 2, 6, 12);
+      ctx.strokeStyle = "#111622";
+      ctx.lineWidth = 1.4;
+      ctx.strokeRect(bx - 3, pipeY - 2, 6, 12);
+
+      // Detailed AC Condenser Unit mounted on alternating bays (non-pagoda)
+      if (st.theme !== "pagoda" && Math.floor(bx / 130) % 2 === 0) {
+        const ax = bx + 26;
+        const ay = corniceY + 46;
+        const aw = 74;
+        const ah = 48;
+        ctx.save();
+        ctx.fillStyle = "#263044";
+        ctx.strokeStyle = "#0e131e";
+        ctx.lineWidth = 2;
+        ctx.fillRect(ax, ay, aw, ah);
+        ctx.strokeRect(ax, ay, aw, ah);
+
+        // Top highlight lip
+        ctx.fillStyle = "#3f4f6b";
+        ctx.fillRect(ax + 2, ay + 2, aw - 4, 4);
+
+        // Circular fan grille
+        const fx = ax + 26;
+        const fy = ay + 26;
+        ctx.fillStyle = "#131926";
+        ctx.beginPath();
+        ctx.arc(fx, fy, 15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#3a4963";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Fan crossbars & hub
+        ctx.beginPath();
+        ctx.moveTo(fx - 13, fy);
+        ctx.lineTo(fx + 13, fy);
+        ctx.moveTo(fx, fy - 13);
+        ctx.lineTo(fx, fy + 13);
+        ctx.stroke();
+        ctx.fillStyle = "#4d5e7a";
+        ctx.beginPath();
+        ctx.arc(fx, fy, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Side ventilation louvers
+        ctx.fillStyle = "#151c29";
+        for (let ly = ay + 12; ly <= ay + 36; ly += 7) {
+          ctx.fillRect(ax + 48, ly, 18, 3.5);
+        }
+
+        // Mounting L-brackets beneath unit
+        ctx.fillStyle = "#1b2333";
+        ctx.fillRect(ax + 8, ay + ah, 6, 12);
+        ctx.fillRect(ax + aw - 14, ay + ah, 6, 12);
+        ctx.restore();
+      }
     }
 
     ctx.strokeStyle = "#111622";
