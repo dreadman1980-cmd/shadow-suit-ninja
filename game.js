@@ -4439,54 +4439,157 @@
       }
     });
 
-    // 4. Stage 3 Inner Wall-Jump Crimson Torii Pillars
+    // 4. Inner Wall-Jump Pillars (Crimson Pagoda Torii & Obsidian Dojo Cyber-Dragon Pillars)
+    const isObsidian = st.id === "obsidian_dojo";
     for (let i = 0; i < st.pillars.length; i++) {
       const pil = st.pillars[i];
       if (pil.x + pil.w < visL || pil.x > visR) continue;
       const pGrad = ctx.createLinearGradient(pil.x, 0, pil.x + pil.w, 0);
-      pGrad.addColorStop(0, "#7c1d1f");
-      pGrad.addColorStop(0.4, "#c93832");
-      pGrad.addColorStop(1, "#5c1417");
+      if (isObsidian) {
+        pGrad.addColorStop(0, "#1d1a26");
+        pGrad.addColorStop(0.45, "#383145");
+        pGrad.addColorStop(1, "#14111c");
+      } else {
+        pGrad.addColorStop(0, "#7c1d1f");
+        pGrad.addColorStop(0.4, "#c93832");
+        pGrad.addColorStop(1, "#5c1417");
+      }
       ctx.fillStyle = pGrad;
       ctx.fillRect(pil.x, pil.y, pil.w, pil.h);
       ctx.strokeStyle = "#111622";
       ctx.lineWidth = 2.5;
       ctx.strokeRect(pil.x, pil.y, pil.w, pil.h);
 
+      // Glowing cyber-circuit energy trace along Obsidian / Pagoda pillar center
+      ctx.save();
+      const circuitGlow = 0.65 + Math.sin(state.time * 3.2 + i) * 0.25;
+      ctx.strokeStyle = isObsidian
+        ? `rgba(255, 168, 56, ${circuitGlow})`
+        : `rgba(255, 214, 118, ${circuitGlow * 0.65})`;
+      ctx.lineWidth = isObsidian ? 2.2 : 1.6;
+      const midX = pil.x + pil.w / 2;
+      ctx.beginPath();
+      ctx.moveTo(midX, pil.y + 26);
+      ctx.lineTo(midX, GROUND_Y - 28);
+      ctx.stroke();
+      ctx.restore();
+
       ctx.fillStyle = "#1f2433";
       ctx.fillRect(pil.x - 8, pil.y - 6, pil.w + 16, 10);
       ctx.strokeRect(pil.x - 8, pil.y - 6, pil.w + 16, 10);
-      ctx.fillStyle = "#f5b841";
+      ctx.fillStyle = isObsidian ? "#ff9b38" : "#f5b841";
       ctx.fillRect(pil.x - 2, pil.y + 18, pil.w + 4, 6);
       ctx.fillRect(pil.x - 2, GROUND_Y - 26, pil.w + 4, 8);
-      ctx.fillStyle = "rgba(255, 224, 138, 0.55)";
+      ctx.fillStyle = isObsidian ? "rgba(255, 174, 72, 0.72)" : "rgba(255, 224, 138, 0.58)";
       for (let gy = pil.y + 54; gy < GROUND_Y - 45; gy += 56) {
         ctx.fillRect(pil.x + 2, gy, 3, 20);
         ctx.fillRect(pil.x + pil.w - 5, gy, 3, 20);
       }
     }
 
-    // 5. Multi-Tier Platforms (culled to visible slice)
+    // 5. Multi-Tier Platforms (Unified Cyber-Graphic-Novel Model Across All 6 Stages)
     for (let i = 0; i < st.platforms.length; i++) {
       const pl = st.platforms[i];
       if (pl.x + pl.w < visL || pl.x > visR) continue;
       if (pl.style === "pagoda") {
-        ctx.fillStyle = "#2b202a";
-        ctx.fillRect(pl.x + 6, pl.y + pl.h, pl.w - 12, 6);
+        const subH = 8;
+        // Draped ornamental cords / cables underneath
+        ctx.save();
         ctx.strokeStyle = "#111622";
         ctx.lineWidth = 2;
-        ctx.strokeRect(pl.x + 6, pl.y + pl.h, pl.w - 12, 6);
+        const sag = 13 + Math.sin(state.time * 1.5 + i) * 1.5;
+        ctx.beginPath();
+        ctx.moveTo(pl.x + 20, pl.y + pl.h + subH - 1);
+        ctx.quadraticCurveTo(pl.x + pl.w * 0.5, pl.y + pl.h + subH + sag, pl.x + pl.w - 20, pl.y + pl.h + subH - 1);
+        ctx.stroke();
+        ctx.strokeStyle = isObsidian ? "rgba(255, 166, 66, 0.35)" : "rgba(245, 184, 65, 0.35)";
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+        ctx.restore();
 
+        // Ornate carved beam under-frame
+        ctx.fillStyle = isObsidian ? "#1c1724" : "#2b1c26";
+        ctx.fillRect(pl.x + 8, pl.y + pl.h, pl.w - 16, subH);
+        ctx.strokeStyle = isObsidian ? "rgba(255, 152, 56, 0.55)" : "rgba(245, 184, 65, 0.45)";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        for (let tx = pl.x + 14; tx < pl.x + pl.w - 20; tx += 26) {
+          ctx.moveTo(tx, pl.y + pl.h);
+          ctx.lineTo(tx + 13, pl.y + pl.h + subH);
+          ctx.lineTo(tx + 26, pl.y + pl.h);
+        }
+        ctx.stroke();
+        ctx.strokeStyle = "#111622";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(pl.x + 8, pl.y + pl.h, pl.w - 16, subH);
+
+        // Main lacquered / obsidian-cyber deck
         const g = ctx.createLinearGradient(0, pl.y, 0, pl.y + pl.h);
-        g.addColorStop(0, "#d4463d");
-        g.addColorStop(1, "#6b1b1d");
+        if (isObsidian) {
+          g.addColorStop(0, "#4a3142");
+          g.addColorStop(1, "#1e1421");
+        } else {
+          g.addColorStop(0, "#d4463d");
+          g.addColorStop(1, "#6b1b1d");
+        }
         ctx.fillStyle = g;
         ctx.fillRect(pl.x, pl.y, pl.w, pl.h);
-        ctx.fillStyle = "#f5b841";
+
+        // Top gold / molten-amber rim
+        ctx.fillStyle = isObsidian ? "#ffaa44" : "#f5b841";
         ctx.fillRect(pl.x + 2, pl.y + 1, pl.w - 4, 3);
+
+        // End cyber-trim caps & glowing center circuit dashes
+        ctx.fillStyle = isObsidian ? "rgba(255, 162, 56, 0.72)" : "rgba(255, 214, 118, 0.65)";
+        for (let rx = pl.x + 22; rx < pl.x + pl.w - 24; rx += 32) {
+          ctx.fillRect(rx, pl.y + 8, 12, 3);
+        }
+
         ctx.strokeStyle = "#111622";
         ctx.lineWidth = 2.5;
         ctx.strokeRect(pl.x, pl.y, pl.w, pl.h);
+
+        // Mounted Glowing End Shrine Beacons on Top Corners
+        const bPulse = 0.74 + Math.sin(state.time * 3.8 + i * 1.1) * 0.26;
+        [pl.x + 12, pl.x + pl.w - 12].forEach((bx) => {
+          const by = pl.y - 5;
+          ctx.save();
+          const glow = ctx.createRadialGradient(bx, by - 2, 1, bx, by - 2, 18);
+          if (isObsidian) {
+            glow.addColorStop(0, `rgba(255, 152, 48, ${0.7 * bPulse})`);
+            glow.addColorStop(0.5, `rgba(255, 72, 42, ${0.3 * bPulse})`);
+            glow.addColorStop(1, "rgba(255, 72, 42, 0)");
+          } else {
+            glow.addColorStop(0, `rgba(255, 208, 96, ${0.68 * bPulse})`);
+            glow.addColorStop(0.5, `rgba(255, 128, 64, ${0.26 * bPulse})`);
+            glow.addColorStop(1, "rgba(255, 128, 64, 0)");
+          }
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(bx, by - 2, 18, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "#2b1d28";
+          ctx.strokeStyle = "#111622";
+          ctx.lineWidth = 1.6;
+          ctx.fillRect(bx - 5, pl.y - 3, 10, 4);
+          ctx.strokeRect(bx - 5, pl.y - 3, 10, 4);
+
+          ctx.fillStyle = isObsidian ? "#ff7733" : "#ffbe4f";
+          ctx.beginPath();
+          ctx.arc(bx, pl.y - 4, 4.2, Math.PI, 0);
+          ctx.lineTo(bx + 4.2, pl.y - 3);
+          ctx.lineTo(bx - 4.2, pl.y - 3);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = "#fff1c7";
+          ctx.beginPath();
+          ctx.arc(bx - 0.8, pl.y - 5.2, 1.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
 
         if (pl.lanterns) {
           const sway = Math.sin(state.time * 2.4 + i) * 3;
@@ -4494,20 +4597,20 @@
             ctx.strokeStyle = "#111622";
             ctx.lineWidth = 1.6;
             ctx.beginPath();
-            ctx.moveTo(lx, pl.y + pl.h + 5);
-            ctx.lineTo(lx + sway, pl.y + pl.h + 15);
+            ctx.moveTo(lx, pl.y + pl.h + subH);
+            ctx.lineTo(lx + sway, pl.y + pl.h + subH + 10);
             ctx.stroke();
 
-            ctx.fillStyle = "rgba(255, 196, 102, 0.24)";
+            ctx.fillStyle = isObsidian ? "rgba(255, 140, 56, 0.28)" : "rgba(255, 196, 102, 0.26)";
             ctx.beginPath();
-            ctx.arc(lx + sway, pl.y + pl.h + 23, 14, 0, Math.PI * 2);
+            ctx.arc(lx + sway, pl.y + pl.h + subH + 18, 15, 0, Math.PI * 2);
             ctx.fill();
 
-            ctx.fillStyle = "#ffbe63";
+            ctx.fillStyle = isObsidian ? "#ff9e44" : "#ffbe63";
             ctx.strokeStyle = "#111622";
             ctx.lineWidth = 1.8;
             ctx.beginPath();
-            ctx.ellipse(lx + sway, pl.y + pl.h + 23, 6.5, 9, 0, 0, Math.PI * 2);
+            ctx.ellipse(lx + sway, pl.y + pl.h + subH + 18, 6.5, 9, 0, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
           });
@@ -4526,7 +4629,10 @@
         ctx.moveTo(pl.x + pl.w * 0.52, pl.y + pl.h + trussH - 1);
         ctx.quadraticCurveTo(pl.x + pl.w * 0.74, pl.y + pl.h + trussH + sag2, pl.x + pl.w - 22, pl.y + pl.h + trussH - 1);
         ctx.stroke();
-        ctx.strokeStyle = "rgba(120, 146, 178, 0.32)";
+        ctx.strokeStyle =
+          st.theme === "subway" || st.theme === "docks"
+            ? "rgba(86, 232, 255, 0.36)"
+            : "rgba(120, 146, 178, 0.32)";
         ctx.lineWidth = 0.9;
         ctx.stroke();
         ctx.restore();
@@ -4534,7 +4640,12 @@
         // Steel lattice truss under-frame
         ctx.fillStyle = "#171f2e";
         ctx.fillRect(pl.x + 8, pl.y + pl.h, pl.w - 16, trussH);
-        ctx.strokeStyle = pl.style === "train" ? "#29b7d6" : "#44546e";
+        ctx.strokeStyle =
+          pl.style === "train" || st.theme === "subway" || st.theme === "docks"
+            ? "#29b7d6"
+            : st.theme === "citadel"
+            ? "#5c88b8"
+            : "#44546e";
         ctx.lineWidth = 1.6;
         ctx.beginPath();
         for (let tx = pl.x + 12; tx < pl.x + pl.w - 20; tx += 22) {
@@ -4700,58 +4811,77 @@
     ctx.lineTo(railR, GROUND_Y + 46);
     ctx.stroke();
 
-    // Ambient Rooftop Floor Exhaust Grates + Soft Rising White Steam Wisps
-    if (st.theme !== "pagoda") {
-      const ventStep = 360;
-      const firstVent = Math.max(st.wallL + 160, Math.floor(railL / ventStep) * ventStep + 180);
-      for (let vx = firstVent; vx <= railR - 80; vx += ventStep) {
-        const vy = GROUND_Y + 18;
-        ctx.save();
-        // Slanted perspective steel grate
-        ctx.fillStyle = "#182030";
-        ctx.strokeStyle = "#0e131e";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(vx - 28, vy);
-        ctx.lineTo(vx + 28, vy);
-        ctx.lineTo(vx + 22, vy + 18);
-        ctx.lineTo(vx - 34, vy + 18);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-        // Grate slats
-        ctx.strokeStyle = "#4d5e78";
-        ctx.lineWidth = 1.6;
-        for (let sl = -20; sl <= 18; sl += 9) {
-          ctx.beginPath();
-          ctx.moveTo(vx + sl, vy + 2);
-          ctx.lineTo(vx + sl - 5, vy + 16);
-          ctx.stroke();
-        }
-        // Soft rising white translucent steam puffs
-        for (let puff = 0; puff < 4; puff++) {
-          const cycle = (state.time * 0.45 + puff * 0.25 + (vx % 7) * 0.13) % 1;
-          const px = vx + Math.sin(cycle * Math.PI * 2 + puff) * 14 + cycle * 12;
-          const py = vy - cycle * 88;
-          const rad = 12 + cycle * 24;
-          const alpha = Math.sin(cycle * Math.PI) * 0.2;
-          const sg = ctx.createRadialGradient(px, py, 2, px, py, rad);
-          sg.addColorStop(0, `rgba(232, 244, 255, ${alpha})`);
-          sg.addColorStop(1, "rgba(232, 244, 255, 0)");
-          ctx.fillStyle = sg;
-          ctx.beginPath();
-          ctx.arc(px, py, rad, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.restore();
+    // Ambient Floor Exhaust / Incense / Magma Grates + Soft Rising Wisps (All 6 Stages)
+    const ventStep = 360;
+    const firstVent = Math.max(st.wallL + 160, Math.floor(railL / ventStep) * ventStep + 180);
+    for (let vx = firstVent; vx <= railR - 80; vx += ventStep) {
+      const vy = GROUND_Y + 18;
+      ctx.save();
+      // Slanted perspective grate
+      ctx.fillStyle = isObsidian ? "#241114" : st.theme === "pagoda" ? "#26161e" : "#182030";
+      ctx.strokeStyle = "#0e131e";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(vx - 28, vy);
+      ctx.lineTo(vx + 28, vy);
+      ctx.lineTo(vx + 22, vy + 18);
+      ctx.lineTo(vx - 34, vy + 18);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Glowing magma / neon under-glow inside grate for Obsidian & Subway/Docks
+      if (isObsidian) {
+        ctx.fillStyle = "rgba(255, 118, 36, 0.42)";
+        ctx.fillRect(vx - 22, vy + 4, 42, 10);
+      } else if (st.theme === "subway" || st.theme === "docks") {
+        ctx.fillStyle = "rgba(56, 232, 255, 0.16)";
+        ctx.fillRect(vx - 22, vy + 4, 42, 10);
       }
+
+      // Grate slats
+      ctx.strokeStyle = isObsidian ? "#5c353a" : st.theme === "pagoda" ? "#6b474f" : "#4d5e78";
+      ctx.lineWidth = 1.6;
+      for (let sl = -20; sl <= 18; sl += 9) {
+        ctx.beginPath();
+        ctx.moveTo(vx + sl, vy + 2);
+        ctx.lineTo(vx + sl - 5, vy + 16);
+        ctx.stroke();
+      }
+      // Soft rising translucent steam / incense / volcanic ember puffs
+      const puffRgb = isObsidian
+        ? "255, 158, 72"
+        : st.theme === "pagoda"
+        ? "255, 224, 198"
+        : st.theme === "subway" || st.theme === "docks"
+        ? "182, 240, 255"
+        : "232, 244, 255";
+      for (let puff = 0; puff < 4; puff++) {
+        const cycle = (state.time * 0.45 + puff * 0.25 + (vx % 7) * 0.13) % 1;
+        const px = vx + Math.sin(cycle * Math.PI * 2 + puff) * 14 + cycle * 12;
+        const py = vy - cycle * 88;
+        const rad = 12 + cycle * 24;
+        const alpha = Math.sin(cycle * Math.PI) * (isObsidian ? 0.24 : 0.2);
+        const sg = ctx.createRadialGradient(px, py, 2, px, py, rad);
+        sg.addColorStop(0, `rgba(${puffRgb}, ${alpha})`);
+        sg.addColorStop(1, `rgba(${puffRgb}, 0)`);
+        ctx.fillStyle = sg;
+        ctx.beginPath();
+        ctx.arc(px, py, rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
     }
 
-    // Heavy Cornice Ledge & Detailed Industrial Building Under-Facade (pipes, AC condenser units, steel panels)
+    // Heavy Cornice Ledge & Detailed Stage-Themed Under-Facade (All 6 Stages)
     const corniceY = GROUND_Y + 112;
-    ctx.fillStyle = st.theme === "pagoda" ? "#3b222a" : "#2e394f";
+    ctx.fillStyle = isObsidian ? "#2c1a24" : st.theme === "pagoda" ? "#45212a" : "#2e394f";
     ctx.fillRect(visL - 100, corniceY, visR - visL + 200, 14);
-    ctx.fillStyle = "rgba(180, 204, 232, 0.16)";
+    ctx.fillStyle = isObsidian
+      ? "rgba(255, 168, 72, 0.24)"
+      : st.theme === "pagoda"
+      ? "rgba(245, 184, 65, 0.22)"
+      : "rgba(180, 204, 232, 0.16)";
     ctx.fillRect(visL - 100, corniceY + 1, visR - visL + 200, 3);
     ctx.strokeStyle = "#111622";
     ctx.lineWidth = 2.5;
@@ -4762,17 +4892,23 @@
     ctx.lineTo(visR + 100, corniceY + 14);
     ctx.stroke();
 
-    // Horizontal utility pipe running below the cornice
+    // Horizontal utility pipe / energy conduit running below the cornice
     const pipeY = corniceY + 26;
-    ctx.fillStyle = st.theme === "pagoda" ? "#45232b" : "#242e42";
+    ctx.fillStyle = isObsidian ? "#301920" : st.theme === "pagoda" ? "#4d232b" : "#242e42";
     ctx.fillRect(visL - 100, pipeY, visR - visL + 200, 8);
-    ctx.fillStyle = "rgba(148, 178, 214, 0.18)";
-    ctx.fillRect(visL - 100, pipeY + 1, visR - visL + 200, 2);
+    ctx.fillStyle = isObsidian
+      ? "rgba(255, 152, 56, 0.45)"
+      : st.theme === "subway" || st.theme === "docks"
+      ? "rgba(86, 232, 255, 0.38)"
+      : st.theme === "pagoda"
+      ? "rgba(245, 184, 65, 0.28)"
+      : "rgba(148, 178, 214, 0.18)";
+    ctx.fillRect(visL - 100, pipeY + 2, visR - visL + 200, 2.5);
     ctx.strokeStyle = "#111622";
     ctx.lineWidth = 1.6;
     ctx.strokeRect(visL - 100, pipeY, visR - visL + 200, 8);
 
-    // Steel facade vertical seams + AC condenser fan units + pipe clamps
+    // Stage-themed facade vertical seams + architectural units + clamps
     const firstPanel = Math.max(st.wallL, Math.floor(railL / 130) * 130);
     for (let bx = firstPanel; bx <= railR; bx += 130) {
       ctx.strokeStyle = "rgba(11, 15, 24, 0.55)";
@@ -4782,63 +4918,121 @@
       ctx.lineTo(bx, corniceY + 520);
       ctx.stroke();
 
-      // Pipe clamp bracket
-      ctx.fillStyle = "#3c4b66";
+      // Pipe / beam clamp bracket
+      ctx.fillStyle = isObsidian ? "#4a2c38" : st.theme === "pagoda" ? "#7a2c2e" : "#3c4b66";
       ctx.fillRect(bx - 3, pipeY - 2, 6, 12);
       ctx.strokeStyle = "#111622";
       ctx.lineWidth = 1.4;
       ctx.strokeRect(bx - 3, pipeY - 2, 6, 12);
 
-      // Detailed AC Condenser Unit mounted on alternating bays (non-pagoda)
-      if (st.theme !== "pagoda" && Math.floor(bx / 130) % 2 === 0) {
+      if (Math.floor(bx / 130) % 2 === 0) {
         const ax = bx + 26;
         const ay = corniceY + 46;
         const aw = 74;
         const ah = 48;
         ctx.save();
-        ctx.fillStyle = "#263044";
-        ctx.strokeStyle = "#0e131e";
-        ctx.lineWidth = 2;
-        ctx.fillRect(ax, ay, aw, ah);
-        ctx.strokeRect(ax, ay, aw, ah);
+        if (isObsidian) {
+          // Volcanic Obsidian Cyber-Furnace Vent with Molten-Gold Glow
+          ctx.fillStyle = "#1f141e";
+          ctx.strokeStyle = "#0b070c";
+          ctx.lineWidth = 2;
+          ctx.fillRect(ax, ay, aw, ah);
+          ctx.strokeRect(ax, ay, aw, ah);
 
-        // Top highlight lip
-        ctx.fillStyle = "#3f4f6b";
-        ctx.fillRect(ax + 2, ay + 2, aw - 4, 4);
+          const mPulse = 0.55 + Math.sin(state.time * 3.1 + bx * 0.02) * 0.25;
+          const mGrad = ctx.createLinearGradient(ax, ay + ah, ax, ay);
+          mGrad.addColorStop(0, `rgba(255, 112, 34, ${mPulse})`);
+          mGrad.addColorStop(1, `rgba(255, 200, 82, ${mPulse * 0.55})`);
+          ctx.fillStyle = mGrad;
+          ctx.fillRect(ax + 6, ay + 8, aw - 12, ah - 16);
 
-        // Circular fan grille
-        const fx = ax + 26;
-        const fy = ay + 26;
-        ctx.fillStyle = "#131926";
-        ctx.beginPath();
-        ctx.arc(fx, fy, 15, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = "#3a4963";
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
+          // Heavy obsidian blast bars across the magma vent
+          ctx.fillStyle = "#1b111b";
+          for (let bar = ax + 14; bar < ax + aw - 10; bar += 14) {
+            ctx.fillRect(bar, ay + 6, 5, ah - 12);
+          }
+          ctx.fillStyle = "#ffaa44";
+          ctx.fillRect(ax + 3, ay + 2, aw - 6, 2.5);
+        } else if (st.theme === "pagoda") {
+          // Crimson Pagoda Warm Illuminated Shoji Lattice Window
+          ctx.fillStyle = "#3a1b24";
+          ctx.strokeStyle = "#110a10";
+          ctx.lineWidth = 2;
+          ctx.fillRect(ax, ay, aw, ah);
+          ctx.strokeRect(ax, ay, aw, ah);
 
-        // Fan crossbars & hub
-        ctx.beginPath();
-        ctx.moveTo(fx - 13, fy);
-        ctx.lineTo(fx + 13, fy);
-        ctx.moveTo(fx, fy - 13);
-        ctx.lineTo(fx, fy + 13);
-        ctx.stroke();
-        ctx.fillStyle = "#4d5e7a";
-        ctx.beginPath();
-        ctx.arc(fx, fy, 4, 0, Math.PI * 2);
-        ctx.fill();
+          const wGrad = ctx.createLinearGradient(ax, ay, ax, ay + ah);
+          wGrad.addColorStop(0, "rgba(255, 214, 128, 0.42)");
+          wGrad.addColorStop(1, "rgba(255, 146, 78, 0.26)");
+          ctx.fillStyle = wGrad;
+          ctx.fillRect(ax + 5, ay + 6, aw - 10, ah - 12);
 
-        // Side ventilation louvers
-        ctx.fillStyle = "#151c29";
-        for (let ly = ay + 12; ly <= ay + 36; ly += 7) {
-          ctx.fillRect(ax + 48, ly, 18, 3.5);
+          // Shoji wooden lattice grid
+          ctx.strokeStyle = "#2b1218";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(ax + aw * 0.35, ay + 6);
+          ctx.lineTo(ax + aw * 0.35, ay + ah - 6);
+          ctx.moveTo(ax + aw * 0.65, ay + 6);
+          ctx.lineTo(ax + aw * 0.65, ay + ah - 6);
+          ctx.moveTo(ax + 5, ay + ah * 0.5);
+          ctx.lineTo(ax + aw - 5, ay + ah * 0.5);
+          ctx.stroke();
+
+          ctx.fillStyle = "#f5b841";
+          ctx.fillRect(ax + 2, ay + 2, aw - 4, 2.5);
+        } else {
+          // Industrial AC Condenser Unit (Dusk Rooftop, Neon Subway, Storm Citadel, Shadow Docks)
+          ctx.fillStyle = "#263044";
+          ctx.strokeStyle = "#0e131e";
+          ctx.lineWidth = 2;
+          ctx.fillRect(ax, ay, aw, ah);
+          ctx.strokeRect(ax, ay, aw, ah);
+
+          // Top highlight lip
+          ctx.fillStyle = st.theme === "subway" || st.theme === "docks" ? "#3b5f7a" : "#3f4f6b";
+          ctx.fillRect(ax + 2, ay + 2, aw - 4, 4);
+
+          // Circular fan grille
+          const fx = ax + 26;
+          const fy = ay + 26;
+          ctx.fillStyle = "#131926";
+          ctx.beginPath();
+          ctx.arc(fx, fy, 15, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#3a4963";
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          // Fan crossbars & hub
+          ctx.beginPath();
+          ctx.moveTo(fx - 13, fy);
+          ctx.lineTo(fx + 13, fy);
+          ctx.moveTo(fx, fy - 13);
+          ctx.lineTo(fx, fy + 13);
+          ctx.stroke();
+          ctx.fillStyle = "#4d5e7a";
+          ctx.beginPath();
+          ctx.arc(fx, fy, 4, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Side ventilation louvers
+          ctx.fillStyle = "#151c29";
+          for (let ly = ay + 12; ly <= ay + 36; ly += 7) {
+            ctx.fillRect(ax + 48, ly, 18, 3.5);
+          }
+
+          // Subtle glowing cyber status LED on condenser unit
+          ctx.fillStyle = st.theme === "subway" || st.theme === "docks" ? "#56e8ff" : "#ff5d55";
+          ctx.beginPath();
+          ctx.arc(ax + aw - 7, ay + 8, 2, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Mounting L-brackets beneath unit
+          ctx.fillStyle = "#1b2333";
+          ctx.fillRect(ax + 8, ay + ah, 6, 12);
+          ctx.fillRect(ax + aw - 14, ay + ah, 6, 12);
         }
-
-        // Mounting L-brackets beneath unit
-        ctx.fillStyle = "#1b2333";
-        ctx.fillRect(ax + 8, ay + ah, 6, 12);
-        ctx.fillRect(ax + aw - 14, ay + ah, 6, 12);
         ctx.restore();
       }
     }
