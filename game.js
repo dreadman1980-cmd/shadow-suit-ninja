@@ -105,6 +105,8 @@
   const touchControlsEl = document.getElementById("touch-controls");
   const kbHintEl = document.getElementById("kb-hint");
   const dpadZone = document.getElementById("dpad-zone");
+  const btnUp = document.getElementById("btn-up");
+  const btnDown = document.getElementById("btn-down");
   const btnLeft = document.getElementById("btn-left");
   const btnRight = document.getElementById("btn-right");
   const btnJump = document.getElementById("btn-jump");
@@ -151,9 +153,9 @@
       weaponName: "Shadow Katana & 4-Point Shuriken",
       weaponPerk: "Fast recovery frames, 405 top speed & lethal Shadow Cut dash.",
       weaponSvg: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M27 5L11 21"/><path d="M27 5l-5 1-11 11 4 4 11-11 1-5z" fill="rgba(86,232,255,0.22)"/><path d="M9 19l4 4M5 27l5-5"/><path d="M23 20l1.4 3.6L28 25l-3.6 1.4L23 30l-1.4-3.6L18 25l3.6-1.4L23 20z" fill="currentColor" stroke="none"/></svg>`,
-      trait: "100 HP • 5-Hit Iaido Combos",
-      activeLabel: "M.WILDER • 5-HIT IAIDO",
-      comboTipHtml: "<strong>M.Wilder Combos:</strong> 5x Moonlight Iaido &bull; Dash&rarr;Slash Lightning Fang &bull; Air 3x Shadow Drop &bull; Slash&rarr;Star 3x Fan",
+      trait: "100 HP • 5-Hit & Crouch Iaido",
+      activeLabel: "M.WILDER • 5-HIT & CROUCH",
+      comboTipHtml: "<strong>M.Wilder Combos:</strong> 5x Iaido &bull; &darr;+Slash &times;3 Shadow Fang &bull; &darr;+Dash Slide &bull; &uarr;+Slash/&uarr;+Star Specials",
       portraitKey: "hero_portrait",
       cardClass: "",
       spritePrefix: "ninja",
@@ -189,34 +191,34 @@
           desc: "Iaido Draw → Sky Lift → Twin Cross (2x) → 360° Phantom Spin → 54 dmg finisher launching a piercing Cyan Blade Wave.",
         },
         {
-          name: "Lightning Fang Uppercut",
+          name: "Crouch 3x & Shadow Slide",
           kind: "special",
-          input: "Dash → Slash",
+          input: "↓ + Slash ×3 / ↓ + Dash",
+          tag: "48 DMG",
+          isDmg: true,
+          pose: "slash2",
+          poseLabel: "RISING SHADOW FANG!",
+          desc: "Duck under kunai! Chain Low Sweep → Shadow Knee Cut → Rising Shadow Fang launcher + Wave, or ↓+Dash to Shadow Slide (36 dmg).",
+        },
+        {
+          name: "Thunder Rise & Lightning Fang",
+          kind: "special",
+          input: "↑ + Slash / Dash → Slash",
           tag: "46 DMG",
           isDmg: true,
           pose: "slash2",
-          poseLabel: "LIGHTNING FANG!",
-          desc: "Cancels Shadow Dash straight into an electrified upward katana spiral that launches enemies skyward.",
+          poseLabel: "THUNDER DRAGON RISE!",
+          desc: "Anti-air ↑+Slash spiral or Dash→Slash uppercut launching enemies skyward directly into your Air 3x & Shadow Drop.",
         },
         {
-          name: "Air 3x & Shadow Drop",
-          kind: "dash",
-          input: "Air Slash ×3",
-          tag: "44 AoE",
-          isDmg: true,
-          pose: "dash",
-          poseLabel: "SHADOW SLAM!",
-          desc: "Crescent Cut → 360° Gale Slash → cyan Shadow Drop dive-bomb erupting into twin Blade Waves.",
-        },
-        {
-          name: "Triple Shuriken Volley",
+          name: "Sky / Ground Shuriken Specials",
           kind: "ranged",
-          input: "Slash → Star",
+          input: "↑/↓ + Star / Slash → Star",
           tag: "16 CHI",
           isDmg: false,
           pose: "throw",
-          poseLabel: "3x SHURIKEN FAN!",
-          desc: "Throws a steel shuriken (24 dmg), or cancel any katana hit to fire a piercing 3-shuriken spread!",
+          poseLabel: "SKY SHURIKEN FAN!",
+          desc: "↑+Star fires a 3-way anti-air spread, ↓+Star skims twin piercing ground stars, and Slash→Star unleashes a 3x volley!",
         },
         {
           name: "Guard, Parry & Iaido Counter",
@@ -235,14 +237,14 @@
       id: "crimson_fan",
       name: "Valeena",
       role: "Combo Brawler",
-      bio: "Fearless crimson kunoichi armed with bladed war fans. Dominates crowds with 5-hit vortex chains, aerial juggles, and blazing shockwaves.",
+      bio: "Fearless crimson kunoichi armed with bladed war fans. Dominates crowds with 5-hit vortex chains, crouching dragon lifts, and blazing shockwaves.",
       weapon: "Blossom War Fan",
       weaponName: "Crimson Blossom War Fan",
       weaponPerk: "+15 HP, wider melee reach, piercing fans & 5-hit flame combos.",
       weaponSvg: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 25L5 11A16 16 0 0 1 27 11L16 25z" fill="rgba(255,93,85,0.34)"/><path d="M16 25V7M16 25L10.5 8.8M16 25L21.5 8.8"/><circle cx="16" cy="26" r="2.2" fill="currentColor" stroke="none"/></svg>`,
-      trait: "115 HP • 5-Hit Fan Combos",
-      activeLabel: "VALEENA • 5-HIT COMBOS",
-      comboTipHtml: "<strong>Valeena Combos:</strong> 5x Tempest &bull; Dash&rarr;Slash Uppercut &bull; Air 3x Meteor Dive &bull; Parry&rarr;Slash Counter",
+      trait: "115 HP • 5-Hit & Crouch Combos",
+      activeLabel: "VALEENA • 5-HIT & CROUCH",
+      comboTipHtml: "<strong>Valeena Combos:</strong> 5x Tempest &bull; &darr;+Slash &times;3 Dragon Lift &bull; &darr;+Dash Slide &bull; &uarr;+Slash/&uarr;+Fan Specials",
       portraitKey: "hero2_portrait",
       cardClass: "fighter-crimson",
       spritePrefix: "kunoichi",
@@ -278,34 +280,34 @@
           desc: "Sweep → Lift → Twin X-Flurry → 360° Cyclone Spin → 52 dmg Tempest finisher launching a piercing Flame Wave.",
         },
         {
-          name: "Phoenix Uppercut",
+          name: "Crouch 3x & Crimson Slide",
           kind: "special",
-          input: "Dash → Slash",
+          input: "↓ + Slash ×3 / ↓ + Dash",
+          tag: "48 DMG",
+          isDmg: true,
+          pose: "slash2",
+          poseLabel: "BLOSSOM DRAGON LIFT!",
+          desc: "Duck under kunai! Chain Low Petal Sweep → Crimson Cross → Blossom Dragon Lift launcher + Wave, or ↓+Dash to Crimson Slide (40 dmg).",
+        },
+        {
+          name: "Phoenix Spiral & Uppercut",
+          kind: "special",
+          input: "↑ + Slash / Dash → Slash",
           tag: "46 DMG",
           isDmg: true,
           pose: "slash2",
-          poseLabel: "PHOENIX UPPERCUT!",
-          desc: "Cancels Blaze Dash straight into a rising flame spiral that launches enemies skyward for air juggles.",
+          poseLabel: "PHOENIX SPIRAL RISE!",
+          desc: "Anti-air ↑+Slash spiral or Dash→Slash flame uppercut launching enemies skyward for Air 3x & Meteor Slam.",
         },
         {
-          name: "Air 3x & Meteor Slam",
-          kind: "dash",
-          input: "Air Slash ×3",
-          tag: "44 AoE",
-          isDmg: true,
-          pose: "dash",
-          poseLabel: "METEOR SLAM!",
-          desc: "Sky Fan Sweep → 360° Blossom Whirlwind → blazing Meteor Dive that erupts into twin ground flame waves.",
-        },
-        {
-          name: "Piercing Fan & 3x Volley",
+          name: "Sky / Ground Fan Specials",
           kind: "ranged",
-          input: "Slash → Fan",
+          input: "↑/↓ + Fan / Slash → Fan",
           tag: "18 CHI",
           isDmg: false,
           pose: "throw",
-          poseLabel: "BLOSSOM VOLLEY!",
-          desc: "Throws a piercing crimson War Fan (28 dmg), or cancel any slash to unleash a 3-fan spread volley.",
+          poseLabel: "SKY BLOSSOM VOLLEY!",
+          desc: "↑+Fan fires an upward 3-fan anti-air spread, ↓+Fan skims twin floor-hugging war fans, and Slash→Fan cancels into a 3x volley!",
         },
         {
           name: "Guard, Parry & Crimson Counter",
@@ -1828,11 +1830,14 @@
     mode = "dialogue";
     input.left = false;
     input.right = false;
+    input.up = false;
     input.down = false;
     input.block = false;
     input.blockJustPressed = false;
     btnLeft.classList.remove("pressed");
     btnRight.classList.remove("pressed");
+    if (btnUp) btnUp.classList.remove("pressed");
+    if (btnDown) btnDown.classList.remove("pressed");
     if (btnBlock) {
       btnBlock.classList.remove("pressed");
       btnBlock.classList.remove("blocking");
@@ -2089,6 +2094,7 @@
   const input = {
     left: false,
     right: false,
+    up: false,
     down: false,
     block: false,
     blockJustPressed: false,
@@ -2158,6 +2164,10 @@
         maxChi: 100,
         onGround: true,
         onPlatform: false,
+        crouching: false,
+        sliding: false,
+        crouchStep: 0,
+        crouchWindow: 0,
         coyoteTimer: 0,
         jumpsLeft: 2,
         wallSlide: 0,
@@ -2533,9 +2543,11 @@
       return true;
     }
 
-    // SPECIAL 1 (BOTH NINJAS): Dash -> Slash cancels directly into RISING UPPERCUT LAUNCHER!
+    // SPECIAL 1 (BOTH NINJAS): Dash / Low Slide -> Slash cancels directly into RISING UPPERCUT LAUNCHER!
     if (p.dashTimer > 0 || p.postDashWindow > 0) {
       p.dashTimer = 0;
+      p.sliding = false;
+      p.crouching = false;
       p.postDashWindow = 0;
       p.attackStep = 2;
       p.attackKind = "uppercut";
@@ -2572,6 +2584,142 @@
     }
 
     if (p.slashCooldown > 0 || p.dashTimer > 0 || p.meteorDiving) return false;
+
+    // SPECIAL 2 (BOTH NINJAS): UP + SLASH unleashes Anti-Air Rising Spiral Special!
+    if (input.up && (p.onGround || p.vy < 120)) {
+      p.crouching = false;
+      p.attackStep = 4;
+      p.attackKind = "up_special";
+      p.attackDuration = 0.27;
+      p.attackTimer = 0.27;
+      p.slashCooldown = 0.26;
+      p.comboWindow = 0.7;
+      p.attackHitIds.clear();
+      p.vy = -565;
+      p.vx = p.facing * 180;
+      p.onGround = false;
+      p.jumpsLeft = Math.max(p.jumpsLeft, 1);
+      p.airComboStep = 1;
+      const upName = isValeena ? "PHOENIX SPIRAL RISE!" : "THUNDER DRAGON RISE!";
+      setMoveCallout(upName);
+      SFX.slash(4);
+      SFX.jump(true);
+      addShake(6);
+      spawnBurst(p.x + p.w / 2, p.y + p.h * 0.5, mainCol, 16, 290);
+      spawnBurst(p.x + p.w / 2, p.y + p.h * 0.4, finCol, 12, 250);
+      spawnFloatText(p.x + p.w / 2, p.y - 14, upName, finCol, 17);
+      state.slashArcs.push({
+        x: p.x + p.w / 2 + p.facing * 24,
+        y: p.y + p.h * 0.25,
+        facing: p.facing,
+        radius: 88,
+        step: 4,
+        style: "spiral",
+        life: 0.25,
+        maxLife: 0.25,
+        color: mainCol,
+      });
+      return true;
+    }
+
+    // SPECIAL 3 (BOTH NINJAS): CROUCHING 3-HIT COMBO CHAIN (Down + Slash x3!)
+    // Hit 1: Low Sweep -> Hit 2: Low Cross Cut -> Hit 3: Rising Dragon Launcher + Ground Wave!
+    if (p.onGround && (input.down || p.crouching)) {
+      const cStep = p.crouchWindow > 0 ? (p.crouchStep % 3) + 1 : 1;
+      p.crouchStep = cStep;
+      p.crouchWindow = 0.74;
+      p.comboWindow = 0.68;
+      p.attackHitIds.clear();
+
+      if (cStep === 1) {
+        p.attackStep = 1;
+        p.attackKind = "crouch_sweep";
+        p.attackDuration = 0.19;
+        p.attackTimer = 0.19;
+        p.slashCooldown = 0.145;
+        p.vx = p.facing * 220;
+        setMoveCallout(isValeena ? "LOW PETAL SWEEP" : "LOW KATANA SWEEP");
+        SFX.slash(1);
+        spawnDust(p.x + p.w / 2 + p.facing * 20, p.y + p.h, p.facing);
+        state.slashArcs.push({
+          x: p.x + p.w / 2 + p.facing * 48,
+          y: p.y + p.h - 14,
+          facing: p.facing,
+          radius: 76,
+          step: 1,
+          style: "arc",
+          life: 0.17,
+          maxLife: 0.17,
+          color: mainCol,
+        });
+      } else if (cStep === 2) {
+        p.attackStep = 3;
+        p.attackKind = "crouch_cross";
+        p.attackDuration = 0.22;
+        p.attackTimer = 0.22;
+        p.slashCooldown = 0.165;
+        p.vx = p.facing * 270;
+        setMoveCallout(isValeena ? "CRIMSON LOW CROSS" : "SHADOW KNEE CUT");
+        SFX.slash(2);
+        spawnBurst(p.x + p.w / 2 + p.facing * 38, p.y + p.h - 18, subCol, 10, 210);
+        state.slashArcs.push({
+          x: p.x + p.w / 2 + p.facing * 52,
+          y: p.y + p.h - 18,
+          facing: p.facing,
+          radius: 82,
+          step: 3,
+          style: "cross",
+          life: 0.2,
+          maxLife: 0.2,
+          color: subCol,
+        });
+      } else {
+        // Hit 3 Crouching Finisher: Explodes up from crouch into a Sky-High Launcher + Shockwave!
+        p.crouching = false;
+        p.attackStep = 5;
+        p.attackKind = "crouch_launch";
+        p.attackDuration = 0.28;
+        p.attackTimer = 0.28;
+        p.slashCooldown = 0.26;
+        p.vx = p.facing * 250;
+        p.vy = -530;
+        p.onGround = false;
+        p.jumpsLeft = Math.max(p.jumpsLeft, 1);
+        p.airComboStep = 0;
+        const launchName = isValeena ? "BLOSSOM DRAGON LIFT!" : "RISING SHADOW FANG!";
+        setMoveCallout(launchName);
+        SFX.slash(4);
+        SFX.jump(true);
+        addShake(7);
+        spawnBurst(p.x + p.w / 2 + p.facing * 32, p.y + p.h - 10, finCol, 16, 300);
+        spawnBurst(p.x + p.w / 2 + p.facing * 32, p.y + p.h - 16, mainCol, 14, 260);
+        spawnFloatText(p.x + p.w / 2, p.y - 12, launchName, finCol, 18);
+        state.slashArcs.push({
+          x: p.x + p.w / 2 + p.facing * 38,
+          y: p.y + p.h * 0.3,
+          facing: p.facing,
+          radius: 90,
+          step: 5,
+          style: "spiral",
+          life: 0.25,
+          maxLife: 0.25,
+          color: mainCol,
+        });
+        state.shockwaves.push({
+          owner: "player",
+          color: waveCol,
+          x: p.x + p.w / 2 + p.facing * 38,
+          y: p.y + p.h,
+          vx: p.facing * 520,
+          life: 0.62,
+          w: 40,
+          h: 44,
+          dmg: 28,
+          hitIds: new Set(),
+        });
+      }
+      return true;
+    }
 
     // AERIAL 3-HIT COMBO (BOTH NINJAS: Air Sweep -> 360° Air Spin -> METEOR DIVE / SHADOW DROP)
     if (!p.onGround) {
@@ -2779,6 +2927,67 @@
     p.throwTimer = 0.18;
     p.throwCooldown = 0.25;
 
+    // UP + STAR/FAN: Anti-Air 3-Way Upward Spread to snipe overhead platforms!
+    if (input.up) {
+      const moveName = isValeena ? "SKY BLOSSOM VOLLEY!" : "SKY SHURIKEN FAN!";
+      const col = isValeena ? "#ff758f" : "#56e8ff";
+      setMoveCallout(moveName);
+      spawnFloatText(p.x + p.w / 2, p.y - 12, isValeena ? "SKY VOLLEY!" : "SKY FAN!", col, 16);
+      spawnBurst(p.x + p.w / 2 + p.facing * 18, p.y + 8, "#ffe17d", 10, 220);
+      [-0.45, -0.82, -1.18].forEach((ang) => {
+        const spd = isValeena ? 720 : 790;
+        state.projectiles.push({
+          id: state.nextEntityId++,
+          owner: "player",
+          kind: f.rangedKind,
+          x: p.x + p.w / 2 + p.facing * 18,
+          y: p.y + 12,
+          vx: Math.cos(ang) * spd * p.facing,
+          vy: Math.sin(ang) * spd,
+          r: isValeena ? 16 : 13,
+          rot: 0,
+          dmg: isValeena ? 22 : 21,
+          pierceLeft: 1,
+          hitIds: new Set(),
+          life: 1.4,
+          parried: false,
+        });
+      });
+      SFX.shuriken();
+      SFX.slash(2);
+      return true;
+    }
+
+    // DOWN / CROUCH + STAR/FAN: Ground-Skimming Low Piercing Twin Projectile!
+    if (p.onGround && (input.down || p.crouching)) {
+      const moveName = isValeena ? "SKIMMING WAR FAN!" : "GROUND SHURIKEN!";
+      const col = isValeena ? "#ff758f" : "#56e8ff";
+      setMoveCallout(moveName);
+      spawnFloatText(p.x + p.w / 2, p.y - 8, isValeena ? "LOW FAN!" : "LOW STAR!", col, 15);
+      spawnDust(p.x + p.w / 2 + p.facing * 24, p.y + p.h, p.facing);
+      [0, 1].forEach((idx) => {
+        const spd = (isValeena ? 740 : 810) + idx * 95;
+        state.projectiles.push({
+          id: state.nextEntityId++,
+          owner: "player",
+          kind: f.rangedKind,
+          x: p.x + p.w / 2 + p.facing * (28 + idx * 18),
+          y: p.y + p.h - 18,
+          vx: p.facing * spd,
+          vy: 0,
+          r: isValeena ? 17 : 13,
+          rot: 0,
+          dmg: isValeena ? 24 : 22,
+          pierceLeft: 2,
+          hitIds: new Set(),
+          life: 1.45,
+          parried: false,
+        });
+      });
+      SFX.shuriken();
+      return true;
+    }
+
     // COMBO CANCEL (BOTH NINJAS): Slash -> Star / Fan unleashes 3-PROJECTILE SPREAD VOLLEY!
     if (p.comboWindow > 0) {
       p.comboWindow = 0.45;
@@ -2835,23 +3044,32 @@
   function tryDash() {
     const p = state.player;
     const f = state.fighter;
-    const COST = 28;
+    const isSlide = p.onGround && (input.down || p.crouching);
+    const COST = isSlide ? 22 : 28;
     if (p.dashCooldown > 0 || p.dashTimer > 0 || p.chi < COST) return false;
     p.chi -= COST;
-    p.dashTimer = 0.19;
-    p.postDashWindow = 0.24;
-    p.dashCooldown = 0.38;
-    p.invulnTimer = Math.max(p.invulnTimer, 0.26);
+    p.sliding = isSlide;
+    p.dashTimer = isSlide ? 0.24 : 0.19;
+    p.postDashWindow = 0.26;
+    p.dashCooldown = isSlide ? 0.34 : 0.38;
+    p.invulnTimer = Math.max(p.invulnTimer, isSlide ? 0.28 : 0.26);
     p.meteorDiving = false;
-    p.vx = p.facing * 880;
+    p.vx = p.facing * (isSlide ? 790 : 880);
     p.vy = 0;
     p.dashHitIds.clear();
     p.afterimageTick = 0;
-    setMoveCallout(f.id === "crimson_fan" ? "BLAZE RUSH" : "SHADOW DASH");
+    if (isSlide) {
+      const slideName = f.id === "crimson_fan" ? "CRIMSON SLIDE!" : "SHADOW SLIDE!";
+      setMoveCallout(slideName);
+      spawnFloatText(p.x + p.w / 2, p.y - 6, slideName, f.dashColor, 15);
+      spawnDust(p.x + p.w / 2, p.y + p.h, p.facing);
+    } else {
+      setMoveCallout(f.id === "crimson_fan" ? "BLAZE RUSH" : "SHADOW DASH");
+    }
 
     SFX.dash();
     addShake(4);
-    spawnBurst(p.x + p.w / 2, p.y + p.h * 0.5, f.dashColor, 12, 260);
+    spawnBurst(p.x + p.w / 2, p.y + (isSlide ? p.h - 14 : p.h * 0.5), f.dashColor, 12, 260);
     return true;
   }
 
@@ -3298,6 +3516,7 @@
     if (p.dropThroughTimer > 0) p.dropThroughTimer -= dt;
     if (p.attackTimer > 0) p.attackTimer -= dt;
     if (p.comboWindow > 0) p.comboWindow -= dt;
+    if (p.crouchWindow > 0) p.crouchWindow -= dt;
     if (p.slashCooldown > 0) p.slashCooldown -= dt;
     if (p.throwTimer > 0) p.throwTimer -= dt;
     if (p.throwCooldown > 0) p.throwCooldown -= dt;
@@ -3391,6 +3610,20 @@
 
     const moveDir = (input.right ? 1 : 0) - (input.left ? 1 : 0);
 
+    // Duck / Crouch & Low Slide Hitbox Management (keeps feet anchored to floor!)
+    if (p.dashTimer <= 0) p.sliding = false;
+    const isRisingAtk =
+      p.attackTimer > 0 &&
+      (p.attackKind === "uppercut" || p.attackKind === "crouch_launch" || p.attackKind === "up_special");
+    const wantCrouch = p.onGround && !p.meteorDiving && p.hurtTimer <= 0 && !isRisingAtk && (p.sliding || input.down);
+    p.crouching = Boolean(wantCrouch && !p.sliding);
+    const targetH = p.crouching || p.sliding ? 54 : 88;
+    if (p.h !== targetH) {
+      const footY = p.y + p.h;
+      p.h = targetH;
+      p.y = footY - targetH;
+    }
+
     if (p.dashTimer > 0) {
       p.dashTimer -= dt;
       p.vy = 0;
@@ -3406,13 +3639,20 @@
           life: 0.22,
           maxLife: 0.22,
         });
+        if (p.sliding) spawnDust(p.x + p.w / 2 - p.facing * 14, p.y + p.h, p.facing);
       }
-      const dashBox = { x: p.x - 12, y: p.y + 6, w: p.w + 24, h: p.h - 10 };
+      const dashBox = { x: p.x - 12, y: p.y + 4, w: p.w + 26, h: p.h - 6 };
       for (let i = 0; i < state.enemies.length; i++) {
         const e = state.enemies[i];
         if (!e.dead && !p.dashHitIds.has(e.id) && rectsOverlap(dashBox.x, dashBox.y, dashBox.w, dashBox.h, e.x, e.y, e.w, e.h)) {
           p.dashHitIds.add(e.id);
-          damageEnemy(e, f.dashDmg, p.facing, f.dashCallout, f.dashColor, true);
+          if (p.sliding) {
+            const sDmg = f.id === "crimson_fan" ? 40 : 36;
+            damageEnemy(e, sDmg, p.facing, `SLIDE ${sDmg}!`, f.dashColor, true);
+            if (e.type !== "boss") e.vy = -310;
+          } else {
+            damageEnemy(e, f.dashDmg, p.facing, f.dashCallout, f.dashColor, true);
+          }
         }
       }
     } else if (p.meteorDiving) {
@@ -3434,9 +3674,13 @@
       }
       p.vy = Math.min(980, p.vy + GRAVITY * 0.6 * dt);
     } else {
-      const maxSpeed = p.blocking ? f.speed * 0.32 : f.speed;
+      const maxSpeed = p.blocking
+        ? f.speed * 0.28
+        : p.crouching
+        ? f.speed * 0.48
+        : f.speed;
       const accel = p.onGround ? 3100 : 2100;
-      const friction = p.onGround ? (p.blocking ? 3600 : 2800) : 900;
+      const friction = p.onGround ? (p.blocking || p.crouching ? 3600 : 2800) : 900;
 
       if (p.hurtTimer <= 0) {
         if (moveDir !== 0) {
@@ -3502,7 +3746,7 @@
         p.landSquash = 0.13;
         spawnDust(p.x + p.w / 2, p.y + p.h, 0);
       }
-      if (Math.abs(p.vx) > 35 && p.dashTimer <= 0) {
+      if (Math.abs(p.vx) > 25 && p.dashTimer <= 0) {
         p.runAnim += dt * (4.8 + Math.abs(p.vx) * 0.024);
         if (Math.abs(p.vx) > 120 && Math.random() < dt * 7.5) {
           spawnDust(p.x + p.w / 2 - p.facing * 12, p.y + p.h, p.facing);
@@ -3525,17 +3769,21 @@
       const is360 = p.attackKind === "cyclone" || p.attackKind === "air_spin";
       const isTempest = p.attackKind === "tempest";
       const isUppercut = p.attackKind === "uppercut";
+      const isUpSpec = p.attackKind === "up_special";
+      const isCrouchLaunch = p.attackKind === "crouch_launch";
+      const isCrouchLow = p.attackKind === "crouch_sweep" || p.attackKind === "crouch_cross";
       const isCounter = p.attackKind === "counter";
+      const isRisingHit = isUppercut || isUpSpec || isCrouchLaunch;
       const reach = is360
         ? p.w + 158
-        : (isCounter ? 122 : isTempest ? 114 : p.attackStep === 3 ? 98 : 84) + f.reachBonus;
+        : (isCounter ? 122 : isTempest || isCrouchLaunch ? 114 : isCrouchLow ? 102 : p.attackStep === 3 ? 98 : 84) + f.reachBonus;
       const sx = is360
         ? p.x - 79
         : p.facing === 1
         ? p.x + p.w * 0.35
         : p.x + p.w * 0.65 - reach;
-      const sy = isUppercut ? p.y - 26 : p.y - 8;
-      const sh = isUppercut ? p.h + 30 : p.h + 10;
+      const sy = isRisingHit ? p.y - 30 : isCrouchLow ? p.y + 4 : p.y - 8;
+      const sh = isRisingHit ? p.h + 36 : isCrouchLow ? p.h + 6 : p.h + 10;
 
       for (let i = 0; i < state.enemies.length; i++) {
         const e = state.enemies[i];
@@ -3543,7 +3791,7 @@
           p.attackHitIds.add(e.id);
           const knockDir = is360 ? (e.x + e.w / 2 >= p.x + p.w / 2 ? 1 : -1) : p.facing;
           let dmg = f.slashDmg[Math.min(f.slashDmg.length - 1, Math.max(0, p.attackStep - 1))];
-          let isFinisher = isTempest || isCounter || isUppercut;
+          let isFinisher = isTempest || isCounter || isRisingHit;
           let label = isFinisher ? `CRIT ${dmg}!` : null;
           let col = isFinisher ? f.finisherColor : "#ffffff";
 
@@ -3552,11 +3800,29 @@
             isFinisher = true;
             label = "COUNTER 56!";
             col = "#ffe17d";
+          } else if (isCrouchLaunch) {
+            dmg = 48;
+            isFinisher = true;
+            label = isVal ? "DRAGON 48!" : "FANG 48!";
+            col = "#ffe17d";
+          } else if (isUpSpec) {
+            dmg = 44;
+            isFinisher = true;
+            label = isVal ? "SPIRAL 44!" : "THUNDER 44!";
+            col = isVal ? "#ffe17d" : "#56e8ff";
           } else if (isUppercut) {
             dmg = 46;
             isFinisher = true;
             label = isVal ? "PHOENIX 46!" : "LIGHTNING 46!";
             col = isVal ? "#ffe17d" : "#56e8ff";
+          } else if (p.attackKind === "crouch_sweep") {
+            dmg = 24;
+            label = "SWEEP 24";
+            col = isVal ? "#ff758f" : "#56e8ff";
+          } else if (p.attackKind === "crouch_cross") {
+            dmg = 30;
+            label = "LOW CUT 30";
+            col = isVal ? "#ff758f" : "#56e8ff";
           } else if (isTempest) {
             dmg = isVal ? 52 : 54;
             label = isVal ? "TEMPEST 52!" : "IAIDO 54!";
@@ -3571,14 +3837,16 @@
             col = isVal ? "#ff758f" : "#56e8ff";
           }
 
-          p.chi = Math.min(p.maxChi, p.chi + (isCounter ? 20 : isTempest ? 18 : isFinisher ? 14 : 9));
+          p.chi = Math.min(p.maxChi, p.chi + (isCounter ? 20 : isTempest || isCrouchLaunch ? 18 : isFinisher ? 14 : 9));
           damageEnemy(e, dmg, knockDir, label, col, isFinisher);
 
-          // Aerial juggle launch on Uppercut, Lift, and Parry Counter-Strike!
+          // Aerial juggle launch on Crouching Launcher, Up-Special, Uppercut, Lift, and Parry Counter-Strike!
           if (e.type !== "boss") {
-            if (isUppercut) e.vy = -460;
+            if (isCrouchLaunch) e.vy = -510;
+            else if (isUpSpec) e.vy = -490;
+            else if (isUppercut) e.vy = -460;
             else if (isCounter) e.vy = -310;
-            else if (p.attackKind === "lift") e.vy = -270;
+            else if (p.attackKind === "lift" || p.attackKind === "crouch_sweep") e.vy = -250;
           }
         }
       }
@@ -3971,6 +4239,16 @@
             damagePlayer(pr.dmg, Math.sign(pr.vx) || 1);
             remove = true;
           }
+        } else if (
+          (p.crouching || p.sliding) &&
+          !pr.duckDodged &&
+          rectsOverlap(pr.x - pr.r, pr.y - pr.r, pr.r * 2, pr.r * 2, p.x, p.y - 36, p.w, 36)
+        ) {
+          pr.duckDodged = true;
+          p.chi = Math.min(p.maxChi, p.chi + 10);
+          state.score += 50;
+          spawnFloatText(p.x + p.w / 2, p.y - 26, "DUCK DODGE!", "#56e8ff", 15);
+          SFX.blip();
         }
       }
 
@@ -5235,7 +5513,7 @@
     const isValeena = state.fighter.id === "crimson_fan";
     const cx = p.x + p.w / 2;
     const footY = p.y + p.h;
-    drawGroundShadow(cx, footY, 26);
+    drawGroundShadow(cx, footY, p.sliding ? 34 : p.crouching ? 30 : 26);
 
     let pose = "idle";
     let bobY = 0;
@@ -5243,33 +5521,73 @@
     let scaleX = 1;
     let scaleY = 1;
 
-    if (p.dashTimer > 0 || p.meteorDiving) {
+    if (p.dashTimer > 0 && p.sliding) {
+      pose = "dash";
+      bobY = 6;
+      rotation = -0.22;
+      scaleX = 1.24;
+      scaleY = 0.66;
+    } else if (p.dashTimer > 0 || p.meteorDiving) {
       pose = "dash";
       rotation = p.meteorDiving ? 0.32 : 0.09;
       scaleX = 1.08;
       scaleY = 0.94;
     } else if (p.attackTimer > 0) {
+      const isRising = p.attackKind === "uppercut" || p.attackKind === "crouch_launch" || p.attackKind === "up_special";
+      const isLowAtk = p.attackKind === "crouch_sweep" || p.attackKind === "crouch_cross";
       pose =
-        p.attackStep === 2 || p.attackStep === 4 || p.attackKind === "uppercut" || p.attackKind === "air_spin"
+        p.attackStep === 2 || p.attackStep === 4 || isRising || p.attackKind === "air_spin" || p.attackKind === "crouch_cross"
           ? "slash2"
           : "slash1";
       const atkFrac = p.attackDuration > 0 ? p.attackTimer / p.attackDuration : 0.5;
-      rotation = p.attackKind === "uppercut" ? -0.1 * atkFrac : 0.08 * atkFrac;
-      scaleX = 1 + 0.06 * atkFrac;
-      scaleY = 1 - 0.03 * atkFrac;
+      if (isLowAtk) {
+        bobY = 5;
+        rotation = 0.16 * atkFrac + 0.06;
+        scaleX = 1.18 + 0.06 * atkFrac;
+        scaleY = 0.68;
+      } else if (isRising) {
+        rotation = -0.14 * atkFrac;
+        scaleX = 0.96;
+        scaleY = 1.08 + 0.05 * atkFrac;
+      } else {
+        rotation = 0.08 * atkFrac;
+        scaleX = 1 + 0.06 * atkFrac;
+        scaleY = 1 - 0.03 * atkFrac;
+      }
     } else if (p.throwTimer > 0) {
       pose = "throw";
-      rotation = 0.06;
+      if (p.crouching) {
+        bobY = 5;
+        rotation = 0.12;
+        scaleX = 1.14;
+        scaleY = 0.69;
+      } else {
+        rotation = input.up ? -0.14 : 0.06;
+      }
     } else if (p.blocking) {
       pose = p.onGround ? "idle" : "jump";
-      bobY = 3;
-      rotation = -0.04;
-      scaleX = 1.04;
-      scaleY = 0.95;
+      bobY = p.crouching ? 6 : 3;
+      rotation = p.crouching ? 0.06 : -0.04;
+      scaleX = p.crouching ? 1.14 : 1.04;
+      scaleY = p.crouching ? 0.7 : 0.95;
     } else if (!p.onGround) {
       pose = "jump";
       // Dynamic airborne pitch: knees tucked rising -> leaning forward descending
       rotation = p.vy < -120 ? -0.09 : p.vy > 180 ? 0.1 : 0;
+    } else if (p.crouching) {
+      // Sleek low ninja crouch / stalk stance (ducks under kunai!)
+      if (Math.abs(p.vx) > 22) {
+        const frame = Math.floor(p.runAnim) % 4;
+        pose = `run${frame + 1}`;
+        bobY = 5 + (frame === 1 || frame === 3 ? -1.5 : 0.8);
+        rotation = 0.16;
+      } else {
+        pose = "idle";
+        bobY = 5 + Math.sin(state.time * 4.2) * 0.9;
+        rotation = 0.11;
+      }
+      scaleX = 1.14;
+      scaleY = 0.68;
     } else if (Math.abs(p.vx) > 35) {
       // Full 4-frame alternating arm-and-leg running stride (Contact A -> Passing A -> Contact B -> Passing B)
       const frame = Math.floor(p.runAnim) % 4;
@@ -6068,6 +6386,10 @@
           break;
         case "ArrowUp":
         case "KeyW":
+          e.preventDefault();
+          if (!input.up) input.jumpBuffer = 0.13;
+          input.up = true;
+          break;
         case "Space":
           e.preventDefault();
           input.jumpBuffer = 0.13;
@@ -6103,6 +6425,10 @@
         case "ArrowRight":
         case "KeyD":
           input.right = false;
+          break;
+        case "ArrowUp":
+        case "KeyW":
+          input.up = false;
           break;
         case "ArrowDown":
         case "KeyS":
@@ -6141,33 +6467,57 @@
     });
 
     let dpadPointerId = null;
-    function updateDpadFromClientX(clientX) {
+    function updateDpadFromPoint(clientX, clientY) {
       const rect = dpadZone.getBoundingClientRect();
-      const mid = rect.left + rect.width / 2;
-      input.left = clientX < mid;
-      input.right = clientX >= mid;
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = clientX - cx;
+      const dy = clientY - cy;
+      const dead = Math.min(rect.width, rect.height) * 0.14;
+      const absX = Math.abs(dx);
+      const absY = Math.abs(dy);
+
+      const prevUp = input.up;
+      input.left = dx < -dead && absX >= absY * 0.45;
+      input.right = dx > dead && absX >= absY * 0.45;
+      input.up = dy < -dead && absY >= absX * 0.45;
+      input.down = dy > dead && absY >= absX * 0.45;
+
+      // Fresh Up press on the 4-way pad triggers Jump cleanly (while holding Up enables Up-Specials!)
+      if (input.up && !prevUp) {
+        input.jumpBuffer = 0.14;
+      }
+
       btnLeft.classList.toggle("pressed", input.left);
       btnRight.classList.toggle("pressed", input.right);
+      if (btnUp) btnUp.classList.toggle("pressed", input.up);
+      if (btnDown) btnDown.classList.toggle("pressed", input.down);
     }
     function clearDpad() {
       dpadPointerId = null;
       input.left = false;
       input.right = false;
+      input.up = false;
+      input.down = false;
       btnLeft.classList.remove("pressed");
       btnRight.classList.remove("pressed");
+      if (btnUp) btnUp.classList.remove("pressed");
+      if (btnDown) btnDown.classList.remove("pressed");
     }
 
     dpadZone.addEventListener("pointerdown", (e) => {
       e.preventDefault();
       SFX.ensure();
       dpadPointerId = e.pointerId;
-      dpadZone.setPointerCapture(e.pointerId);
-      updateDpadFromClientX(e.clientX);
+      try {
+        dpadZone.setPointerCapture(e.pointerId);
+      } catch (_) {}
+      updateDpadFromPoint(e.clientX, e.clientY);
     });
     dpadZone.addEventListener("pointermove", (e) => {
       if (e.pointerId !== dpadPointerId) return;
       e.preventDefault();
-      updateDpadFromClientX(e.clientX);
+      updateDpadFromPoint(e.clientX, e.clientY);
     });
     dpadZone.addEventListener("pointerup", (e) => {
       if (e.pointerId === dpadPointerId) clearDpad();

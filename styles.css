@@ -928,38 +928,74 @@ html, body {
 }
 
 .dpad-zone {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, 48px);
+  grid-template-rows: repeat(3, 48px);
+  grid-template-areas:
+    ". up ."
+    "left hub right"
+    ". down .";
+  gap: 3px;
   align-items: center;
-  gap: 10px;
+  justify-items: center;
+  padding: 5px;
+  border-radius: 22px;
+  background: radial-gradient(circle, rgba(16, 36, 60, 0.45) 0%, rgba(8, 18, 34, 0.2) 72%, transparent 100%);
   pointer-events: auto;
   touch-action: none;
 }
 
+.dpad-up { grid-area: up; }
+.dpad-left { grid-area: left; }
+.dpad-right { grid-area: right; }
+.dpad-down { grid-area: down; }
+
+.dpad-hub {
+  grid-area: hub;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  transform: rotate(45deg);
+  background: rgba(14, 30, 52, 0.72);
+  border: 1.5px solid rgba(86, 232, 255, 0.45);
+  box-shadow: 0 0 10px rgba(56, 232, 255, 0.25);
+  pointer-events: none;
+}
+
 .move-btn {
-  width: 62px;
-  height: 62px;
-  border-radius: 16px;
-  border: 2.5px solid var(--ink);
-  background: rgba(20, 27, 42, 0.72);
-  color: var(--text-light);
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  border: 1.5px solid rgba(118, 178, 224, 0.55);
+  background: rgba(12, 26, 46, 0.74);
+  color: #eaf4ff;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 0 rgba(12, 16, 26, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(4px);
-  transition: transform 60ms ease, background 60ms ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 60ms ease, background 80ms ease, border-color 80ms ease, box-shadow 80ms ease;
   touch-action: none;
+  padding: 0;
 }
 
 .move-btn.pressed {
-  transform: translateY(3px);
-  background: rgba(24, 184, 214, 0.45);
-  box-shadow: 0 1px 0 rgba(12, 16, 26, 0.85);
+  transform: scale(0.93);
+  background: rgba(24, 184, 214, 0.48);
+  border-color: #7df4ff;
+  box-shadow: 0 0 14px rgba(86, 232, 255, 0.55), inset 0 0 10px rgba(86, 232, 255, 0.25);
+}
+
+.move-btn.dpad-down.pressed {
+  background: rgba(245, 164, 83, 0.44);
+  border-color: #ffe08a;
+  box-shadow: 0 0 14px rgba(245, 164, 83, 0.55), inset 0 0 10px rgba(255, 224, 138, 0.24);
 }
 
 .move-btn svg {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   pointer-events: none;
 }
 
@@ -2518,9 +2554,24 @@ html, body {
   .dialogue-text {
     font-size: 13.5px;
   }
+  .dpad-zone {
+    grid-template-columns: repeat(3, 42px);
+    grid-template-rows: repeat(3, 42px);
+    gap: 2px;
+    padding: 4px;
+  }
+  .dpad-hub {
+    width: 16px;
+    height: 16px;
+  }
   .move-btn {
-    width: 54px;
-    height: 54px;
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+  }
+  .move-btn svg {
+    width: 21px;
+    height: 21px;
   }
   .action-cluster {
     width: 186px;

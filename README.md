@@ -13,6 +13,12 @@ A 6-chapter, 2-character 2D mobile-first ninja action platformer featuring cel-s
 - **5-Hit Ground Chain (`Slash ×5` / `J ×5`)**:
   - **M.Wilder**: *Iaido Draw* → *Sky Fang Lift* (lifts foes) → *Twin Shadow Cross* (double-hit X-slash) → *Phantom Spin* (360° slash) → **Moonlight Iaido** (`54` dmg finisher + launches a piercing Cyan Blade Wave!)
   - **Valeena**: *Blossom Sweep* → *Rising Crescent* (lifts foes) → *Twin Fan Flurry* (double-hit X-slash) → *Cyclone Spin* (360° vortex) → **Crimson Tempest** (`52` dmg finisher + launches a piercing Crimson Flame Wave!)
+- **3-Hit Crouching Combo (`Down + Slash ×3` / `S + J ×3`)**: Duck cleanly under enemy kunai for a **DUCK DODGE!** bonus, then chain *Low Sweep* (`24` dmg) → *Low Cross / Shadow Knee Cut* (`30` dmg) → **Rising Shadow Fang** / **Blossom Dragon Lift** (`48` dmg sky-high launcher + piercing ground shockwave!).
+- **Low Ninja Slide (`Down + Dash` / `S + Shift`)**: **Shadow Slide** (`36` dmg) or **Crimson Slide** (`40` dmg) — slides low under kunai, trips enemies upward, and cancels straight into Rising Uppercut on `Slash`.
+- **Directional Up & Down Specials**:
+  - **`Up + Slash` (`W + J` / `↑ + Slash`)**: **Thunder Dragon Rise** / **Phoenix Spiral Rise** (`44` dmg anti-air rising spiral launcher).
+  - **`Up + Star/Fan` (`W + K` / `↑ + Star/Fan`)**: **Sky Shuriken Fan** / **Sky Blossom Volley** (3-way upward anti-air spread to snipe overhead platforms).
+  - **`Down + Star/Fan` (`S + K` / `↓ + Star/Fan`)**: **Ground Shuriken** / **Skimming War Fan** (twin floor-hugging piercing projectiles).
 - **Dash-Cancel Uppercut (`Dash → Slash` / `Shift → J`)**: Cancels Dash straight into **Lightning Fang** (M.Wilder) or **Phoenix Uppercut** (Valeena) (`46` dmg) launching both hero and enemies into aerial juggle height.
 - **3-Hit Aerial Combo & Dive Slam (`Jump + Slash ×3` or `Down + Slash` mid-air)**: Air Sweep → 360° Mid-Air Spin (*Gale Spin Slash* / *Blossom Whirlwind*) → **Shadow Drop** / **Meteor Dive** (`44` AoE slam damage + twin ground shockwaves on landing).
 - **3-Projectile Combo Volley (`Slash → Star/Fan` / `J → K`)**: Cancels any melee hit into a 3-way spread (**Triple Shuriken Volley** / **Blossom Fan Volley**).
@@ -35,22 +41,22 @@ Per-stage clear status, best scores, and Shinobi Ranks (`S` / `A` / `B` / `C`) a
 
 ## Project Structure
 
-- `index.html` — Game shell, Title Cover, Character Select & Skills showcase, 6-Chapter board grid, HUD, and mobile touch controls
-- `styles.css` — Graphic-novel styling, stage cards, comic ink outlines, and responsive mobile/desktop layouts
-- `game.js` — 60fps HTML5 Canvas multi-stage engine, physics, 5-hit combo & parry counter system, board hazards, enemy/boss AI, VFX, and procedural Web Audio SFX
-- `assets/` — Custom transparent character sprites, Syndicate enemies, hero portrait/title artwork, and 6 unique cel-shaded stage backdrops (`.webp` / `.png`)
+- `index.html` — Game shell, Title Cover, Character Select & Skills showcase, 6-Chapter board grid, HUD, and 4-way mobile touch controls
+- `styles.css` — Neo-cyberpunk graphic-novel styling, glowing cyber-glass HUD & dialogue frames, stage cards, and responsive mobile/desktop layouts
+- `game.js` — 60fps HTML5 Canvas multi-stage engine, 4-way movement & ducking physics, 5-hit / crouching 3-hit / directional special combos, board hazards, enemy/boss AI, VFX, and procedural Web Audio SFX
+- `assets/` — Custom transparent character sprites, Syndicate enemies, hero portrait/title artwork, and 6 unique neo-cyberpunk stage backdrops (`.webp` / `.png`)
 
 ## Controls
 
 | Action | Mobile Touch | Keyboard |
 | --- | --- | --- |
-| Move Left / Right | Sliding D-Pad (`<` / `>`) | `A` / `D` or `←` / `→` |
-| Jump / Double-Jump / Wall-Jump | `JUMP` button | `W` / `↑` / `Space` |
-| Drop Through Platform | — | `S` / `↓` + `Space` |
-| Katana / War Fan Slash & Combos | `SLASH` button | `J` / `Z` |
-| Throw Shuriken / War Fan | `STAR` / `FAN` button | `K` / `X` |
+| Move Forward / Back / Up / Duck | 4-Way Sliding Cyber D-Pad (`▲` `▼` `◀` `▶`) | `W` `A` `S` `D` or `↑` `←` `↓` `→` |
+| Jump / Double-Jump / Wall-Jump | `JUMP` button or tap `▲` | `Space` / `W` / `↑` |
+| Drop Through Platform | Hold `▼` + `JUMP` | `S` / `↓` + `Space` |
+| Katana / War Fan Slash & Combos | `SLASH` (plus `↓+SLASH ×3` Crouch / `↑+SLASH` Anti-Air) | `J` / `Z` |
+| Throw Shuriken / War Fan | `STAR` / `FAN` (plus `↑` Sky Spread / `↓` Ground Skimmer) | `K` / `X` |
 | **Block & Perfect Parry** | Hold **`BLOCK`** button (tap right on impact to Parry!) | `E` / `C` / `U` |
-| Shadow / Blaze Dash (28 Chi, invincible) | `DASH` button | `L` / `Shift` |
+| Shadow / Blaze Dash & Low Slide | `DASH` (or `↓+DASH` for Low Ninja Slide!) | `L` / `Shift` |
 | **Shinobi Comms (M.Wilder ↔ Valeena)** | Top-right Radio icon | `T` |
 | Pause / Switch Stage | Top-right Pause icon | `P` / `Esc` |
 
