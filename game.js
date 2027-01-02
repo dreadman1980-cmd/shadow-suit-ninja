@@ -1653,17 +1653,37 @@
     "enemy_ronin_windup",
     "enemy_ronin_atk",
     "enemy_kunai",
+    "enemy_kunai_run1",
+    "enemy_kunai_run2",
+    "enemy_kunai_atk",
     "enemy_boss",
     "enemy_boss_run",
+    "enemy_boss_run2",
     "enemy_boss_windup",
     "enemy_boss_atk",
+    "enemy_boss_slam",
+    "enemy_boss_fan",
     "enemy_grunt_idle",
+    "enemy_grunt_run1",
+    "enemy_grunt_run2",
     "enemy_grunt_atk",
+    "enemy_grunt_atk2",
+    "enemy_grunt_shoot",
     "enemy_cybershadow_idle",
+    "enemy_cybershadow_run1",
+    "enemy_cybershadow_run2",
+    "enemy_cybershadow_windup",
     "enemy_cybershadow_atk",
+    "enemy_cybershadow_jump",
     "enemy_enforcer_idle",
+    "enemy_enforcer_run1",
+    "enemy_enforcer_run2",
     "enemy_enforcer_atk",
+    "enemy_enforcer_bash",
+    "enemy_enforcer_slam",
     "enemy_overwatch_idle",
+    "enemy_overwatch_run1",
+    "enemy_overwatch_run2",
     "enemy_overwatch_atk",
     "portrait_grunt",
     "portrait_cybershadow",
@@ -1713,17 +1733,37 @@
     enemy_ronin_windup: { h: 118, offsetX: 2 },
     enemy_ronin_atk: { h: 106, offsetX: 22 },
     enemy_kunai: { h: 104, offsetX: 14 },
+    enemy_kunai_run1: { h: 104, offsetX: 4 },
+    enemy_kunai_run2: { h: 104, offsetX: 4 },
+    enemy_kunai_atk: { h: 104, offsetX: 18 },
     enemy_boss: { h: 144, offsetX: 14 },
     enemy_boss_run: { h: 144, offsetX: 14 },
+    enemy_boss_run2: { h: 144, offsetX: 10 },
     enemy_boss_windup: { h: 160, offsetX: 8 },
     enemy_boss_atk: { h: 146, offsetX: 30 },
+    enemy_boss_slam: { h: 146, offsetX: 18 },
+    enemy_boss_fan: { h: 144, offsetX: 16 },
     enemy_grunt_idle: { h: 106, offsetX: 6 },
-    enemy_grunt_atk: { h: 116, offsetX: 12 },
+    enemy_grunt_run1: { h: 104, offsetX: 4 },
+    enemy_grunt_run2: { h: 104, offsetX: 4 },
+    enemy_grunt_atk: { h: 116, offsetX: 10 },
+    enemy_grunt_atk2: { h: 104, offsetX: 20 },
+    enemy_grunt_shoot: { h: 106, offsetX: 16 },
     enemy_cybershadow_idle: { h: 106, offsetX: 4 },
+    enemy_cybershadow_run1: { h: 104, offsetX: 4 },
+    enemy_cybershadow_run2: { h: 104, offsetX: 4 },
+    enemy_cybershadow_windup: { h: 102, offsetX: 6 },
     enemy_cybershadow_atk: { h: 110, offsetX: 18 },
+    enemy_cybershadow_jump: { h: 104, offsetX: 2 },
     enemy_enforcer_idle: { h: 128, offsetX: 10 },
-    enemy_enforcer_atk: { h: 140, offsetX: 10 },
+    enemy_enforcer_run1: { h: 126, offsetX: 8 },
+    enemy_enforcer_run2: { h: 126, offsetX: 8 },
+    enemy_enforcer_atk: { h: 140, offsetX: 8 },
+    enemy_enforcer_bash: { h: 126, offsetX: 14 },
+    enemy_enforcer_slam: { h: 128, offsetX: 20 },
     enemy_overwatch_idle: { h: 112, offsetX: 4 },
+    enemy_overwatch_run1: { h: 112, offsetX: 4 },
+    enemy_overwatch_run2: { h: 112, offsetX: 4 },
     enemy_overwatch_atk: { h: 114, offsetX: 12 },
   };
 
@@ -6808,6 +6848,7 @@
 
       const isMoving = e.onGround && Math.abs(e.vx) > 35;
       const strideFrame = Math.floor(e.runAnim || 0) % 2;
+      const stride4 = Math.floor(e.runAnim || 0) % 4;
 
       let key = "enemy_ronin_idle";
       let bobY = Math.sin(e.animT * 0.45) * 1.4;
@@ -6818,134 +6859,155 @@
       let tint = e.flashTimer > 0 ? "flash" : null;
 
       if (e.type === "boss") {
+        // Chapter Boss: full alternating samurai sprint (run <-> run2) + overhead windup -> cleave / slam / kunai fan!
         if (e.state === "windup") {
           key = "enemy_boss_windup";
           rotation = e.attackKind === "charge" ? 0.08 : -0.07;
           scaleY = e.attackKind === "charge" ? 0.94 : 1.05;
           bobY = e.attackKind === "charge" ? 4 : 0;
         } else if (e.state === "attack") {
-          key = "enemy_boss_atk";
-          rotation = e.attackKind === "fan" ? -0.06 : 0.09;
-          scaleX = 1.06;
-          scaleY = 0.95;
-          bobY = 2;
+          if (e.attackKind === "slam") {
+            key = "enemy_boss_slam";
+            rotation = 0.05;
+            scaleX = 1.05;
+            scaleY = 0.96;
+            bobY = 3;
+          } else if (e.attackKind === "fan") {
+            key = "enemy_boss_fan";
+            rotation = -0.06;
+            scaleX = 1.04;
+            bobY = 0;
+          } else {
+            key = "enemy_boss_atk";
+            rotation = 0.09;
+            scaleX = 1.06;
+            scaleY = 0.95;
+            bobY = 2;
+          }
         } else if (isMoving) {
-          key = strideFrame === 0 ? "enemy_boss_run" : "enemy_boss";
-          bobY = strideFrame === 0 ? -4.2 : 0.5;
-          rotation = 0.04;
+          key = stride4 === 0 ? "enemy_boss_run" : stride4 === 2 ? "enemy_boss_run2" : "enemy_boss";
+          bobY = stride4 === 0 || stride4 === 2 ? -4.2 : 0.6;
+          rotation = 0.045;
         } else {
           key = "enemy_boss";
         }
       } else if (e.type === "enforcer") {
-        // Heavy Enforcer: towering Kinetic Hammer & Cyan Energy Riot Shield brute!
+        // Heavy Enforcer: heavy stomping march (run1/run2) + Shield Bash bull-charge + raised hammer windup -> crushing slam!
         if (e.attackKind === "shield_bash" && (e.state === "windup" || e.state === "attack")) {
-          key = "enemy_enforcer_idle";
-          rotation = e.state === "windup" ? -0.05 : 0.12;
-          scaleX = e.state === "attack" ? 1.08 : 0.98;
-          scaleY = e.state === "attack" ? 0.94 : 0.96;
-          bobY = 3;
+          key = "enemy_enforcer_bash";
+          rotation = e.state === "windup" ? -0.04 : 0.09;
+          scaleX = e.state === "attack" ? 1.07 : 1.0;
+          scaleY = e.state === "attack" ? 0.95 : 0.98;
+          bobY = 2;
         } else if (e.state === "windup") {
           key = "enemy_enforcer_atk";
-          rotation = -0.07;
-          scaleY = 1.05;
+          rotation = -0.06;
+          scaleY = 1.04;
           bobY = 0;
         } else if (e.state === "attack") {
-          key = "enemy_enforcer_atk";
-          rotation = 0.11;
+          key = "enemy_enforcer_slam";
+          rotation = 0.06;
           scaleX = 1.06;
-          scaleY = 0.95;
-          bobY = 2;
+          scaleY = 0.96;
+          bobY = 3;
+        } else if (isMoving) {
+          key = stride4 === 0 ? "enemy_enforcer_run1" : stride4 === 2 ? "enemy_enforcer_run2" : "enemy_enforcer_idle";
+          bobY = stride4 === 0 || stride4 === 2 ? -3.4 : 0.8;
+          rotation = 0.035;
         } else {
           key = "enemy_enforcer_idle";
-          if (isMoving) {
-            bobY = Math.abs(Math.sin((e.runAnim || 0) * Math.PI)) * -3.6;
-            rotation = 0.04;
-          }
         }
       } else if (e.type === "cybershadow") {
-        // Cyber-Shadow: hooded stealth ninja with optical cloak, Shadow Blink & acrobatic backflip!
+        // Cyber-Shadow: agile alternating sprint (run1/run2), stealth crouch windup, twin kama X-slash & mid-air jump/backflip!
         if (isCloaked) {
           alpha = 0.28 + Math.sin(state.time * 24) * 0.06;
           if (!tint) tint = "shadow";
         }
-        if (e.state === "evade") {
-          key = "enemy_cybershadow_atk";
-          rotation = -0.34 + Math.sin(state.time * 28) * 0.12;
-          scaleX = 0.94;
-          scaleY = 0.92;
-          bobY = -4;
+        if (e.state === "evade" || !e.onGround) {
+          key = "enemy_cybershadow_jump";
+          rotation = e.state === "evade" ? -0.26 + Math.sin(state.time * 24) * 0.1 : e.vy < -80 ? -0.08 : 0.08;
+          scaleX = 1.0;
+          scaleY = 1.0;
+          bobY = -2;
         } else if (e.state === "windup") {
-          key = "enemy_cybershadow_idle";
-          rotation = e.attackKind === "blink_slash" ? 0.14 : -0.1;
-          scaleY = e.attackKind === "blink_slash" ? 0.88 : 0.94;
-          bobY = 4;
+          key = "enemy_cybershadow_windup";
+          rotation = e.attackKind === "blink_slash" ? 0.08 : -0.05;
+          scaleY = 0.96;
+          bobY = 2;
         } else if (e.state === "attack") {
           key = "enemy_cybershadow_atk";
-          rotation = 0.11;
-          scaleX = 1.08;
+          rotation = 0.09;
+          scaleX = 1.07;
           scaleY = 0.95;
           bobY = 1;
+        } else if (isMoving) {
+          key = strideFrame === 0 ? "enemy_cybershadow_run1" : "enemy_cybershadow_run2";
+          bobY = strideFrame === 0 ? -4.2 : 0.6;
+          rotation = isCloaked ? 0.09 : 0.05;
         } else {
           key = "enemy_cybershadow_idle";
-          if (isMoving) {
-            bobY = Math.sin((e.runAnim || 0) * Math.PI * 1.18) * -4.8;
-            rotation = isCloaked ? 0.12 : 0.08;
-          }
         }
       } else if (e.type === "overwatch") {
-        // Tech Overwatch: AR visor specialist with SMG, Recon Drone & Ally Overclock!
+        // Tech Overwatch: alternating tactical combat jog (run1/run2) + SMG fire & wrist holo-pad drone command!
         if (e.state === "attack" || e.state === "windup") {
           key = "enemy_overwatch_atk";
-          rotation = e.state === "windup" ? -0.04 : 0.04;
+          rotation = e.state === "windup" ? -0.03 : 0.03;
           bobY = 0;
+        } else if (isMoving) {
+          key = strideFrame === 0 ? "enemy_overwatch_run1" : "enemy_overwatch_run2";
+          bobY = strideFrame === 0 ? -3.0 : 0.5;
+          rotation = Math.sign(e.vx) === e.facing ? 0.04 : -0.04;
         } else {
           key = "enemy_overwatch_idle";
-          if (isMoving) {
-            bobY = Math.sin((e.runAnim || 0) * Math.PI) * -3.4;
-            rotation = Math.sign(e.vx) === e.facing ? 0.05 : -0.06;
-          }
         }
       } else if (e.type === "grunt") {
-        // Syndicate Grunt: Shock Baton melee OR Tactical Sidearm aim!
+        // Syndicate Grunt: alternating combat sprint (run1/idle/run2), raised baton windup -> downward lunge slash, OR Sidearm firing!
         if (e.attackKind === "sidearm_shot" && (e.state === "windup" || e.state === "attack")) {
-          key = "enemy_grunt_idle";
-          rotation = e.state === "attack" ? -0.05 : 0.03;
-          scaleX = 1.02;
+          key = "enemy_grunt_shoot";
+          rotation = e.state === "attack" ? -0.04 : 0.02;
+          scaleX = e.state === "attack" ? 1.04 : 1.0;
           bobY = 0;
         } else if (e.state === "windup") {
           key = "enemy_grunt_atk";
-          rotation = -0.08;
+          rotation = -0.07;
           scaleY = 1.04;
           bobY = 0;
         } else if (e.state === "attack") {
-          key = "enemy_grunt_atk";
-          rotation = 0.11;
-          scaleX = 1.07;
-          scaleY = 0.94;
+          key = "enemy_grunt_atk2";
+          rotation = 0.08;
+          scaleX = 1.06;
+          scaleY = 0.95;
           bobY = 2;
+        } else if (isMoving) {
+          key = stride4 === 0 ? "enemy_grunt_run1" : stride4 === 2 ? "enemy_grunt_run2" : "enemy_grunt_idle";
+          bobY = stride4 === 0 || stride4 === 2 ? -3.6 : 0.5;
+          rotation = 0.05;
         } else {
           key = "enemy_grunt_idle";
-          if (isMoving) {
-            bobY = Math.sin((e.runAnim || 0) * Math.PI) * -3.6;
-            rotation = 0.05;
-          }
         }
       } else if (e.type === "kunai") {
-        key = "enemy_kunai";
+        // Kunai Sniper: alternating ninja sprint (run1/run2) + coiled throw windup -> extended kunai release lunge!
         if (e.state === "evade") {
-          rotation = -0.34 + Math.sin(state.time * 26) * 0.12;
-          scaleX = 0.94;
-          scaleY = 0.92;
+          key = "enemy_kunai_atk";
+          rotation = -0.28 + Math.sin(state.time * 24) * 0.1;
+          scaleX = 0.96;
+          scaleY = 0.94;
           bobY = -4;
         } else if (e.state === "windup") {
-          rotation = -0.1;
+          key = "enemy_kunai";
+          rotation = -0.09;
           bobY = 2;
         } else if (e.state === "attack") {
-          rotation = 0.12;
-          scaleX = 1.05;
+          key = "enemy_kunai_atk";
+          rotation = 0.08;
+          scaleX = 1.06;
+          bobY = 1;
         } else if (isMoving) {
-          bobY = Math.sin((e.runAnim || 0) * Math.PI) * -4.2;
-          rotation = Math.sign(e.vx) === e.facing ? 0.07 : -0.06;
+          key = strideFrame === 0 ? "enemy_kunai_run1" : "enemy_kunai_run2";
+          bobY = strideFrame === 0 ? -4.0 : 0.6;
+          rotation = Math.sign(e.vx) === e.facing ? 0.06 : -0.05;
+        } else {
+          key = "enemy_kunai";
         }
       } else {
         // Syndicate Ronin: full 2-frame sprint stride -> Iaido crouch / overhead wind-up -> lunging katana slash!
