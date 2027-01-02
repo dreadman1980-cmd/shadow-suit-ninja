@@ -26,13 +26,14 @@ A 6-chapter, 2-character 2D mobile-first ninja action platformer featuring cel-s
 
 ## Syndicate Squad Villains & Henchmen
 
-| Villain Class | Role | Signature Weapons & Combat Mechanics |
+| Villain Class | Role | Signature Weapons & Skill-Accurate AI |
 | --- | --- | --- |
-| **Syndicate Grunt** | Patrol / Melee | Black tactical armor, crimson visor, and **Electric Shock Baton** lunge strikes |
-| **Cyber-Shadow** | Agile Stealth Assassin | Hooded cyber-ninja with crimson scarf, cyan afterimage dashes, and rapid **Dual Cyber-Kama** X-slashes |
-| **Heavy Enforcer** | Mini-Boss Brute / Tank | Towering bionic brute with a frontal **Cyan Energy Riot Shield** (deflects light standing frontal attacks — crack via Crouching Sweeps, Low Slide, flanks, or 5th-hit finishers!) and **Kinetic Hammer** ground shockwaves |
-| **Tech Overwatch** | Ranged / Drone Support | AR cyan visor specialist firing head-height **SMG Plasma Bursts** (duck cleanly underneath for `DUCK DODGE!`) plus aerial bolts from a hovering **Recon Drone** |
-| **Syndicate Ronin & Kunai Snipers** | Classic Enforcers | Katana combo duelists and high-perch kunai throwers |
+| **Syndicate Grunt** | Basic Combat / Patrol | Black tactical armor, crimson visor, **2-Hit Electric Shock Baton Combo** at close range, and **Tactical Sidearm** laser-aimed tracer shots at mid-range |
+| **Cyber-Shadow** | Agile Skirmisher / Stealth | **Optical Stealth Cloak** (translucent camo + glowing cyan visor), **Shadow Blink Ambush** teleport with cyan afterimages, **Dual Cyber-Kama** twin X-slashes, and **Acrobatic Backflip Evade** |
+| **Heavy Enforcer** | Heavy Brute / Tank | Heavy stomping gait, **Cyan Energy Riot Shield** (blocks standing light hits; crack into **`SHIELD BREAK!`** via Crouching Sweeps, Low Slide, flanks, Heavy Finishers, or Perfect Parry), **Riot Shield Bash** charge, **Kinetic Hammer Overhead Crush**, and **Seismic Kinetic Slam** shockwaves |
+| **Tech Overwatch** | Support / Ranged Specialist | Tactical strafe kiting, hovering **Recon Drone** with sweeping scanner cone, **3-Round Controlled SMG Bursts** (duck cleanly underneath for `DUCK DODGE!`), **2-Round Drone Target-Lock Volley**, and **Tactical Ally Overclock** uplink beam (`+24%` ally speed & attack cadence) |
+| **Syndicate Ronin & Kunai Snipers** | Classic Shinobi Enforcers | **Ronin**: mid-range **Iaido Lunge Draw** + 2-hit katana combo. **Kunai Sniper**: precision kunai throws + **Acrobatic Back-Vault** throwing an airborne 2-kunai spread |
+| **Chapter Bosses** | 6 Story Bosses | Multi-attack swordmaster kits (Overhead Cleave, Afterimage Iaido Charge, Jump-Plunge Twin Shockwave Slam, Backstep Kunai Fan) + **Phase 2 Enrage** at `<= 50%` HP |
 
 ## 6-Chapter Storyline & Extended 6-Zone Boards
 

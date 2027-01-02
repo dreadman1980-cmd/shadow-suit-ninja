@@ -2746,6 +2746,17 @@
       attackHitDone: false,
       flashTimer: 0,
       shieldFlashTimer: 0,
+      shieldBrokenTimer: 0,
+      stealthTimer: isCyberShadow ? 1.4 : 0,
+      stealthCooldown: isCyberShadow ? 2.4 : 0,
+      overclockTimer: 0,
+      supportBeamTimer: 0,
+      supportTargetId: null,
+      supportCooldown: isOverwatch ? 1.8 : 0,
+      evadeCooldown: 0.9,
+      stepDustTimer: 0,
+      bossPhase2: false,
+      spinDir: 1,
       burstShotsLeft: 0,
       burstTimer: 0,
       hazardCooldown: 0,
@@ -3510,23 +3521,39 @@
     const cx = enemy.x + enemy.w / 2;
     const cy = enemy.y + enemy.h * 0.35;
 
-    // Heavy Enforcer Energy Riot Shield blocks frontal light standing attacks!
-    // Bypass via Crouching Sweeps, Low Ninja Slide, behind-the-back flanks, Heavy Finishers, or Parry Counters!
+    // Breaking Cyber-Shadow's optical stealth cloak on hit!
+    if (enemy.type === "cybershadow" && enemy.stealthTimer > 0) {
+      enemy.stealthTimer = 0;
+      enemy.stealthCooldown = 3.2;
+      spawnBurst(cx, cy, "#56e8ff", 12, 240);
+      spawnFloatText(cx, cy - 30, "CLOAK BROKEN!", "#56e8ff", 15);
+    }
+
+    // Heavy Enforcer Energy Riot Shield blocks frontal light standing attacks while shield is intact!
+    // Bypass & SHATTER via Crouching Sweeps, Low Ninja Slide, behind-the-back flanks, Heavy Finishers, or Parry Counters!
     let finalDmg = dmg;
     let finalLabel = label;
     let finalColor = labelColor;
     let shieldBlocked = false;
-    if (enemy.type === "enforcer" && (enemy.state === "chase" || enemy.state === "windup")) {
+    const shieldActive =
+      enemy.type === "enforcer" &&
+      enemy.shieldBrokenTimer <= 0 &&
+      (enemy.state === "chase" || enemy.state === "windup" || (enemy.state === "attack" && enemy.attackKind === "shield_bash"));
+    if (shieldActive) {
       const hitFromFront = knockDir !== 0 && Math.sign(knockDir) === -enemy.facing;
       const bypassLow = p && (p.crouching || p.sliding);
       if (hitFromFront && !isHeavy && !bypassLow) {
         shieldBlocked = true;
         finalDmg = Math.max(6, Math.round(dmg * 0.45));
-        enemy.shieldFlashTimer = 0.22;
+        enemy.shieldFlashTimer = 0.24;
         finalLabel = `SHIELDED ${finalDmg}`;
         finalColor = "#56e8ff";
       } else if (hitFromFront && (isHeavy || bypassLow)) {
-        enemy.shieldFlashTimer = 0.24;
+        enemy.shieldFlashTimer = 0.3;
+        enemy.shieldBrokenTimer = 3.2;
+        spawnBurst(cx + enemy.facing * 26, cy, "#56e8ff", 16, 290);
+        spawnFloatText(cx, cy - 34, "SHIELD BREAK!", "#56e8ff", 17);
+        SFX.guardBreak();
         if (!finalLabel) {
           finalLabel = bypassLow ? `LOW BREAK ${finalDmg}!` : `SHIELD CRUSH ${finalDmg}!`;
           finalColor = "#ffe17d";
@@ -3539,16 +3566,26 @@
     addCombo(1);
     const mult = 1 + Math.min(3, Math.floor(state.combo / 5) * 0.25);
 
+    // Chapter Boss Phase 2 enrage at <= 50% HP!
+    if (enemy.type === "boss" && !enemy.bossPhase2 && enemy.hp > 0 && enemy.hp <= enemy.maxHp * 0.5) {
+      enemy.bossPhase2 = true;
+      addShake(9);
+      SFX.bossWarn();
+      spawnBurst(cx, cy, "#ff3b2f", 24, 340);
+      spawnBurst(cx, cy, "#ffe17d", 16, 290);
+      spawnFloatText(cx, enemy.y - 26, "PHASE 2 ENRAGE!", "#ffe17d", 20);
+    }
+
     if (enemy.type === "boss") {
       enemy.vx += knockDir * 70;
     } else if (enemy.type === "enforcer") {
       if (shieldBlocked) {
         enemy.vx += knockDir * 55;
-      } else if (isHeavy) {
-        enemy.vx = knockDir * 190;
-        enemy.vy = -125;
+      } else if (isHeavy || enemy.shieldBrokenTimer > 0) {
+        enemy.vx = knockDir * (isHeavy ? 210 : 140);
+        enemy.vy = isHeavy ? -145 : -85;
         enemy.state = "hurt";
-        enemy.stateTimer = 0.26;
+        enemy.stateTimer = isHeavy ? 0.3 : 0.18;
       } else {
         enemy.vx += knockDir * 95;
       }
@@ -3687,6 +3724,11 @@
           e.stateTimer = e.type === "boss" ? 0.55 : 0.9;
           e.vx = -knockDir * (e.type === "boss" ? 190 : 310);
           if (e.type !== "boss") e.vy = -160;
+          if (e.type === "enforcer") {
+            e.shieldBrokenTimer = 3.5;
+            spawnBurst(e.x + e.w / 2, e.y + e.h * 0.45, "#56e8ff", 18, 300);
+            spawnFloatText(e.x + e.w / 2, e.y - 24, "SHIELD SHATTERED!", "#56e8ff", 17);
+          }
         }
         return "parried";
       }
@@ -4373,15 +4415,59 @@
         continue;
       }
 
-      e.animT += dt * 9;
+      const overclockMult = e.overclockTimer > 0 ? 1.24 : 1.0;
+      e.animT += dt * 9 * overclockMult;
       if (e.runAnim === undefined) e.runAnim = Math.random() * 4;
       if (e.onGround && Math.abs(e.vx) > 35) {
-        e.runAnim += dt * (4.4 + Math.abs(e.vx) * 0.022);
+        e.runAnim += dt * (4.4 + Math.abs(e.vx) * 0.022) * overclockMult;
+        e.stepDustTimer = (e.stepDustTimer || 0) - dt;
+        if (e.stepDustTimer <= 0) {
+          e.stepDustTimer = e.type === "enforcer" ? 0.34 : 0.24;
+          spawnDust(e.x + e.w / 2, e.y + e.h, Math.sign(e.vx) || e.facing);
+          if (e.type === "enforcer") addShake(1.2);
+        }
       }
       if (e.flashTimer > 0) e.flashTimer -= dt;
       if (e.shieldFlashTimer > 0) e.shieldFlashTimer -= dt;
+      if (e.shieldBrokenTimer > 0) e.shieldBrokenTimer -= dt;
+      if (e.stealthTimer > 0) {
+        e.stealthTimer -= dt;
+        if (Math.random() < dt * 9) {
+          state.particles.push({
+            x: e.x + Math.random() * e.w,
+            y: e.y + Math.random() * e.h,
+            vx: -e.vx * 0.15,
+            vy: -20 - Math.random() * 30,
+            r: 2.0,
+            color: "rgba(86, 232, 255, 0.7)",
+            life: 0.22,
+            maxLife: 0.22,
+            grav: 0,
+          });
+        }
+      }
+      if (e.stealthCooldown > 0) e.stealthCooldown -= dt;
+      if (e.overclockTimer > 0) {
+        e.overclockTimer -= dt;
+        if (Math.random() < dt * 10) {
+          state.particles.push({
+            x: e.x + Math.random() * e.w,
+            y: e.y + e.h * (0.2 + Math.random() * 0.7),
+            vx: (Math.random() - 0.5) * 35,
+            vy: -50 - Math.random() * 45,
+            r: 2.2,
+            color: "#56e8ff",
+            life: 0.24,
+            maxLife: 0.24,
+            grav: 0,
+          });
+        }
+      }
+      if (e.supportBeamTimer > 0) e.supportBeamTimer -= dt;
+      if (e.supportCooldown > 0) e.supportCooldown -= dt;
+      if (e.evadeCooldown > 0) e.evadeCooldown -= dt;
       if (e.hazardCooldown > 0) e.hazardCooldown -= dt;
-      if (e.aiCooldown > 0) e.aiCooldown -= dt;
+      if (e.aiCooldown > 0) e.aiCooldown -= dt * overclockMult;
       if (e.jumpCooldown > 0) e.jumpCooldown -= dt;
 
       const ex = e.x + e.w / 2;
@@ -4394,6 +4480,37 @@
         e.stateTimer -= dt;
         e.vx *= Math.pow(0.02, dt);
         if (e.stateTimer <= 0) e.state = "chase";
+      } else if (e.state === "evade") {
+        // Agile Ninja Backflip (Cyber-Shadow & Kunai Sniper)
+        e.stateTimer -= dt;
+        if (e.type === "kunai" && !e.attackHitDone && e.stateTimer < 0.28) {
+          // Kunai Sniper throws an airborne 2-kunai spread mid-backflip!
+          e.attackHitDone = true;
+          const baseAng = Math.atan2(py - (e.y + e.h * 0.4), px - ex);
+          [-0.14, 0.14].forEach((off) => {
+            const a = baseAng + off;
+            const spd = 470 + st.index * 30;
+            state.projectiles.push({
+              id: state.nextEntityId++,
+              owner: "enemy",
+              kind: "kunai",
+              x: ex + e.facing * 20,
+              y: e.y + e.h * 0.4,
+              vx: Math.cos(a) * spd,
+              vy: Math.sin(a) * spd,
+              r: 10,
+              rot: a,
+              dmg: 12,
+              life: 2.3,
+              parried: false,
+            });
+          });
+          SFX.shuriken();
+        }
+        if (e.stateTimer <= 0 || (e.onGround && e.stateTimer < 0.24)) {
+          e.state = "chase";
+          e.aiCooldown = 0.28;
+        }
       } else if (e.state === "windup") {
         e.stateTimer -= dt;
         e.vx *= Math.pow(0.005, dt);
@@ -4402,86 +4519,176 @@
           e.state = "attack";
           e.attackHitDone = false;
           if (e.type === "ronin") {
-            e.stateTimer = 0.27;
-            e.vx = e.facing * (410 + st.index * 24);
+            const isIaido = e.attackKind === "iaido_lunge";
+            e.stateTimer = isIaido ? 0.3 : 0.27;
+            e.vx = e.facing * (isIaido ? 520 + st.index * 24 : 400 + st.index * 22);
             e.swingStep = (e.swingStep || 0) === 1 ? 2 : 1;
-            SFX.slash(e.swingStep);
-            // Visible crimson Ronin katana slash arc!
+            SFX.slash(isIaido ? 3 : e.swingStep);
+            if (isIaido) {
+              state.afterimages.push({
+                spriteKey: "enemy_ronin_atk",
+                x: ex,
+                y: e.y + e.h,
+                facing: e.facing,
+                life: 0.22,
+                maxLife: 0.22,
+                tint: "crimson",
+              });
+            }
             state.slashArcs.push({
-              x: ex + e.facing * 42,
+              x: ex + e.facing * 44,
               y: e.y + e.h * 0.44,
               facing: e.facing,
-              radius: 68,
+              radius: isIaido ? 76 : 68,
               step: e.swingStep,
               style: "arc",
               life: 0.2,
               maxLife: 0.2,
               color: "#ff3b3b",
             });
-            spawnBurst(ex + e.facing * 44, e.y + e.h * 0.44, "#ff6b63", 6, 170);
+            spawnBurst(ex + e.facing * 44, e.y + e.h * 0.44, "#ff6b63", isIaido ? 10 : 6, 190);
           } else if (e.type === "grunt") {
-            // Syndicate Grunt: Electric Shock Baton strike!
-            e.stateTimer = 0.26;
-            e.vx = e.facing * (350 + st.index * 20);
-            e.swingStep = (e.swingStep || 0) === 1 ? 2 : 1;
-            SFX.zap();
-            state.slashArcs.push({
-              x: ex + e.facing * 38,
-              y: e.y + e.h * 0.45,
-              facing: e.facing,
-              radius: 64,
-              step: e.swingStep,
-              style: "arc",
-              life: 0.2,
-              maxLife: 0.2,
-              color: "#ffe17d",
-            });
-            spawnBurst(ex + e.facing * 42, e.y + e.h * 0.45, "#ffe17d", 8, 200);
-            spawnBurst(ex + e.facing * 42, e.y + e.h * 0.45, "#56e8ff", 5, 160);
+            if (e.attackKind === "sidearm_shot") {
+              // Syndicate Grunt: Tactical Sidearm pistol shot (duckable or parryable!)
+              e.stateTimer = 0.26;
+              const shotY = e.y + 30;
+              const spd = 590 + st.index * 28;
+              state.projectiles.push({
+                id: state.nextEntityId++,
+                owner: "enemy",
+                kind: "bullet",
+                x: ex + e.facing * 28,
+                y: shotY,
+                vx: e.facing * spd,
+                vy: 0,
+                r: 8,
+                rot: e.facing === 1 ? 0 : Math.PI,
+                dmg: 12,
+                life: 2.0,
+                parried: false,
+              });
+              spawnBurst(ex + e.facing * 32, shotY, "#ffe17d", 7, 175);
+              SFX.shuriken();
+            } else {
+              // Syndicate Grunt: Electric Shock Baton strike!
+              e.stateTimer = 0.26;
+              e.vx = e.facing * (360 + st.index * 20);
+              e.swingStep = (e.swingStep || 0) === 1 ? 2 : 1;
+              SFX.zap();
+              state.slashArcs.push({
+                x: ex + e.facing * 38,
+                y: e.y + e.h * 0.45,
+                facing: e.facing,
+                radius: 64,
+                step: e.swingStep,
+                style: "arc",
+                life: 0.2,
+                maxLife: 0.2,
+                color: "#ffe17d",
+              });
+              spawnBurst(ex + e.facing * 42, e.y + e.h * 0.45, "#ffe17d", 9, 210);
+              spawnBurst(ex + e.facing * 42, e.y + e.h * 0.45, "#56e8ff", 6, 170);
+            }
           } else if (e.type === "cybershadow") {
-            // Cyber-Shadow: High-speed Stealth Dash + Dual Cyber-Kama Twin X-Slash!
-            e.stateTimer = 0.28;
-            e.vx = e.facing * (540 + st.index * 28);
-            SFX.dash();
-            SFX.slash(3);
-            state.afterimages.push({
-              key: "enemy_cybershadow_atk",
-              x: ex,
-              y: e.y + e.h,
-              facing: e.facing,
-              life: 0.2,
-              maxLife: 0.2,
-              tint: "shadow",
-            });
-            state.slashArcs.push({
-              x: ex + e.facing * 44,
-              y: e.y + e.h * 0.44,
-              facing: e.facing,
-              radius: 74,
-              step: 3,
-              style: "cross",
-              life: 0.22,
-              maxLife: 0.22,
-              color: "#56e8ff",
-            });
-            spawnBurst(ex + e.facing * 46, e.y + e.h * 0.44, "#56e8ff", 10, 230);
+            // Break stealth cloak on strike with dramatic cyan burst!
+            if (e.stealthTimer > 0) {
+              e.stealthTimer = 0;
+              e.stealthCooldown = 3.0;
+              spawnBurst(ex, ey, "#56e8ff", 12, 230);
+            }
+            if (e.attackKind === "blink_slash") {
+              // Shadow Blink Ambush: teleport swiftly alongside/behind player with 3 cyan afterimages!
+              const startX = ex;
+              const targetX = Math.max(
+                state.activeMinX + 24,
+                Math.min(state.activeMaxX - e.w - 24, px + (dx >= 0 ? 54 : -54 - e.w))
+              );
+              for (let k = 0; k < 3; k++) {
+                const f = k / 3;
+                state.afterimages.push({
+                  spriteKey: "enemy_cybershadow_atk",
+                  x: startX + (targetX + e.w / 2 - startX) * f,
+                  y: e.y + e.h,
+                  facing: e.facing,
+                  life: 0.22 + k * 0.04,
+                  maxLife: 0.3,
+                  tint: "shadow",
+                });
+              }
+              spawnBurst(startX, ey, "#56e8ff", 12, 220);
+              e.x = targetX;
+              e.facing = px - (e.x + e.w / 2) >= 0 ? 1 : -1;
+              e.vx = e.facing * 260;
+              e.stateTimer = 0.28;
+              SFX.dash();
+              SFX.slash(3);
+              state.slashArcs.push({
+                x: e.x + e.w / 2 + e.facing * 40,
+                y: e.y + e.h * 0.44,
+                facing: e.facing,
+                radius: 78,
+                step: 3,
+                style: "cross",
+                life: 0.24,
+                maxLife: 0.24,
+                color: "#56e8ff",
+              });
+              spawnBurst(e.x + e.w / 2 + e.facing * 36, e.y + e.h * 0.44, "#56e8ff", 12, 250);
+            } else {
+              // High-speed Dual Cyber-Kama Dash X-Slash!
+              e.stateTimer = 0.28;
+              e.vx = e.facing * (540 + st.index * 26);
+              SFX.dash();
+              SFX.slash(3);
+              state.afterimages.push({
+                spriteKey: "enemy_cybershadow_atk",
+                x: ex,
+                y: e.y + e.h,
+                facing: e.facing,
+                life: 0.22,
+                maxLife: 0.22,
+                tint: "shadow",
+              });
+              state.slashArcs.push({
+                x: ex + e.facing * 44,
+                y: e.y + e.h * 0.44,
+                facing: e.facing,
+                radius: 74,
+                step: 3,
+                style: "cross",
+                life: 0.22,
+                maxLife: 0.22,
+                color: "#56e8ff",
+              });
+              spawnBurst(ex + e.facing * 46, e.y + e.h * 0.44, "#56e8ff", 10, 230);
+            }
           } else if (e.type === "enforcer") {
-            // Heavy Enforcer: Kinetic Hammer Cleave or Ground Shockwave Slam!
-            if (e.attackKind === "hammer_slam") {
+            // Heavy Enforcer: Riot Shield Bash, Kinetic Hammer Crush, or Seismic Kinetic Slam!
+            if (e.attackKind === "shield_bash") {
               e.stateTimer = 0.36;
-              addShake(9);
+              e.vx = e.facing * (410 + st.index * 16);
+              e.shieldFlashTimer = 0.36;
+              SFX.dash();
+              SFX.block();
+              addShake(5);
+              spawnBurst(ex + e.facing * 34, ey, "#56e8ff", 14, 250);
+              spawnDust(ex, e.y + e.h, e.facing);
+            } else if (e.attackKind === "hammer_slam") {
+              e.stateTimer = 0.38;
+              addShake(10);
               SFX.hit(true);
-              spawnBurst(ex + e.facing * 36, e.y + e.h, "#f5b841", 16, 280);
-              spawnBurst(ex + e.facing * 36, e.y + e.h, "#56e8ff", 8, 220);
-              const swSpd = 385 + st.index * 20;
+              spawnBurst(ex + e.facing * 38, e.y + e.h, "#f5b841", 18, 300);
+              spawnBurst(ex + e.facing * 38, e.y + e.h, "#56e8ff", 10, 230);
+              spawnDust(ex + e.facing * 34, e.y + e.h, e.facing);
+              const swSpd = 395 + st.index * 20;
               state.shockwaves.push({
-                x: ex + e.facing * 30,
+                x: ex + e.facing * 32,
                 y: e.y + e.h,
                 vx: e.facing * swSpd,
-                life: 1.35,
-                w: 36,
-                h: 36,
-                dmg: 17,
+                life: 1.4,
+                w: 38,
+                h: 38,
+                dmg: 18,
               });
             } else {
               e.stateTimer = 0.32;
@@ -4492,48 +4699,44 @@
                 x: ex + e.facing * 52,
                 y: e.y + e.h * 0.48,
                 facing: e.facing,
-                radius: 92,
+                radius: 94,
                 step: 5,
                 style: "arc",
                 life: 0.24,
                 maxLife: 0.24,
                 color: "#f5b841",
               });
-              spawnBurst(ex + e.facing * 58, e.y + e.h * 0.5, "#ffe17d", 11, 240);
+              spawnBurst(ex + e.facing * 58, e.y + e.h * 0.5, "#ffe17d", 12, 250);
             }
           } else if (e.type === "overwatch") {
-            // Tech Overwatch: SMG 2-round burst (duckable!) OR Recon Drone aerial pulse bolt!
-            if (e.attackKind === "drone_shot") {
-              e.stateTimer = 0.26;
-              const droneX = ex + e.facing * 18;
-              const droneY = e.y - 10;
-              const ang = Math.atan2(py - droneY, px - droneX);
-              const spd = 460 + st.index * 26;
-              state.projectiles.push({
-                id: state.nextEntityId++,
-                owner: "enemy",
-                kind: "drone_bolt",
-                x: droneX,
-                y: droneY,
-                vx: Math.cos(ang) * spd,
-                vy: Math.sin(ang) * spd,
-                r: 10,
-                rot: ang,
-                dmg: 13,
-                life: 2.5,
-                parried: false,
-              });
-              spawnBurst(droneX, droneY, "#56e8ff", 8, 180);
-              SFX.zap();
-            } else {
+            // Tech Overwatch: 3-Round SMG Burst, 2-Round Recon Drone Volley, OR Tactical Ally Overclock!
+            if (e.attackKind === "drone_buff") {
+              e.stateTimer = 0.36;
+              e.supportCooldown = 6.5;
+              const ally = state.enemies.find(
+                (o) => !o.dead && o.id !== e.id && o.type !== "overwatch" && o.overclockTimer <= 0.5
+              );
+              if (ally) {
+                ally.overclockTimer = 5.0;
+                e.supportTargetId = ally.id;
+                e.supportBeamTimer = 0.85;
+                SFX.comms();
+                spawnBurst(ally.x + ally.w / 2, ally.y + ally.h * 0.45, "#56e8ff", 14, 240);
+                spawnFloatText(ally.x + ally.w / 2, ally.y - 18, "OVERCLOCK!", "#56e8ff", 15);
+              }
+            } else if (e.attackKind === "drone_shot") {
               e.stateTimer = 0.34;
               e.burstShotsLeft = 2;
+              e.burstTimer = 0;
+            } else {
+              e.stateTimer = 0.38;
+              e.burstShotsLeft = 3;
               e.burstTimer = 0;
             }
           } else if (e.type === "kunai") {
             e.stateTimer = 0.22;
             const ang = Math.atan2(py - (e.y + e.h * 0.38), px - ex);
-            const spd = 480 + st.index * 35;
+            const spd = 490 + st.index * 35;
             state.projectiles.push({
               id: state.nextEntityId++,
               owner: "enemy",
@@ -4553,10 +4756,20 @@
             if (e.attackKind === "cleave" || e.attackKind === "charge") {
               const isCharge = e.attackKind === "charge";
               e.stateTimer = isCharge ? 0.36 : 0.32;
-              e.vx = e.facing * (isCharge ? 540 + st.index * 32 : 340 + st.index * 20);
+              e.vx = e.facing * (isCharge ? 560 + st.index * 32 : 340 + st.index * 20);
               SFX.slash(4);
               addShake(isCharge ? 6 : 8);
-              // Massive Oni Shogun crimson-gold sword cleave arc!
+              if (isCharge) {
+                state.afterimages.push({
+                  spriteKey: "enemy_boss_atk",
+                  x: ex,
+                  y: e.y + e.h,
+                  facing: e.facing,
+                  life: 0.24,
+                  maxLife: 0.24,
+                  tint: "crimson",
+                });
+              }
               state.slashArcs.push({
                 x: ex + e.facing * 64,
                 y: e.y + e.h * 0.46,
@@ -4571,19 +4784,21 @@
               spawnBurst(ex + e.facing * 72, e.y + e.h * 0.48, "#ffe17d", 12, 240);
               spawnBurst(ex + e.facing * 72, e.y + e.h * 0.48, "#ff3b2f", 10, 210);
             } else if (e.attackKind === "slam") {
-              e.stateTimer = 0.34;
+              e.stateTimer = 0.36;
+              e.vy = -210;
               addShake(11);
               SFX.hit(true);
-              spawnBurst(ex, e.y + e.h, "#f5a453", 18, 300);
-              const swSpd = 420 + st.index * 25;
+              spawnBurst(ex, e.y + e.h, "#f5a453", 20, 310);
+              const swSpd = (e.bossPhase2 ? 470 : 420) + st.index * 25;
               state.shockwaves.push(
                 { x: ex - 20, y: e.y + e.h, vx: -swSpd, life: 1.5, w: 34, h: 38, dmg: 18 },
                 { x: ex + 20, y: e.y + e.h, vx: swSpd, life: 1.5, w: 34, h: 38, dmg: 18 }
               );
             } else {
-              e.stateTimer = 0.28;
+              e.stateTimer = 0.3;
+              e.vx = -e.facing * 180; // Graceful shinobi backstep while fanning kunai!
               const baseAng = Math.atan2(py - (e.y + e.h * 0.42), px - ex);
-              const spread = st.index >= 3 ? [-0.3, -0.15, 0, 0.15, 0.3] : [-0.22, 0, 0.22];
+              const spread = st.index >= 3 || e.bossPhase2 ? [-0.3, -0.15, 0, 0.15, 0.3] : [-0.22, 0, 0.22];
               spread.forEach((offset) => {
                 const a = baseAng + offset;
                 state.projectiles.push({
@@ -4607,45 +4822,75 @@
         }
       } else if (e.state === "attack") {
         e.stateTimer -= dt;
-        e.vx *= Math.pow(0.08, dt);
+        const keepMomentum =
+          (e.type === "enforcer" && e.attackKind === "shield_bash") ||
+          (e.type === "boss" && e.attackKind === "charge");
+        e.vx *= Math.pow(keepMomentum ? 0.45 : 0.08, dt);
 
-        // Tech Overwatch sequential 2-round SMG plasma burst (head height so ducking dodges cleanly!)
+        // Tech Overwatch sequential 3-round SMG burst OR 2-round Recon Drone plasma volley!
         if (e.type === "overwatch" && e.burstShotsLeft > 0) {
           e.burstTimer -= dt;
           if (e.burstTimer <= 0) {
             e.burstShotsLeft--;
-            e.burstTimer = 0.14;
-            const spd = 560 + st.index * 26;
-            const shotY = e.y + 30; // Chest/head level: ducking clears right underneath!
-            state.projectiles.push({
-              id: state.nextEntityId++,
-              owner: "enemy",
-              kind: "laser",
-              x: ex + e.facing * 32,
-              y: shotY,
-              vx: e.facing * spd,
-              vy: 0,
-              r: 9,
-              rot: e.facing === 1 ? 0 : Math.PI,
-              dmg: 11,
-              life: 2.2,
-              parried: false,
-            });
-            spawnBurst(ex + e.facing * 34, shotY, "#ffb347", 5, 140);
-            SFX.shuriken();
+            if (e.attackKind === "drone_shot") {
+              e.burstTimer = 0.15;
+              const droneX = ex + e.facing * 18;
+              const droneY = e.y - 8;
+              const ang = Math.atan2(py - droneY, px - droneX);
+              const spd = 470 + st.index * 26;
+              state.projectiles.push({
+                id: state.nextEntityId++,
+                owner: "enemy",
+                kind: "drone_bolt",
+                x: droneX,
+                y: droneY,
+                vx: Math.cos(ang) * spd,
+                vy: Math.sin(ang) * spd,
+                r: 10,
+                rot: ang,
+                dmg: 12,
+                life: 2.5,
+                parried: false,
+              });
+              spawnBurst(droneX, droneY, "#56e8ff", 7, 170);
+              SFX.zap();
+            } else {
+              e.burstTimer = 0.105;
+              const spd = 570 + st.index * 26;
+              const shotY = e.y + 30; // Standing chest/head level -> ducking clears cleanly underneath!
+              state.projectiles.push({
+                id: state.nextEntityId++,
+                owner: "enemy",
+                kind: "laser",
+                x: ex + e.facing * 32,
+                y: shotY,
+                vx: e.facing * spd,
+                vy: 0,
+                r: 9,
+                rot: e.facing === 1 ? 0 : Math.PI,
+                dmg: 10,
+                life: 2.2,
+                parried: false,
+              });
+              spawnBurst(ex + e.facing * 34, shotY, "#ffb347", 5, 145);
+              SFX.shuriken();
+            }
           }
         }
 
         const isBossSword = e.type === "boss" && (e.attackKind === "charge" || e.attackKind === "cleave");
-        const isEnforcerHit = e.type === "enforcer" && e.attackKind === "hammer_cleave";
+        const isEnforcerHit = e.type === "enforcer" && (e.attackKind === "hammer_cleave" || e.attackKind === "shield_bash");
+        const isGruntMelee = e.type === "grunt" && e.attackKind !== "sidearm_shot";
         const isMeleeAttacker =
-          e.type === "ronin" || e.type === "grunt" || e.type === "cybershadow" || isEnforcerHit || isBossSword;
+          e.type === "ronin" || isGruntMelee || e.type === "cybershadow" || isEnforcerHit || isBossSword;
         if (isMeleeAttacker && !e.attackHitDone) {
           const reach =
             e.type === "boss"
               ? 112
               : e.type === "enforcer"
-              ? 98
+              ? e.attackKind === "shield_bash"
+                ? 76
+                : 98
               : e.type === "cybershadow"
               ? 84
               : e.type === "grunt"
@@ -4658,13 +4903,15 @@
               e.type === "boss"
                 ? 22
                 : e.type === "enforcer"
-                ? 20
+                ? e.attackKind === "shield_bash"
+                  ? 16
+                  : 21
                 : e.type === "cybershadow"
                 ? 15
                 : e.type === "grunt"
                 ? 13
                 : 14;
-            damagePlayer(atkDmg, e.facing, null, {
+            damagePlayer(atkDmg, e.facing, e.attackKind === "shield_bash" ? "SHIELD BASH!" : null, {
               sourceEnemy: e,
               isHeavy: e.type === "boss" || e.type === "enforcer",
             });
@@ -4672,28 +4919,41 @@
         }
 
         if (e.stateTimer <= 0) {
-          // Ronin & Cyber-Shadow occasionally chain a rapid 2nd strike when player stays close!
+          // Ronin, Cyber-Shadow, and Shock-Baton Grunt can chain a rapid 2nd combo strike!
           if (
-            (e.type === "ronin" || e.type === "cybershadow") &&
+            (e.type === "ronin" || e.type === "cybershadow" || (e.type === "grunt" && e.attackKind !== "sidearm_shot")) &&
             !e.chainedSwing &&
             distX < 120 &&
             Math.abs(dy) < 84 &&
-            Math.random() < (e.type === "cybershadow" ? 0.44 : 0.32) + st.index * 0.06
+            Math.random() < (e.type === "cybershadow" ? 0.45 : e.type === "grunt" ? 0.3 : 0.34) + st.index * 0.05
           ) {
             e.chainedSwing = true;
+            e.attackKind = e.type === "cybershadow" ? "kama_slash" : e.type === "grunt" ? "baton_strike" : "katana_slash";
             e.state = "windup";
             e.stateTimer = e.type === "cybershadow" ? 0.18 : 0.22;
+          } else if (e.type === "cybershadow" && e.onGround && e.evadeCooldown <= 0 && Math.random() < 0.48) {
+            // Agile Skirmisher Acrobatic Backflip Evade after combo!
+            e.chainedSwing = false;
+            e.state = "evade";
+            e.stateTimer = 0.44;
+            e.evadeCooldown = 2.6;
+            e.spinDir = -e.facing;
+            e.vx = -e.facing * 330;
+            e.vy = -510;
+            e.onGround = false;
+            spawnDust(ex, e.y + e.h, -e.facing);
+            SFX.jump();
           } else {
             e.chainedSwing = false;
             e.state = "recover";
             e.stateTimer =
               e.type === "boss"
-                ? Math.max(0.34, 0.5 - st.index * 0.04)
+                ? Math.max(0.26, (e.bossPhase2 ? 0.38 : 0.48) - st.index * 0.04)
                 : e.type === "enforcer"
-                ? 0.52
+                ? 0.5
                 : e.type === "cybershadow"
-                ? 0.28
-                : 0.38;
+                ? 0.26
+                : 0.36;
           }
         }
       } else if (e.state === "recover") {
@@ -4703,17 +4963,19 @@
           e.state = "chase";
           e.aiCooldown =
             e.type === "boss"
-              ? Math.max(0.34, 0.5 - st.index * 0.04)
+              ? Math.max(0.28, (e.bossPhase2 ? 0.38 : 0.48) - st.index * 0.04)
               : e.type === "enforcer"
-              ? 0.58 + Math.random() * 0.3
+              ? 0.55 + Math.random() * 0.28
               : e.type === "cybershadow"
-              ? 0.28 + Math.random() * 0.25
-              : 0.36 + Math.random() * 0.34;
+              ? 0.26 + Math.random() * 0.24
+              : 0.35 + Math.random() * 0.32;
         }
       } else {
         e.facing = dx >= 0 ? 1 : -1;
+        const stealthBoost = e.type === "cybershadow" && e.stealthTimer > 0 ? 1.22 : 1.0;
+        const phase2Boost = e.type === "boss" && e.bossPhase2 ? 1.15 : 1.0;
         const speed =
-          e.type === "boss"
+          (e.type === "boss"
             ? 225 + st.index * 16
             : e.type === "enforcer"
             ? 148 + st.index * 10
@@ -4725,62 +4987,133 @@
             ? 232 + st.index * 15
             : e.type === "kunai"
             ? 215
-            : 245 + st.index * 18;
+            : 245 + st.index * 18) *
+          overclockMult *
+          stealthBoost *
+          phase2Boost;
 
-        if (e.type === "kunai" || e.type === "overwatch") {
-          const minDist = e.type === "overwatch" ? 210 : 185;
-          const maxDist = e.type === "overwatch" ? 450 : 420;
-          if (distX < minDist) e.vx = -e.facing * speed;
-          else if (distX > maxDist) e.vx = e.facing * speed;
+        if (e.type === "kunai") {
+          // Kunai Sniper: Agile Back-Vault with Airborne 2-Kunai Fan when player closes in!
+          if (distX < 125 && e.onGround && e.evadeCooldown <= 0) {
+            e.state = "evade";
+            e.stateTimer = 0.48;
+            e.attackHitDone = false;
+            e.evadeCooldown = 2.8;
+            e.spinDir = -e.facing;
+            e.vx = -e.facing * 310;
+            e.vy = -520;
+            e.onGround = false;
+            spawnDust(ex, e.y + e.h, -e.facing);
+            SFX.jump();
+          } else if (distX < 190) {
+            e.vx = -e.facing * speed;
+          } else if (distX > 420) {
+            e.vx = e.facing * speed;
+          } else {
+            e.vx *= Math.pow(0.05, dt);
+            if (e.aiCooldown <= 0) {
+              e.attackKind = "kunai_throw";
+              e.stateTimer = Math.max(0.32, 0.42 - st.index * 0.02);
+              e.state = "windup";
+            }
+          }
+        } else if (e.type === "overwatch") {
+          // Tech Overwatch: Tactical Strafe Kiting + Ally Overclock Support + SMG / Recon Drone!
+          const hasUnbuffedAlly =
+            e.supportCooldown <= 0 &&
+            state.enemies.some((o) => !o.dead && o.id !== e.id && o.type !== "overwatch" && o.overclockTimer <= 0.5);
+          if (distX < 200) e.vx = -e.facing * speed;
+          else if (distX > 450) e.vx = e.facing * speed;
           else {
             e.vx *= Math.pow(0.05, dt);
             if (e.aiCooldown <= 0) {
-              if (e.type === "overwatch") {
-                e.attackKind = Math.random() < 0.56 ? "smg_burst" : "drone_shot";
-                e.stateTimer = Math.max(0.32, 0.42 - st.index * 0.015);
+              if (hasUnbuffedAlly && Math.random() < 0.36) {
+                e.attackKind = "drone_buff";
+                e.stateTimer = 0.32;
               } else {
-                e.stateTimer = Math.max(0.34, 0.44 - st.index * 0.02);
+                e.attackKind = Math.random() < 0.54 ? "smg_burst" : "drone_shot";
+                e.stateTimer = Math.max(0.34, 0.44 - st.index * 0.015);
               }
               e.state = "windup";
             }
           }
-        } else if (e.type === "ronin" || e.type === "grunt") {
-          const engageDist = e.type === "grunt" ? 90 : 98;
-          if (distX > engageDist) e.vx = e.facing * speed;
-          else {
-            e.vx *= Math.pow(0.06, dt);
-            if (e.aiCooldown <= 0 && Math.abs(dy) < 92) {
+        } else if (e.type === "grunt") {
+          // Syndicate Grunt: Shock Baton close combat + Tactical Sidearm shot at mid-range!
+          if (distX > 92) {
+            e.vx = e.facing * speed;
+            if (distX >= 165 && distX <= 340 && Math.abs(dy) < 62 && e.aiCooldown <= 0 && Math.random() < 0.04) {
+              e.attackKind = "sidearm_shot";
               e.chainedSwing = false;
               e.state = "windup";
-              e.stateTimer = Math.max(0.28, (e.type === "grunt" ? 0.34 : 0.36) - st.index * 0.015);
+              e.stateTimer = 0.38;
+            }
+          } else {
+            e.vx *= Math.pow(0.06, dt);
+            if (e.aiCooldown <= 0 && Math.abs(dy) < 92) {
+              e.attackKind = "baton_strike";
+              e.chainedSwing = false;
+              e.state = "windup";
+              e.stateTimer = Math.max(0.28, 0.34 - st.index * 0.015);
+            }
+          }
+        } else if (e.type === "ronin") {
+          // Syndicate Ronin: Iaido Lunge Draw from mid-range + 2-hit Katana Combo up close!
+          if (distX > 98) {
+            e.vx = e.facing * speed;
+            if (distX >= 120 && distX <= 205 && Math.abs(dy) < 76 && e.aiCooldown <= 0 && Math.random() < 0.05) {
+              e.attackKind = "iaido_lunge";
+              e.chainedSwing = false;
+              e.state = "windup";
+              e.stateTimer = 0.34;
+            }
+          } else {
+            e.vx *= Math.pow(0.06, dt);
+            if (e.aiCooldown <= 0 && Math.abs(dy) < 92) {
+              e.attackKind = "katana_slash";
+              e.chainedSwing = false;
+              e.state = "windup";
+              e.stateTimer = Math.max(0.28, 0.36 - st.index * 0.015);
             }
           }
         } else if (e.type === "cybershadow") {
-          if (distX > 118) {
+          // Cyber-Shadow: Activate Optical Stealth Cloak when closing from range!
+          if (e.stealthTimer <= 0 && e.stealthCooldown <= 0 && distX > 155) {
+            e.stealthTimer = 2.6;
+            e.stealthCooldown = 5.2;
+            spawnBurst(ex, ey, "#56e8ff", 9, 175);
+            SFX.blip();
+          }
+          if (distX > 115) {
             e.vx = e.facing * speed;
-            // Stealth dash lunge from mid-range!
-            if (distX < 250 && Math.abs(dy) < 88 && e.aiCooldown <= 0) {
+            if (distX < 285 && Math.abs(dy) < 90 && e.aiCooldown <= 0) {
               e.chainedSwing = false;
+              e.attackKind = distX > 150 && Math.random() < 0.56 ? "blink_slash" : "kama_slash";
               e.state = "windup";
-              e.stateTimer = 0.24;
+              e.stateTimer = e.attackKind === "blink_slash" ? 0.3 : 0.24;
             }
           } else {
             e.vx *= Math.pow(0.06, dt);
             if (e.aiCooldown <= 0 && Math.abs(dy) < 92) {
               e.chainedSwing = false;
+              e.attackKind = "kama_slash";
               e.state = "windup";
               e.stateTimer = 0.23;
             }
           }
         } else if (e.type === "enforcer") {
-          if (distX > 116) e.vx = e.facing * speed;
+          if (distX > 114) e.vx = e.facing * speed;
           else e.vx *= Math.pow(0.05, dt);
           if (e.aiCooldown <= 0 && Math.abs(dy) < 115) {
-            if (distX < 138 && Math.random() < 0.62) {
+            const roll = Math.random();
+            if (distX < 138 && roll < 0.5) {
               e.attackKind = "hammer_cleave";
               e.stateTimer = 0.46;
               e.state = "windup";
-            } else if (distX < 265) {
+            } else if (e.shieldBrokenTimer <= 0 && distX >= 100 && distX < 245 && roll < 0.78) {
+              e.attackKind = "shield_bash";
+              e.stateTimer = 0.42;
+              e.state = "windup";
+            } else if (distX < 285) {
               e.attackKind = "hammer_slam";
               e.stateTimer = 0.52;
               e.state = "windup";
@@ -4791,18 +5124,18 @@
           else e.vx *= Math.pow(0.05, dt);
           if (e.aiCooldown <= 0) {
             const roll = Math.random();
-            if (distX < 155 && roll < 0.48) {
+            if (distX < 155 && roll < 0.45) {
               e.attackKind = "cleave";
-              e.stateTimer = 0.44;
-            } else if (distX < 250 && roll < 0.72) {
+              e.stateTimer = e.bossPhase2 ? 0.38 : 0.44;
+            } else if (distX < 260 && roll < 0.72) {
               e.attackKind = "charge";
-              e.stateTimer = 0.44;
-            } else if (roll < 0.87) {
+              e.stateTimer = e.bossPhase2 ? 0.38 : 0.44;
+            } else if (roll < 0.88) {
               e.attackKind = "slam";
-              e.stateTimer = 0.5;
+              e.stateTimer = e.bossPhase2 ? 0.44 : 0.5;
             } else {
               e.attackKind = "fan";
-              e.stateTimer = 0.46;
+              e.stateTimer = 0.44;
             }
             e.state = "windup";
           }
@@ -6438,11 +6771,40 @@
   }
 
   function drawEnemies() {
+    const p = state.player;
+    const px = p.x + p.w / 2;
+    const py = p.y + p.h / 2;
+
     for (let i = 0; i < state.enemies.length; i++) {
       const e = state.enemies[i];
       const cx = e.x + e.w / 2;
       const footY = e.y + e.h;
-      drawGroundShadow(cx, footY, e.type === "boss" ? 38 : e.type === "enforcer" ? 34 : 25);
+      const isCloaked = e.type === "cybershadow" && e.stealthTimer > 0;
+      if (!isCloaked) {
+        drawGroundShadow(cx, footY, e.type === "boss" ? 38 : e.type === "enforcer" ? 34 : 25);
+      }
+
+      // Boss Phase 2 pulsing crimson-gold battle aura under feet
+      if (e.type === "boss" && e.bossPhase2) {
+        ctx.save();
+        ctx.strokeStyle = `rgba(255, 195, 72, ${0.42 + Math.sin(state.time * 12) * 0.2})`;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(cx, footY, 44 + Math.sin(state.time * 10) * 4, 10, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Tech Overwatch Ally Overclock Aura!
+      if (e.overclockTimer > 0) {
+        ctx.save();
+        ctx.strokeStyle = `rgba(86, 232, 255, ${0.55 + Math.sin(state.time * 16) * 0.22})`;
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.ellipse(cx, footY, 30 + Math.sin(state.time * 14) * 3, 8, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
 
       const isMoving = e.onGround && Math.abs(e.vx) > 35;
       const strideFrame = Math.floor(e.runAnim || 0) % 2;
@@ -6452,16 +6814,18 @@
       let rotation = 0;
       let scaleX = 1;
       let scaleY = 1;
+      let alpha = 1;
+      let tint = e.flashTimer > 0 ? "flash" : null;
 
       if (e.type === "boss") {
         if (e.state === "windup") {
           key = "enemy_boss_windup";
-          rotation = -0.07;
-          scaleY = 1.04;
-          bobY = 0;
+          rotation = e.attackKind === "charge" ? 0.08 : -0.07;
+          scaleY = e.attackKind === "charge" ? 0.94 : 1.05;
+          bobY = e.attackKind === "charge" ? 4 : 0;
         } else if (e.state === "attack") {
           key = "enemy_boss_atk";
-          rotation = 0.09;
+          rotation = e.attackKind === "fan" ? -0.06 : 0.09;
           scaleX = 1.06;
           scaleY = 0.95;
           bobY = 2;
@@ -6474,46 +6838,62 @@
         }
       } else if (e.type === "enforcer") {
         // Heavy Enforcer: towering Kinetic Hammer & Cyan Energy Riot Shield brute!
-        if (e.state === "windup") {
+        if (e.attackKind === "shield_bash" && (e.state === "windup" || e.state === "attack")) {
+          key = "enemy_enforcer_idle";
+          rotation = e.state === "windup" ? -0.05 : 0.12;
+          scaleX = e.state === "attack" ? 1.08 : 0.98;
+          scaleY = e.state === "attack" ? 0.94 : 0.96;
+          bobY = 3;
+        } else if (e.state === "windup") {
           key = "enemy_enforcer_atk";
-          rotation = -0.06;
-          scaleY = 1.04;
+          rotation = -0.07;
+          scaleY = 1.05;
           bobY = 0;
         } else if (e.state === "attack") {
           key = "enemy_enforcer_atk";
-          rotation = 0.1;
+          rotation = 0.11;
           scaleX = 1.06;
           scaleY = 0.95;
           bobY = 2;
         } else {
           key = "enemy_enforcer_idle";
           if (isMoving) {
-            bobY = Math.abs(Math.sin((e.runAnim || 0) * Math.PI)) * -3.2;
-            rotation = 0.035;
+            bobY = Math.abs(Math.sin((e.runAnim || 0) * Math.PI)) * -3.6;
+            rotation = 0.04;
           }
         }
       } else if (e.type === "cybershadow") {
-        // Cyber-Shadow: hooded stealth ninja with crimson scarf & twin glowing cyan Cyber-Kama!
-        if (e.state === "windup") {
+        // Cyber-Shadow: hooded stealth ninja with optical cloak, Shadow Blink & acrobatic backflip!
+        if (isCloaked) {
+          alpha = 0.28 + Math.sin(state.time * 24) * 0.06;
+          if (!tint) tint = "shadow";
+        }
+        if (e.state === "evade") {
+          key = "enemy_cybershadow_atk";
+          rotation = -0.34 + Math.sin(state.time * 28) * 0.12;
+          scaleX = 0.94;
+          scaleY = 0.92;
+          bobY = -4;
+        } else if (e.state === "windup") {
           key = "enemy_cybershadow_idle";
-          rotation = -0.1;
-          scaleY = 0.94;
-          bobY = 3;
+          rotation = e.attackKind === "blink_slash" ? 0.14 : -0.1;
+          scaleY = e.attackKind === "blink_slash" ? 0.88 : 0.94;
+          bobY = 4;
         } else if (e.state === "attack") {
           key = "enemy_cybershadow_atk";
           rotation = 0.11;
-          scaleX = 1.07;
+          scaleX = 1.08;
           scaleY = 0.95;
           bobY = 1;
         } else {
           key = "enemy_cybershadow_idle";
           if (isMoving) {
-            bobY = Math.sin((e.runAnim || 0) * Math.PI * 1.15) * -4.6;
-            rotation = 0.08;
+            bobY = Math.sin((e.runAnim || 0) * Math.PI * 1.18) * -4.8;
+            rotation = isCloaked ? 0.12 : 0.08;
           }
         }
       } else if (e.type === "overwatch") {
-        // Tech Overwatch: AR visor specialist with SMG & hovering Recon Drone!
+        // Tech Overwatch: AR visor specialist with SMG, Recon Drone & Ally Overclock!
         if (e.state === "attack" || e.state === "windup") {
           key = "enemy_overwatch_atk";
           rotation = e.state === "windup" ? -0.04 : 0.04;
@@ -6522,12 +6902,17 @@
           key = "enemy_overwatch_idle";
           if (isMoving) {
             bobY = Math.sin((e.runAnim || 0) * Math.PI) * -3.4;
-            rotation = Math.sign(e.vx) === e.facing ? 0.05 : -0.05;
+            rotation = Math.sign(e.vx) === e.facing ? 0.05 : -0.06;
           }
         }
       } else if (e.type === "grunt") {
-        // Syndicate Grunt: armored patrol with red visor & electric shock baton!
-        if (e.state === "windup") {
+        // Syndicate Grunt: Shock Baton melee OR Tactical Sidearm aim!
+        if (e.attackKind === "sidearm_shot" && (e.state === "windup" || e.state === "attack")) {
+          key = "enemy_grunt_idle";
+          rotation = e.state === "attack" ? -0.05 : 0.03;
+          scaleX = 1.02;
+          bobY = 0;
+        } else if (e.state === "windup") {
           key = "enemy_grunt_atk";
           rotation = -0.08;
           scaleY = 1.04;
@@ -6547,7 +6932,12 @@
         }
       } else if (e.type === "kunai") {
         key = "enemy_kunai";
-        if (e.state === "windup") {
+        if (e.state === "evade") {
+          rotation = -0.34 + Math.sin(state.time * 26) * 0.12;
+          scaleX = 0.94;
+          scaleY = 0.92;
+          bobY = -4;
+        } else if (e.state === "windup") {
           rotation = -0.1;
           bobY = 2;
         } else if (e.state === "attack") {
@@ -6558,12 +6948,12 @@
           rotation = Math.sign(e.vx) === e.facing ? 0.07 : -0.06;
         }
       } else {
-        // Syndicate Ronin: full 2-frame sprint stride -> overhead sword wind-up -> lunging katana slash!
+        // Syndicate Ronin: full 2-frame sprint stride -> Iaido crouch / overhead wind-up -> lunging katana slash!
         if (e.state === "windup") {
-          key = "enemy_ronin_windup";
-          rotation = -0.08;
-          scaleY = 1.05;
-          bobY = 0;
+          key = e.attackKind === "iaido_lunge" ? "enemy_ronin_idle" : "enemy_ronin_windup";
+          rotation = e.attackKind === "iaido_lunge" ? 0.14 : -0.08;
+          scaleY = e.attackKind === "iaido_lunge" ? 0.9 : 1.05;
+          bobY = e.attackKind === "iaido_lunge" ? 5 : 0;
         } else if (e.state === "attack") {
           key = "enemy_ronin_atk";
           rotation = 0.1;
@@ -6588,57 +6978,178 @@
         rotation,
         scaleX,
         scaleY,
-        tint: e.flashTimer > 0 ? "flash" : null,
+        alpha,
+        tint,
       });
 
-      // Heavy Enforcer active frontal Energy Riot Shield shimmer
-      if (e.type === "enforcer" && (e.state === "chase" || e.state === "windup" || e.shieldFlashTimer > 0)) {
-        const sx = cx + e.facing * 32;
-        const sy = e.y + e.h * 0.48;
-        const alpha = e.shieldFlashTimer > 0 ? 0.72 : 0.24 + Math.sin(state.time * 7) * 0.06;
+      // Cyber-Shadow glowing cyan visor eyes peeking through optical stealth cloak!
+      if (isCloaked) {
         ctx.save();
-        ctx.globalAlpha = alpha;
-        ctx.strokeStyle = "#56e8ff";
-        ctx.fillStyle = "rgba(86, 232, 255, 0.22)";
-        ctx.lineWidth = e.shieldFlashTimer > 0 ? 4 : 2.2;
+        ctx.fillStyle = "#56e8ff";
+        ctx.shadowColor = "#56e8ff";
+        ctx.shadowBlur = 8;
         ctx.beginPath();
-        ctx.roundRect(sx - 6, sy - 36, 12, 72, 6);
+        ctx.arc(cx + e.facing * 8, e.y + 18, 2.6, 0, Math.PI * 2);
+        ctx.arc(cx + e.facing * 14, e.y + 18, 2.2, 0, Math.PI * 2);
         ctx.fill();
-        ctx.stroke();
         ctx.restore();
       }
 
+      // Tech Overwatch hovering Recon Drone Scanner Cone + Tactical Ally Overclock Uplink Beam!
+      if (e.type === "overwatch") {
+        const droneX = cx + e.facing * 18;
+        const droneY = e.y - 8;
+        if (e.supportBeamTimer > 0 && e.supportTargetId !== null) {
+          const ally = state.enemies.find((o) => !o.dead && o.id === e.supportTargetId);
+          if (ally) {
+            const ax = ally.x + ally.w / 2;
+            const ay = ally.y + ally.h * 0.4;
+            ctx.save();
+            ctx.strokeStyle = "rgba(86, 232, 255, 0.85)";
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(droneX, droneY);
+            ctx.lineTo(ax, ay);
+            ctx.stroke();
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(droneX, droneY);
+            ctx.lineTo(ax, ay);
+            ctx.stroke();
+            ctx.restore();
+          }
+        } else if (e.state === "chase") {
+          // Sweeping cyan recon scanner cone from drone
+          const sweep = Math.sin(state.time * 3.5) * 0.16;
+          ctx.save();
+          ctx.translate(droneX, droneY);
+          ctx.scale(e.facing, 1);
+          ctx.rotate(sweep);
+          const grad = ctx.createLinearGradient(0, 0, 120, 45);
+          grad.addColorStop(0, "rgba(86, 232, 255, 0.24)");
+          grad.addColorStop(1, "rgba(86, 232, 255, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(130, 12);
+          ctx.lineTo(118, 64);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      // Heavy Enforcer active frontal Energy Riot Shield shimmer OR Shield Bash energy ram barrier!
+      if (e.type === "enforcer") {
+        const isBash = e.attackKind === "shield_bash" && (e.state === "windup" || e.state === "attack");
+        if (e.shieldBrokenTimer <= 0 && (e.state === "chase" || e.state === "windup" || isBash || e.shieldFlashTimer > 0)) {
+          const sx = cx + e.facing * (isBash ? 38 : 32);
+          const sy = e.y + e.h * 0.48;
+          const alphaS = isBash ? 0.85 : e.shieldFlashTimer > 0 ? 0.75 : 0.26 + Math.sin(state.time * 7) * 0.06;
+          ctx.save();
+          ctx.globalAlpha = alphaS;
+          ctx.strokeStyle = isBash ? "#d2fbff" : "#56e8ff";
+          ctx.fillStyle = isBash ? "rgba(86, 232, 255, 0.38)" : "rgba(86, 232, 255, 0.22)";
+          ctx.lineWidth = isBash ? 4.5 : e.shieldFlashTimer > 0 ? 4 : 2.2;
+          if (isBash) {
+            ctx.translate(cx + e.facing * 20, sy);
+            ctx.scale(e.facing, 1);
+            ctx.beginPath();
+            ctx.arc(0, 0, 48, -Math.PI * 0.44, Math.PI * 0.44);
+            ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.roundRect(sx - 6, sy - 36, 12, 72, 6);
+            ctx.fill();
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+      }
+
       if (e.state === "windup") {
-        // Weapon glint / laser lock telegraph!
-        if (e.type === "ronin" || e.type === "boss" || e.type === "enforcer" || e.type === "grunt" || e.type === "cybershadow") {
+        // Skill-accurate weapon glint, kinetic charge ring, or laser lock telegraph!
+        if (e.type === "grunt" && e.attackKind === "sidearm_shot") {
+          // Syndicate Grunt Sidearm red tactical laser sight!
+          ctx.save();
+          ctx.strokeStyle = "rgba(255, 72, 72, 0.72)";
+          ctx.lineWidth = 2;
+          ctx.setLineDash([7, 5]);
+          ctx.beginPath();
+          ctx.moveTo(cx + e.facing * 26, e.y + 30);
+          ctx.lineTo(cx + e.facing * 260, e.y + 30);
+          ctx.stroke();
+          ctx.restore();
+        } else if (e.type === "overwatch") {
+          if (e.attackKind === "drone_shot") {
+            // Recon Drone cyan target-lock beam aimed directly at player!
+            const droneX = cx + e.facing * 18;
+            const droneY = e.y - 8;
+            ctx.save();
+            ctx.strokeStyle = "rgba(86, 232, 255, 0.75)";
+            ctx.lineWidth = 2;
+            ctx.setLineDash([6, 5]);
+            ctx.beginPath();
+            ctx.moveTo(droneX, droneY);
+            ctx.lineTo(px, py);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.strokeStyle = "#56e8ff";
+            ctx.beginPath();
+            ctx.arc(px, py, 12 + Math.sin(state.time * 30) * 2.5, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          } else if (e.attackKind === "drone_buff") {
+            // Wrist holo-pad cyan pulse ring
+            ctx.save();
+            ctx.strokeStyle = "#56e8ff";
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(cx + e.facing * 18, e.y - 8, 15 + Math.sin(state.time * 28) * 4, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          } else {
+            // SMG chest-height amber sight laser (duck underneath!)
+            ctx.save();
+            ctx.strokeStyle = "rgba(255, 168, 76, 0.72)";
+            ctx.lineWidth = 2.2;
+            ctx.setLineDash([6, 6]);
+            ctx.beginPath();
+            ctx.moveTo(cx + e.facing * 26, e.y + 30);
+            ctx.lineTo(cx + e.facing * 280, e.y + 30);
+            ctx.stroke();
+            ctx.restore();
+          }
+        } else if (
+          e.type === "ronin" ||
+          e.type === "boss" ||
+          e.type === "enforcer" ||
+          e.type === "grunt" ||
+          e.type === "cybershadow"
+        ) {
           const glintX = cx + e.facing * (e.type === "boss" ? 36 : e.type === "enforcer" ? 30 : 22);
           const glintY = e.y - (e.type === "boss" ? 16 : e.type === "enforcer" ? 14 : 10);
           const glintR = (e.type === "boss" ? 20 : e.type === "enforcer" ? 18 : 13) + Math.sin(state.time * 48) * 4;
           const glintCol =
-            e.type === "boss" || e.type === "enforcer" || e.type === "grunt"
+            e.type === "enforcer" && e.attackKind === "shield_bash"
+              ? "#56e8ff"
+              : e.type === "boss" || e.type === "enforcer" || e.type === "grunt"
               ? "#ffe17d"
               : e.type === "cybershadow"
               ? "#56e8ff"
               : "#ff5247";
           drawBladeGlint(glintX, glintY, glintR, glintCol);
-        } else if (e.type === "overwatch") {
-          // Faint cyan laser sight line telegraphing SMG / Drone shot
-          ctx.save();
-          ctx.strokeStyle = e.attackKind === "drone_shot" ? "rgba(86, 232, 255, 0.65)" : "rgba(255, 168, 76, 0.6)";
-          ctx.lineWidth = 2;
-          ctx.setLineDash([6, 6]);
-          ctx.beginPath();
-          const startY = e.attackKind === "drone_shot" ? e.y - 10 : e.y + 30;
-          ctx.moveTo(cx + e.facing * 24, startY);
-          ctx.lineTo(cx + e.facing * 220, startY);
-          ctx.stroke();
-          ctx.restore();
         }
+
         const pulse = 1 + Math.sin(state.time * 45) * 0.2;
         ctx.save();
         ctx.translate(cx, e.y - (e.type === "boss" ? 36 : e.type === "enforcer" ? 30 : 24));
         ctx.scale(pulse, pulse);
-        ctx.fillStyle = e.type === "cybershadow" || e.type === "overwatch" ? "#56e8ff" : "#ff2e2e";
+        ctx.fillStyle =
+          e.type === "cybershadow" || e.type === "overwatch" || (e.type === "enforcer" && e.attackKind === "shield_bash")
+            ? "#56e8ff"
+            : "#ff2e2e";
         ctx.strokeStyle = "#111622";
         ctx.lineWidth = 3;
         ctx.font = "900 22px system-ui, sans-serif";
@@ -6656,7 +7167,7 @@
         ctx.fillRect(bx - 1.5, by - 1.5, bw + 3, 8);
         ctx.fillStyle = "#3a4252";
         ctx.fillRect(bx, by, bw, 5);
-        ctx.fillStyle = e.type === "enforcer" ? "#f5b841" : "#e62e2d";
+        ctx.fillStyle = e.type === "enforcer" ? (e.shieldBrokenTimer > 0 ? "#ff5247" : "#f5b841") : "#e62e2d";
         ctx.fillRect(bx, by, bw * Math.max(0, e.hp / e.maxHp), 5);
       }
     }
@@ -6815,6 +7326,22 @@
         ctx.fillStyle = "#18b8d6";
         ctx.beginPath();
         ctx.arc(0, 0, 3, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (pr.kind === "bullet") {
+        // Syndicate Grunt Tactical Sidearm tracer round
+        const ang = Math.atan2(pr.vy, pr.vx);
+        ctx.rotate(ang);
+        ctx.strokeStyle = pr.parried ? "rgba(86, 232, 255, 0.85)" : "rgba(255, 196, 72, 0.78)";
+        ctx.lineWidth = 4.5;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(7, 0);
+        ctx.lineTo(-22, 0);
+        ctx.stroke();
+
+        ctx.fillStyle = pr.parried ? "#56e8ff" : "#fff5c2";
+        ctx.beginPath();
+        ctx.ellipse(5, 0, 5.5, 2.6, 0, 0, Math.PI * 2);
         ctx.fill();
       } else if (pr.kind === "laser") {
         // Tech Overwatch SMG plasma bolt
