@@ -24,18 +24,28 @@ A 6-chapter, 2-character 2D mobile-first ninja action platformer featuring cel-s
 - **3-Projectile Combo Volley (`Slash → Star/Fan` / `J → K`)**: Cancels any melee hit into a 3-way spread (**Triple Shuriken Volley** / **Blossom Fan Volley**).
 - **Parry Counter-Strike (`Perfect Parry → Slash` / `E → J`)**: Tap Block right on impact for a **Perfect Parry**, then immediately press Slash within `0.65s` to unleash **Iaido Counter** / **Crimson Counter** (`56` dmg + high-speed piercing shockwave).
 
-## 6-Chapter Storyline & Side-Scrolling Boards
+## Syndicate Squad Villains & Henchmen
 
-Each chapter is a **3,600–4,500px long side-scrolling run** divided into **4 sequential story zones** with checkpoint signposts, placed mid-stage Heart/Chi pickups, pulsing `GO ▶` advance prompts, a live stage progress bar, and character-specific graphic-novel dialogue cutscenes for **M.Wilder** and **Valeena**.
+| Villain Class | Role | Signature Weapons & Combat Mechanics |
+| --- | --- | --- |
+| **Syndicate Grunt** | Patrol / Melee | Black tactical armor, crimson visor, and **Electric Shock Baton** lunge strikes |
+| **Cyber-Shadow** | Agile Stealth Assassin | Hooded cyber-ninja with crimson scarf, cyan afterimage dashes, and rapid **Dual Cyber-Kama** X-slashes |
+| **Heavy Enforcer** | Mini-Boss Brute / Tank | Towering bionic brute with a frontal **Cyan Energy Riot Shield** (deflects light standing frontal attacks — crack via Crouching Sweeps, Low Slide, flanks, or 5th-hit finishers!) and **Kinetic Hammer** ground shockwaves |
+| **Tech Overwatch** | Ranged / Drone Support | AR cyan visor specialist firing head-height **SMG Plasma Bursts** (duck cleanly underneath for `DUCK DODGE!`) plus aerial bolts from a hovering **Recon Drone** |
+| **Syndicate Ronin & Kunai Snipers** | Classic Enforcers | Katana combo duelists and high-perch kunai throwers |
+
+## 6-Chapter Storyline & Extended 6-Zone Boards
+
+Each chapter is now a **5,200–6,200px long side-scrolling run** divided into **6 sequential story zones** with checkpoint signposts, mid-stage Heart/Chi pickups, pulsing `GO ▶` advance prompts, a live stage progress bar, and multi-stage **M.Wilder ↔ Valeena** + **Syndicate Squad** graphic-novel dialogue cutscenes.
 
 | Chapter | Board | Length & Zones | Boss | Signature Story & Board Mechanics |
 | --- | --- | --- | --- | --- |
-| **Chapter 1** | **Dusk Rooftop** (*Ambush at Sundown*) | 3,600px • 4 Zones | Oni Shogun | Penthouse Terrace → Skywalk Crossing → Water-Tower Ridge → East Helipad Boss Deck |
-| **Chapter 2** | **Neon Subway** (*Midnight Express*) | 3,900px • 4 Zones | Cyber Oni Captain | West Rail Yard → High-Voltage Viaduct (**Steam Boost Vents** & **Live Rail Coils**) → Signal Gantry → Depot Boss |
-| **Chapter 3** | **Crimson Pagoda** (*Moonlit Shrine*) | 3,800px • 4 Zones | Crimson Shogun | Outer Lantern Gate → Twin Torii Courtyard (**Wall-Jump Torii Pillars**, swaying lanterns & petals) → Upper Shrine → Sanctum Boss |
-| **Chapter 4** | **Storm Citadel** (*Crown of Thunder*) | 4,200px • 4 Zones | Grand Shogun Overlord | Storm Approach → Thunder Gauntlet (**Telegraphed Storm Lightning Strikes** & pouring rain) → Command Gantry → Summit `H` Helipad |
-| **Chapter 5** | **Shadow Docks** (*Harbor Lockdown*) | 4,300px • 4 Zones | Iron Kraken Warlord | Container Pier 7 → Crane Gantry Lockdown → High-Voltage Drydock (**4 Steam Vents** + **3 Live Arc Coils**) → Warship Pier Boss |
-| **Chapter 6** | **Obsidian Dojo** (*Heart of the Syndicate*) | 4,500px • 4 Zones | Emperor Kurogane | Magma Gate → Dragon Pillar Hall → Sanctum of Ember (**Wall-Jump Pillars** + **Thermal Vents** + **Storm Lightning**) → Emperor's Throne Finale |
+| **Chapter 1** | **Dusk Rooftop** (*Ambush at Sundown*) | 5,200px • 6 Zones | Oni Shogun | Penthouse Terrace → Skywalk Crossing → Shadow Relay Deck → Water-Tower Ridge → Helipad Vanguard → East Helipad Boss |
+| **Chapter 2** | **Neon Subway** (*Midnight Express*) | 5,500px • 6 Zones | Cyber Oni Captain | West Rail Yard → High-Voltage Viaduct → Express Car Rooftops → Signal Gantry Blockade → Depot Switchyard (**6 Steam Vents** & **5 Live Rail Coils**) → Depot Boss |
+| **Chapter 3** | **Crimson Pagoda** (*Moonlit Shrine*) | 5,600px • 6 Zones | Crimson Shogun | Outer Lantern Gate → Twin Torii Courtyard → Blossom Bridge → Bell Tower Terrace → Upper Shrine Eaves (**6 Wall-Jump Torii Pillars**) → Sanctum Boss |
+| **Chapter 4** | **Storm Citadel** (*Crown of Thunder*) | 5,800px • 6 Zones | Grand Shogun Overlord | Storm Approach → Thunder Gauntlet → Radar Relay Spire → Skybridge Intercept → Command Gantry (**Telegraphed Storm Lightning Strikes**) → Summit `H` Helipad |
+| **Chapter 5** | **Shadow Docks** (*Harbor Lockdown*) | 6,000px • 6 Zones | Iron Kraken Warlord | Container Pier 7 → Crane Gantry Lockdown → Cargo Vault Deck → High-Voltage Drydock → Armada Boarding Ramp (**6 Steam Vents** + **5 Live Arc Coils**) → Warship Pier Boss |
+| **Chapter 6** | **Obsidian Dojo** (*Heart of the Syndicate*) | 6,200px • 6 Zones | Emperor Kurogane | Magma Gate → Dragon Pillar Hall → Forge of Shadows → Sanctum of Ember → Imperial Honor Guard (**5 Wall-Jump Pillars** + **5 Thermal Vents** + **Storm Lightning**) → Emperor's Throne Finale |
 
 Per-stage clear status, best scores, and Shinobi Ranks (`S` / `A` / `B` / `C`) are saved automatically in `localStorage`.
 

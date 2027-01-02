@@ -324,7 +324,7 @@
   ];
 
   // --------------------------------------------------------------------------
-  // 4 Long Side-Scrolling Storyline Chapters / Boards (3,600px - 4,200px each)
+  // 6 Extended Side-Scrolling Storyline Chapters / Boards (5,200px - 6,200px, 6 Zones each)
   // --------------------------------------------------------------------------
   const GROUND_Y = 562;
   const WORLD_H = 660;
@@ -339,15 +339,15 @@
       fullName: "Chapter 1: Ambush at Sundown",
       difficulty: "Normal",
       diffClass: "diff-normal",
-      mechanic: "3.6km Skyline Run",
+      mechanic: "5.2km Skyline • 6 Zones",
       bgKey: "skyline_bg",
       theme: "rooftop",
-      worldW: 3600,
+      worldW: 5200,
       wallL: 52,
-      wallR: 3548,
+      wallR: 5148,
       bossName: "ONI SHOGUN",
       enemyScale: 1.0,
-      bossHp: 270,
+      bossHp: 280,
       skyGrad: ["#4c6282", "#879bb5", "#d8a88d", "#252f44"],
       floorColors: ["#5c6a82", "#3b475d", "#1f2738", "#131926"],
       copingColor: "#8a99b3",
@@ -358,21 +358,21 @@
       introDialogue: (f) =>
         f.id === "crimson_fan"
           ? [
-              { speaker: "partner", text: "Valeena, you copy? Syndicate squads just locked down the entire penthouse skyline at sundown." },
-              { speaker: "hero", text: "Loud and clear, M.Wilder. Putting a bounty on our heads was their first mistake—getting in my way is their second." },
-              { speaker: "partner", text: "I'm tracking Oni Shogun's signal on the East Helipad. Cut through the rooftops—I've got your overwatch on comms." },
+              { speaker: "partner", text: "Valeena, you copy? Syndicate Squad just locked down all six rooftop sectors across the penthouse skyline!" },
+              { speaker: "hero", text: "Loud and clear, M.Wilder. Grunts, drones, and riot shields? Putting a bounty on us was their first mistake." },
+              { speaker: "partner", text: "I'm tracking Oni Shogun on the far East Helipad. Cut through the Syndicate patrols—I've got your overwatch on comms." },
               { speaker: "hero", text: "Keep the channel open and try to keep up with my combo counter!" },
             ]
           : [
-              { speaker: "partner", text: "M.Wilder, comms check! Crimson Syndicate scouts just sealed the penthouse district." },
-              { speaker: "hero", text: "I read you, Valeena. They want the Shadow Suit buried before nightfall." },
-              { speaker: "partner", text: "Not on our watch. Oni Shogun's waiting on the far east deck—I'll feed you intel from the upper towers." },
+              { speaker: "partner", text: "M.Wilder, comms check! Syndicate Squad patrol teams just sealed all six rooftop blocks." },
+              { speaker: "hero", text: "I read you, Valeena. Shock-baton Grunts and Tech Overwatch drones are already sweeping the terrace." },
+              { speaker: "partner", text: "Oni Shogun's waiting on the far east deck—I'll feed you live intel on every squad commander along the way." },
               { speaker: "hero", text: "Copy that. Moving east—watch my six." },
             ],
       outroDialogue: (f) =>
         f.id === "crimson_fan"
           ? [
-              { speaker: "hero", text: "Oni Shogun's down, Wilder! He dropped an encrypted rail pass—looks like a midnight weapons shipment." },
+              { speaker: "hero", text: "Oni Shogun's down and the whole rooftop Syndicate Squad is out cold, Wilder! He dropped an encrypted rail pass." },
               { speaker: "partner", text: "Nice work, Valeena. I just triangulated the transponder—it pings straight to the Neon Subway viaduct." },
               { speaker: "hero", text: "Then I'm catching the midnight express. Meet you on comms underground!" },
             ]
@@ -382,77 +382,147 @@
               { speaker: "hero", text: "Heading down to the tracks now. Keep those eyes sharp." },
             ],
       platforms: [
-        // Zone 1: Penthouse Terrace (0..1050)
+        // Zone 1: Penthouse Terrace (0..1040)
         { x: 180, y: 452, w: 230, h: 16, style: "hvac" },
         { x: 520, y: 405, w: 300, h: 14, style: "catwalk" },
         { x: 320, y: 295, w: 220, h: 14, style: "overlook" },
-        { x: 870, y: 446, w: 200, h: 16, style: "hvac" },
-        // Zone 2: Skywalk Crossing (1050..1980)
-        { x: 1180, y: 432, w: 260, h: 14, style: "catwalk" },
-        { x: 1490, y: 342, w: 240, h: 14, style: "overlook" },
-        { x: 1640, y: 454, w: 250, h: 16, style: "hvac" },
-        { x: 1250, y: 246, w: 210, h: 14, style: "catwalk" },
-        // Zone 3: Water-Tower Ridge (1980..2780)
-        { x: 2060, y: 444, w: 230, h: 16, style: "hvac" },
-        { x: 2340, y: 388, w: 310, h: 14, style: "catwalk" },
-        { x: 2140, y: 282, w: 220, h: 14, style: "catwalk" },
-        { x: 2520, y: 248, w: 220, h: 14, style: "overlook" },
-        // Zone 4: Oni Shogun Boss Deck (2780..3548)
-        { x: 2840, y: 448, w: 210, h: 16, style: "hvac" },
-        { x: 3280, y: 448, w: 210, h: 16, style: "hvac" },
-        { x: 3020, y: 342, w: 280, h: 14, style: "overlook" },
+        { x: 860, y: 446, w: 200, h: 16, style: "hvac" },
+        // Zone 2: Skywalk Crossing (1040..1900)
+        { x: 1160, y: 432, w: 260, h: 14, style: "catwalk" },
+        { x: 1470, y: 342, w: 240, h: 14, style: "overlook" },
+        { x: 1620, y: 454, w: 240, h: 16, style: "hvac" },
+        { x: 1230, y: 246, w: 210, h: 14, style: "catwalk" },
+        // Zone 3: Shadow Relay Deck (1900..2740)
+        { x: 2010, y: 444, w: 240, h: 16, style: "hvac" },
+        { x: 2300, y: 382, w: 300, h: 14, style: "catwalk" },
+        { x: 2100, y: 274, w: 220, h: 14, style: "catwalk" },
+        { x: 2480, y: 242, w: 220, h: 14, style: "overlook" },
+        // Zone 4: Water-Tower Ridge (2740..3560)
+        { x: 2840, y: 448, w: 240, h: 16, style: "hvac" },
+        { x: 3140, y: 368, w: 290, h: 14, style: "catwalk" },
+        { x: 2930, y: 256, w: 220, h: 14, style: "overlook" },
+        { x: 3340, y: 448, w: 210, h: 16, style: "hvac" },
+        // Zone 5: Helipad Vanguard (3560..4340)
+        { x: 3660, y: 436, w: 260, h: 14, style: "catwalk" },
+        { x: 3960, y: 348, w: 280, h: 14, style: "overlook" },
+        { x: 3740, y: 238, w: 220, h: 14, style: "catwalk" },
+        { x: 4130, y: 448, w: 210, h: 16, style: "hvac" },
+        // Zone 6: Oni Shogun Boss Deck (4340..5148)
+        { x: 4420, y: 448, w: 220, h: 16, style: "hvac" },
+        { x: 4880, y: 448, w: 220, h: 16, style: "hvac" },
+        { x: 4610, y: 340, w: 290, h: 14, style: "overlook" },
       ],
       pillars: [],
       steamVents: [],
       teslaPads: [],
       lightningEnabled: false,
       stagePickups: [
-        { x: 1020, y: GROUND_Y - 22, kind: "chi" },
-        { x: 1610, y: 312, kind: "heart" },
-        { x: 2630, y: 218, kind: "heart" },
-        { x: 2740, y: GROUND_Y - 22, kind: "chi" },
+        { x: 1010, y: GROUND_Y - 22, kind: "chi" },
+        { x: 1590, y: 312, kind: "heart" },
+        { x: 2590, y: 212, kind: "chi" },
+        { x: 3040, y: 226, kind: "heart" },
+        { x: 4100, y: 318, kind: "heart" },
+        { x: 4320, y: GROUND_Y - 22, kind: "chi" },
       ],
       zones: [
         {
           title: "PENTHOUSE TERRACE",
           triggerX: 220,
           lockL: 52,
-          lockR: 1080,
-          queue: ["ronin", "ronin", "kunai", "ronin"],
+          lockR: 1060,
+          queue: ["grunt", "ronin", "grunt", "overwatch"],
         },
         {
           title: "SKYWALK CROSSING",
-          triggerX: 1200,
-          lockL: 1020,
-          lockR: 1980,
-          queue: ["ronin", "kunai", "ronin", "kunai", "ronin"],
-          dialogue: (f) =>
-            f.id === "crimson_fan"
-              ? [
-                  { speaker: "partner", text: "Heads up, Valeena—kunai snipers just took position along the upper catwalks!" },
-                  { speaker: "hero", text: "Good eyes, Wilder. I'll deflect their daggers right back in their faces!" },
-                ]
-              : [
-                  { speaker: "partner", text: "Ambush on the skywalk, Wilder! Kunai throwers up high and ronin closing in!" },
-                  { speaker: "hero", text: "Got them in sight, Valeena. Time to test out the 5-hit Moonlight Iaido." },
-                ],
+          triggerX: 1180,
+          lockL: 1000,
+          lockR: 1920,
+          queue: ["grunt", "overwatch", "ronin", "kunai", "grunt"],
+          dialogue: (f) => [
+            { speaker: "villain", name: "SYNDICATE GRUNT", portrait: "portrait_grunt", text: "Target spotted on the skywalk! Charge shock batons—Overwatch, pin 'em down with SMG fire!" },
+            {
+              speaker: "partner",
+              text:
+                f.id === "crimson_fan"
+                  ? "Hold Down to duck straight under those Overwatch SMG bursts, Valeena—then Crimson Slide right into them!"
+                  : "Watch those high SMG bursts, Wilder! Duck low for a DUCK DODGE bonus and sweep their legs!",
+            },
+            {
+              speaker: "hero",
+              text:
+                f.id === "crimson_fan"
+                  ? "Ducking laser fire is my warm-up, Wilder. Watch this!"
+                  : "Got it, Valeena. Closing the gap now.",
+            },
+          ],
+        },
+        {
+          title: "SHADOW RELAY DECK",
+          triggerX: 2020,
+          lockL: 1860,
+          lockR: 2760,
+          queue: ["cybershadow", "grunt", "overwatch", "cybershadow", "ronin"],
+          dialogue: (f) => [
+            { speaker: "villain", name: "CYBER-SHADOW", portrait: "portrait_cybershadow", text: `You think you own the night, ${f.name}? My twin Cyber-Kamas cut faster than light.` },
+            {
+              speaker: "partner",
+              text:
+                f.id === "crimson_fan"
+                  ? "Fast stealth signature on radar, Valeena! Cyber-Shadow dashes hard—keep Block ready for a Perfect Parry!"
+                  : "Careful, Wilder—that's a Syndicate Cyber-Shadow! Watch the cyan flash before he dashes!",
+            },
+          ],
         },
         {
           title: "WATER-TOWER RIDGE",
-          triggerX: 2080,
-          lockL: 1920,
-          lockR: 2800,
-          queue: ["kunai", "ronin", "ronin", "kunai", "ronin", "kunai"],
+          triggerX: 2860,
+          lockL: 2700,
+          lockR: 3580,
+          queue: ["enforcer", "grunt", "overwatch", "kunai", "ronin"],
+          dialogue: (f) => [
+            { speaker: "villain", name: "HEAVY ENFORCER", portrait: "portrait_enforcer", text: "Riot Shield locked! Kinetic Hammer armed! Nobody crosses this ridge in one piece!" },
+            {
+              speaker: "partner",
+              text:
+                f.id === "crimson_fan"
+                  ? "His Energy Shield deflects standing frontal hits, Valeena! Use Crouching Sweeps, Low Slide, or flank behind him!"
+                  : "Heavy Enforcer ahead, Wilder! Crack his Riot Shield with ↓+Slash sweeps, Shadow Slide, or 5th-hit finishers!",
+            },
+            {
+              speaker: "hero",
+              text:
+                f.id === "crimson_fan"
+                  ? "A walking wall of armor? Time to test my Blossom Dragon Lift!"
+                  : "Shields shatter just like steel. Moving in.",
+            },
+          ],
+        },
+        {
+          title: "HELIPAD VANGUARD",
+          triggerX: 3680,
+          lockL: 3520,
+          lockR: 4360,
+          queue: ["cybershadow", "overwatch", "grunt", "ronin", "enforcer", "kunai"],
+          dialogue: (f) => [
+            { speaker: "villain", name: "TECH OVERWATCH", portrait: "portrait_overwatch", text: "Recon drones online! All remaining squad units, form a kill-box before the helipad!" },
+            {
+              speaker: "hero",
+              text:
+                f.id === "crimson_fan"
+                  ? "One last blockade between me and Oni Shogun, Wilder—watch me clear the whole deck!"
+                  : "Their whole Syndicate Squad is stacked right before the helipad, Valeena. Breaking through.",
+            },
+          ],
         },
         {
           title: "ONI SHOGUN SHOWDOWN",
           isBoss: true,
-          triggerX: 2860,
-          lockL: 2640,
-          lockR: 3548,
-          queue: ["boss", "ronin", "kunai"],
+          triggerX: 4440,
+          lockL: 4260,
+          lockR: 5148,
+          queue: ["boss", "grunt", "overwatch", "cybershadow"],
           dialogue: (f) => [
-            { speaker: "boss", name: "ONI SHOGUN", text: `You made it across my rooftops, ${f.name}. Your run ends on this deck!` },
+            { speaker: "boss", name: "ONI SHOGUN", text: `You tore through my entire Syndicate Squad, ${f.name}. Your run ends on this deck!` },
             {
               speaker: "partner",
               text:
@@ -479,15 +549,15 @@
       fullName: "Chapter 2: Midnight Express",
       difficulty: "Hard",
       diffClass: "diff-hard",
-      mechanic: "Steam Vents & Rail Coils",
+      mechanic: "5.5km • Steam & Rail Coils",
       bgKey: "bg_neon_subway",
       theme: "subway",
-      worldW: 3900,
+      worldW: 5500,
       wallL: 52,
-      wallR: 3848,
+      wallR: 5448,
       bossName: "CYBER ONI CAPTAIN",
       enemyScale: 1.18,
-      bossHp: 350,
+      bossHp: 365,
       skyGrad: ["#19213a", "#26365e", "#2d4c69", "#121826"],
       floorColors: ["#48556e", "#2d384d", "#18202f", "#0e131e"],
       copingColor: "#22c7e5",
@@ -499,11 +569,11 @@
         f.id === "crimson_fan"
           ? [
               { speaker: "hero", text: "Made it to the elevated Neon Subway viaduct, M.Wilder. These steam vents are howling!" },
-              { speaker: "partner", text: "Use those updrafts to clear the live third-rail coils, Valeena. Cyber Oni Captain is fortifying the east depot." },
-              { speaker: "hero", text: "High voltage and heavy steel—just my style. Stay on my ear, Wilder!" },
+              { speaker: "partner", text: "Use those updrafts to clear the live rail coils, Valeena. Syndicate Squad fortified all six rail blocks before the depot." },
+              { speaker: "hero", text: "High voltage, shock batons, and heavy steel—just my style. Stay on my ear, Wilder!" },
             ]
           : [
-              { speaker: "hero", text: "Valeena, I'm on the Neon Subway tracks. Syndicate weapons train is locked down up ahead." },
+              { speaker: "hero", text: "Valeena, I'm on the Neon Subway tracks. Syndicate weapons train stretches over five kilometers east." },
               { speaker: "partner", text: "Careful on the rails, Wilder! Ride the steam vents to vault the live coils and drop down with Shadow Drop!" },
               { speaker: "hero", text: "Understood. Cutting straight to the Cyber Oni Captain." },
             ],
@@ -515,74 +585,89 @@
               { speaker: "hero", text: "Moonlit rooftops and ancient lanterns? Let's storm their shrine next!" },
             ]
           : [
-              { speaker: "hero", text: "Captain's down, Valeena. Viaduct is clear." },
+              { speaker: "hero", text: "Captain's down, Valeena. The entire viaduct is clear." },
               { speaker: "partner", text: "Awesome run, M.Wilder! His signal leads up to the moonlit Crimson Pagoda district—I'll meet you on overwatch there." },
               { speaker: "hero", text: "Moving out. Keep comms hot." },
             ],
       platforms: [
-        // Zone 1: West Rail Yard
+        // Zone 1: West Rail Yard (0..1080)
         { x: 160, y: 452, w: 280, h: 18, style: "train" },
         { x: 560, y: 410, w: 290, h: 15, style: "catwalk" },
         { x: 350, y: 278, w: 250, h: 14, style: "gantry" },
-        { x: 920, y: 452, w: 250, h: 18, style: "train" },
-        // Zone 2: High-Voltage Viaduct
-        { x: 1320, y: 444, w: 270, h: 18, style: "train" },
-        { x: 1650, y: 368, w: 300, h: 15, style: "catwalk" },
-        { x: 1420, y: 236, w: 260, h: 14, style: "overlook" },
-        { x: 2010, y: 452, w: 240, h: 18, style: "train" },
-        // Zone 3: Signal Gantry Stretch
-        { x: 2330, y: 422, w: 290, h: 15, style: "catwalk" },
-        { x: 2680, y: 332, w: 270, h: 14, style: "gantry" },
-        { x: 2440, y: 218, w: 240, h: 14, style: "overlook" },
-        { x: 2820, y: 452, w: 220, h: 18, style: "train" },
-        // Zone 4: Depot Boss Arena
-        { x: 3110, y: 450, w: 240, h: 18, style: "train" },
-        { x: 3550, y: 450, w: 240, h: 18, style: "train" },
-        { x: 3310, y: 332, w: 280, h: 14, style: "gantry" },
-        { x: 3350, y: 206, w: 200, h: 14, style: "overlook" },
+        { x: 900, y: 452, w: 220, h: 18, style: "train" },
+        // Zone 2: High-Voltage Viaduct (1080..1980)
+        { x: 1240, y: 444, w: 270, h: 18, style: "train" },
+        { x: 1560, y: 368, w: 300, h: 15, style: "catwalk" },
+        { x: 1340, y: 236, w: 250, h: 14, style: "overlook" },
+        { x: 1880, y: 452, w: 210, h: 18, style: "train" },
+        // Zone 3: Express Car Rooftops (1980..2860)
+        { x: 2160, y: 448, w: 280, h: 18, style: "train" },
+        { x: 2510, y: 372, w: 290, h: 15, style: "gantry" },
+        { x: 2280, y: 242, w: 240, h: 14, style: "overlook" },
+        { x: 2740, y: 452, w: 210, h: 18, style: "train" },
+        // Zone 4: Signal Gantry Blockade (2860..3740)
+        { x: 3040, y: 424, w: 290, h: 15, style: "catwalk" },
+        { x: 3390, y: 334, w: 270, h: 14, style: "gantry" },
+        { x: 3150, y: 216, w: 240, h: 14, style: "overlook" },
+        { x: 3580, y: 452, w: 210, h: 18, style: "train" },
+        // Zone 5: Depot Switchyard (3740..4620)
+        { x: 3880, y: 442, w: 280, h: 18, style: "train" },
+        { x: 4230, y: 356, w: 300, h: 15, style: "catwalk" },
+        { x: 4000, y: 228, w: 240, h: 14, style: "overlook" },
+        { x: 4450, y: 452, w: 210, h: 18, style: "train" },
+        // Zone 6: Depot Boss Arena (4620..5448)
+        { x: 4720, y: 450, w: 240, h: 18, style: "train" },
+        { x: 5160, y: 450, w: 240, h: 18, style: "train" },
+        { x: 4920, y: 332, w: 280, h: 14, style: "gantry" },
+        { x: 4960, y: 206, w: 200, h: 14, style: "overlook" },
       ],
       pillars: [],
       steamVents: [
         { x: 468, y: GROUND_Y, w: 66 },
-        { x: 1230, y: GROUND_Y, w: 66 },
-        { x: 2245, y: GROUND_Y, w: 66 },
-        { x: 3420, y: GROUND_Y, w: 66 },
+        { x: 1160, y: GROUND_Y, w: 66 },
+        { x: 2080, y: GROUND_Y, w: 66 },
+        { x: 2960, y: GROUND_Y, w: 66 },
+        { x: 3810, y: GROUND_Y, w: 66 },
+        { x: 5020, y: GROUND_Y, w: 66 },
       ],
       teslaPads: [
         { x: 740, y: GROUND_Y, w: 84, phaseOffset: 0.0 },
-        { x: 1620, y: GROUND_Y, w: 84, phaseOffset: 1.5 },
-        { x: 1875, y: GROUND_Y, w: 84, phaseOffset: 3.4 },
-        { x: 2640, y: GROUND_Y, w: 84, phaseOffset: 2.0 },
+        { x: 1530, y: GROUND_Y, w: 84, phaseOffset: 1.4 },
+        { x: 2450, y: GROUND_Y, w: 84, phaseOffset: 2.8 },
+        { x: 3350, y: GROUND_Y, w: 84, phaseOffset: 1.0 },
+        { x: 4180, y: GROUND_Y, w: 84, phaseOffset: 2.2 },
       ],
       lightningEnabled: false,
       stagePickups: [
-        { x: 1120, y: GROUND_Y - 22, kind: "chi" },
-        { x: 1550, y: 206, kind: "heart" },
-        { x: 2560, y: 188, kind: "heart" },
-        { x: 2980, y: GROUND_Y - 22, kind: "chi" },
+        { x: 1060, y: GROUND_Y - 22, kind: "chi" },
+        { x: 1465, y: 206, kind: "heart" },
+        { x: 2400, y: 212, kind: "chi" },
+        { x: 3270, y: 186, kind: "heart" },
+        { x: 4120, y: 198, kind: "heart" },
+        { x: 4590, y: GROUND_Y - 22, kind: "chi" },
       ],
       zones: [
         {
           title: "WEST RAIL YARD",
           triggerX: 240,
           lockL: 52,
-          lockR: 1180,
-          queue: ["ronin", "kunai", "ronin", "kunai", "ronin"],
+          lockR: 1120,
+          queue: ["grunt", "overwatch", "ronin", "grunt", "kunai"],
         },
         {
           title: "HIGH-VOLTAGE VIADUCT",
-          triggerX: 1320,
-          lockL: 1160,
-          lockR: 2220,
-          queue: ["ronin", "ronin", "kunai", "ronin", "kunai", "ronin"],
+          triggerX: 1240,
+          lockL: 1080,
+          lockR: 2040,
+          queue: ["overwatch", "grunt", "ronin", "cybershadow", "overwatch"],
           dialogue: (f) => [
-            { speaker: "boss", name: "SYNDICATE RADIO", text: "Energize the third-rail coils! Don't let the intruder reach the depot!" },
+            { speaker: "villain", name: "TECH OVERWATCH", portrait: "portrait_overwatch", text: "Energizing third-rail coils! Recon drone locked onto heat signature—light 'em up!" },
             {
               speaker: "partner",
               text:
                 f.id === "crimson_fan"
-                  ? "They just spiked the track grid, Valeena! Stay on the train roofs and gantries!"
-                  : "Power surge across the viaduct, Wilder! Jump off the steam pipes whenever those pads flash!",
+                  ? "They just spiked the track grid, Valeena! Stay on the train roofs and watch for drone bolts from above!"
+                  : "Power surge across the viaduct, Wilder! Ride the steam vents and use ↑+Star to snipe Overwatch perches!",
             },
             {
               speaker: "hero",
@@ -591,19 +676,69 @@
           ],
         },
         {
-          title: "SIGNAL GANTRY STRETCH",
-          triggerX: 2340,
-          lockL: 2180,
-          lockR: 3060,
-          queue: ["kunai", "ronin", "kunai", "ronin", "ronin", "kunai", "ronin"],
+          title: "EXPRESS CAR ROOFTOPS",
+          triggerX: 2160,
+          lockL: 2000,
+          lockR: 2920,
+          queue: ["cybershadow", "cybershadow", "grunt", "kunai", "ronin"],
+          dialogue: (f) => [
+            { speaker: "villain", name: "CYBER-SHADOW", portrait: "portrait_cybershadow", text: "Two shadows on a speeding rail... nowhere to run, nowhere to hide!" },
+            {
+              speaker: "partner",
+              text:
+                f.id === "crimson_fan"
+                  ? "Twin Cyber-Shadows flanking both sides, Valeena—hit 'em with your 360° Cyclone Spin!"
+                  : "Double stealth ambush on the train cars, Wilder! Use Phantom Spin when they close in!",
+            },
+          ],
+        },
+        {
+          title: "SIGNAL GANTRY BLOCKADE",
+          triggerX: 3040,
+          lockL: 2880,
+          lockR: 3780,
+          queue: ["enforcer", "overwatch", "grunt", "ronin", "overwatch"],
+          dialogue: (f) => [
+            { speaker: "villain", name: "HEAVY ENFORCER", portrait: "portrait_enforcer", text: "This gantry stays sealed until the weapons train clears the tunnel! Eat kinetic steel!" },
+            {
+              speaker: "hero",
+              text:
+                f.id === "crimson_fan"
+                  ? "Hope that riot shield handles a blazing Crimson Slide, big guy!"
+                  : "Your blockade ends here. Sliding low!",
+            },
+          ],
+        },
+        {
+          title: "DEPOT SWITCHYARD",
+          triggerX: 3880,
+          lockL: 3720,
+          lockR: 4660,
+          queue: ["cybershadow", "enforcer", "grunt", "overwatch", "ronin", "kunai"],
+          dialogue: (f) => [
+            {
+              speaker: "partner",
+              text:
+                f.id === "crimson_fan"
+                  ? "East Depot's right past this switchyard, Valeena! Heavy Enforcer and Cyber-Shadow are holding the gate together!"
+                  : "Final rail sector before the Captain, Wilder! Clear the mixed Syndicate guard and top off your Chi!",
+            },
+            {
+              speaker: "hero",
+              text:
+                f.id === "crimson_fan"
+                  ? "Let 'em bring the whole squad—I'm warmed up now!"
+                  : "Copy that, Valeena. Breaking the switchyard wide open.",
+            },
+          ],
         },
         {
           title: "CYBER ONI CAPTAIN",
           isBoss: true,
-          triggerX: 3140,
-          lockL: 2960,
-          lockR: 3848,
-          queue: ["boss", "kunai", "ronin", "kunai"],
+          triggerX: 4740,
+          lockL: 4580,
+          lockR: 5448,
+          queue: ["boss", "overwatch", "cybershadow", "grunt"],
           dialogue: (f) => [
             { speaker: "boss", name: "CYBER ONI CAPTAIN", text: `End of the line, ${f.name}! Nobody hijacks my midnight express.` },
             {
@@ -632,15 +767,15 @@
       fullName: "Chapter 3: Moonlit Shrine",
       difficulty: "Expert",
       diffClass: "diff-expert",
-      mechanic: "Wall-Jump Torii Pillars",
+      mechanic: "5.6km • Wall-Jump Torii",
       bgKey: "bg_crimson_pagoda",
       theme: "pagoda",
-      worldW: 3800,
+      worldW: 5600,
       wallL: 52,
-      wallR: 3748,
+      wallR: 5548,
       bossName: "CRIMSON SHOGUN",
       enemyScale: 1.32,
-      bossHp: 430,
+      bossHp: 445,
       skyGrad: ["#221b33", "#4c2a42", "#8e4249", "#1d1420"],
       floorColors: ["#59464d", "#3c2e36", "#231a22", "#140e14"],
       copingColor: "#c8463e",
@@ -652,13 +787,13 @@
         f.id === "crimson_fan"
           ? [
               { speaker: "hero", text: "Moonlit lanterns and cherry blossoms... This shrine district feels like home turf, M.Wilder." },
-              { speaker: "partner", text: "Don't let the view fool you, Valeena—Syndicate elites are hiding in the eaves. Kick off the red Torii pillars to take the high ground." },
-              { speaker: "hero", text: "Already on it. Watch how fast a kunoichi clears these roofs!" },
+              { speaker: "partner", text: "Don't let the view fool you, Valeena—Syndicate elites and Cyber-Shadows are hiding across all six pagoda terraces." },
+              { speaker: "hero", text: "Kick off the Torii pillars and rain war fans from above? Watch how fast a kunoichi clears these roofs!" },
             ]
           : [
-              { speaker: "partner", text: "M.Wilder, welcome to the Crimson Pagoda! Use those tall Torii pillars to wall-jump straight over their traps." },
-              { speaker: "hero", text: "Copy, Valeena. Shrine guards are fanning out beneath the lanterns." },
-              { speaker: "partner", text: "Crimson Shogun is guarding the inner sanctum roof. Chain your air combos and stay sharp!" },
+              { speaker: "partner", text: "M.Wilder, welcome to the Crimson Pagoda! Six shrine tiers between you and the inner sanctum." },
+              { speaker: "hero", text: "Copy, Valeena. Syndicate Grunts and shrine guards are already fanning out beneath the lanterns." },
+              { speaker: "partner", text: "Use the tall red Torii pillars to wall-jump straight over Enforcer shields and dive-slam from above!" },
               { speaker: "hero", text: "Moving in. Keep tracking their reinforcements." },
             ],
       outroDialogue: (f) =>
@@ -675,80 +810,144 @@
               { speaker: "partner", text: "Always, Shadow Suit. Let's go!" },
             ],
       platforms: [
-        // Zone 1: Outer Lantern Gate
+        // Zone 1: Outer Lantern Gate (0..1080)
         { x: 150, y: 452, w: 250, h: 16, style: "pagoda", lanterns: true },
         { x: 520, y: 394, w: 290, h: 16, style: "pagoda", lanterns: true },
         { x: 280, y: 284, w: 230, h: 15, style: "pagoda", lanterns: true },
-        { x: 880, y: 446, w: 220, h: 16, style: "pagoda", lanterns: true },
-        // Zone 2: Twin Torii Courtyard
-        { x: 1210, y: 438, w: 230, h: 16, style: "pagoda", lanterns: true },
-        { x: 1540, y: 344, w: 280, h: 16, style: "pagoda", lanterns: true },
-        { x: 1320, y: 214, w: 240, h: 15, style: "pagoda", lanterns: true },
-        { x: 1890, y: 446, w: 230, h: 16, style: "pagoda", lanterns: true },
-        // Zone 3: Upper Shrine Eaves
-        { x: 2210, y: 432, w: 250, h: 16, style: "pagoda", lanterns: true },
-        { x: 2550, y: 368, w: 280, h: 16, style: "pagoda", lanterns: true },
-        { x: 2320, y: 248, w: 230, h: 15, style: "pagoda", lanterns: true },
-        { x: 2740, y: 218, w: 220, h: 15, style: "pagoda", lanterns: true },
-        // Zone 4: Moonlit Sanctum Boss Roof
-        { x: 3020, y: 448, w: 230, h: 16, style: "pagoda", lanterns: true },
-        { x: 3470, y: 448, w: 230, h: 16, style: "pagoda", lanterns: true },
-        { x: 3220, y: 328, w: 280, h: 16, style: "pagoda", lanterns: true },
+        { x: 870, y: 446, w: 210, h: 16, style: "pagoda", lanterns: true },
+        // Zone 2: Twin Torii Courtyard (1080..1980)
+        { x: 1190, y: 438, w: 230, h: 16, style: "pagoda", lanterns: true },
+        { x: 1520, y: 344, w: 280, h: 16, style: "pagoda", lanterns: true },
+        { x: 1300, y: 214, w: 240, h: 15, style: "pagoda", lanterns: true },
+        { x: 1850, y: 446, w: 210, h: 16, style: "pagoda", lanterns: true },
+        // Zone 3: Blossom Bridge (1980..2880)
+        { x: 2140, y: 436, w: 260, h: 16, style: "pagoda", lanterns: true },
+        { x: 2470, y: 360, w: 280, h: 16, style: "pagoda", lanterns: true },
+        { x: 2240, y: 236, w: 240, h: 15, style: "pagoda", lanterns: true },
+        { x: 2740, y: 446, w: 210, h: 16, style: "pagoda", lanterns: true },
+        // Zone 4: Bell Tower Terrace (2880..3780)
+        { x: 3040, y: 432, w: 250, h: 16, style: "pagoda", lanterns: true },
+        { x: 3380, y: 346, w: 290, h: 16, style: "pagoda", lanterns: true },
+        { x: 3140, y: 220, w: 240, h: 15, style: "pagoda", lanterns: true },
+        { x: 3640, y: 446, w: 210, h: 16, style: "pagoda", lanterns: true },
+        // Zone 5: Upper Shrine Eaves (3780..4700)
+        { x: 3940, y: 432, w: 250, h: 16, style: "pagoda", lanterns: true },
+        { x: 4280, y: 362, w: 280, h: 16, style: "pagoda", lanterns: true },
+        { x: 4050, y: 242, w: 230, h: 15, style: "pagoda", lanterns: true },
+        { x: 4460, y: 214, w: 220, h: 15, style: "pagoda", lanterns: true },
+        // Zone 6: Moonlit Sanctum Boss Roof (4700..5548)
+        { x: 4820, y: 448, w: 230, h: 16, style: "pagoda", lanterns: true },
+        { x: 5270, y: 448, w: 230, h: 16, style: "pagoda", lanterns: true },
+        { x: 5020, y: 328, w: 280, h: 16, style: "pagoda", lanterns: true },
       ],
       pillars: [
         { x: 455, y: 250, w: 28, h: GROUND_Y - 250 },
-        { x: 1475, y: 225, w: 28, h: GROUND_Y - 225 },
-        { x: 2490, y: 235, w: 28, h: GROUND_Y - 235 },
-        { x: 3260, y: 255, w: 28, h: GROUND_Y - 255 },
+        { x: 1455, y: 225, w: 28, h: GROUND_Y - 225 },
+        { x: 2420, y: 230, w: 28, h: GROUND_Y - 230 },
+        { x: 3320, y: 225, w: 28, h: GROUND_Y - 225 },
+        { x: 4220, y: 235, w: 28, h: GROUND_Y - 235 },
+        { x: 5060, y: 255, w: 28, h: GROUND_Y - 255 },
       ],
       steamVents: [],
       teslaPads: [],
       lightningEnabled: false,
       stagePickups: [
-        { x: 1120, y: GROUND_Y - 22, kind: "chi" },
-        { x: 1440, y: 184, kind: "heart" },
-        { x: 2840, y: 188, kind: "heart" },
-        { x: 2940, y: GROUND_Y - 22, kind: "chi" },
+        { x: 1090, y: GROUND_Y - 22, kind: "chi" },
+        { x: 1420, y: 184, kind: "heart" },
+        { x: 2360, y: 206, kind: "chi" },
+        { x: 3260, y: 190, kind: "heart" },
+        { x: 4560, y: 184, kind: "heart" },
+        { x: 4720, y: GROUND_Y - 22, kind: "chi" },
       ],
       zones: [
         {
           title: "OUTER LANTERN GATE",
           triggerX: 220,
           lockL: 52,
-          lockR: 1140,
-          queue: ["ronin", "kunai", "ronin", "ronin", "kunai"],
+          lockR: 1120,
+          queue: ["grunt", "ronin", "overwatch", "grunt", "kunai"],
         },
         {
           title: "TWIN TORII COURTYARD",
-          triggerX: 1260,
-          lockL: 1120,
-          lockR: 2140,
-          queue: ["kunai", "ronin", "ronin", "kunai", "ronin", "kunai"],
-          dialogue: (f) =>
-            f.id === "crimson_fan"
-              ? [
-                  { speaker: "partner", text: "Multiple thermal contacts closing in beneath the lanterns, Valeena—watch your flank!" },
-                  { speaker: "hero", text: "Perfect! More targets for my 360° Cyclone Spin. Let's dance!" },
-                ]
-              : [
-                  { speaker: "partner", text: "Wilder, elite shrine guards just dropped into the courtyard!" },
-                  { speaker: "hero", text: "I see them, Valeena. Staying airborne and parrying their daggers." },
-                ],
+          triggerX: 1240,
+          lockL: 1080,
+          lockR: 2060,
+          queue: ["cybershadow", "ronin", "overwatch", "cybershadow", "grunt"],
+          dialogue: (f) => [
+            { speaker: "villain", name: "CYBER-SHADOW", portrait: "portrait_cybershadow", text: "The blossoms hide our steel, shinobi. Step beneath the Torii and vanish!" },
+            {
+              speaker: "partner",
+              text:
+                f.id === "crimson_fan"
+                  ? "Multiple Cyber-Shadows dropping from the lantern eaves, Valeena—watch your flank!"
+                  : "Wilder, elite Cyber-Shadows just dropped into the courtyard! Wall-jump the Torii if they box you in!",
+            },
+            {
+              speaker: "hero",
+              text:
+                f.id === "crimson_fan"
+                  ? "Perfect! More targets for my 360° Cyclone Spin. Let's dance!"
+                  : "I see them, Valeena. Staying airborne and parrying their blades.",
+            },
+          ],
+        },
+        {
+          title: "BLOSSOM BRIDGE",
+          triggerX: 2180,
+          lockL: 2020,
+          lockR: 2960,
+          queue: ["overwatch", "kunai", "grunt", "ronin", "overwatch", "grunt"],
+          dialogue: (f) => [
+            { speaker: "villain", name: "TECH OVERWATCH", portrait: "portrait_overwatch", text: "Thermal lock confirmed on Blossom Bridge! Drones firing high, Grunts sweeping low!" },
+            {
+              speaker: "partner",
+              text:
+                f.id === "crimson_fan"
+                  ? "Crossfire ahead, Valeena—duck the SMG volleys and fire ↑+Fan upward to shred their perimeter!"
+                  : "Overwatch team's dug in across the bridge, Wilder! Use ↑+Star anti-air or rush straight through with Shadow Dash!",
+            },
+          ],
+        },
+        {
+          title: "BELL TOWER TERRACE",
+          triggerX: 3080,
+          lockL: 2920,
+          lockR: 3860,
+          queue: ["enforcer", "cybershadow", "ronin", "overwatch", "grunt"],
+          dialogue: (f) => [
+            { speaker: "villain", name: "HEAVY ENFORCER", portrait: "portrait_enforcer", text: "The Shrine Council ordered zero survivors! Let's see your blades dent my shield!" },
+            {
+              speaker: "hero",
+              text:
+                f.id === "crimson_fan"
+                  ? "Good thing I can vault straight over your head off these Torii pillars!"
+                  : "Heavy shield, slow footing. I'll take the flank.",
+            },
+          ],
         },
         {
           title: "UPPER SHRINE EAVES",
-          triggerX: 2240,
-          lockL: 2100,
-          lockR: 2980,
-          queue: ["ronin", "kunai", "ronin", "kunai", "ronin", "ronin", "kunai"],
+          triggerX: 3980,
+          lockL: 3820,
+          lockR: 4760,
+          queue: ["cybershadow", "enforcer", "overwatch", "ronin", "kunai", "grunt"],
+          dialogue: (f) => [
+            {
+              speaker: "partner",
+              text:
+                f.id === "crimson_fan"
+                  ? "Crimson Shogun's sanctum is just past these upper eaves, Valeena! Break through his honor guard!"
+                  : "Almost at the Moonlit Sanctum, Wilder! Full Syndicate Squad ahead—build your combo meter!",
+            },
+          ],
         },
         {
           title: "CRIMSON SHOGUN",
           isBoss: true,
-          triggerX: 3060,
-          lockL: 2880,
-          lockR: 3748,
-          queue: ["boss", "ronin", "kunai", "ronin"],
+          triggerX: 4860,
+          lockL: 4680,
+          lockR: 5548,
+          queue: ["boss", "cybershadow", "overwatch", "ronin"],
           dialogue: (f) => [
             { speaker: "boss", name: "CRIMSON SHOGUN", text: `You dare spill blood inside the Moonlit Sanctum, ${f.name}?` },
             {
@@ -777,15 +976,15 @@
       fullName: "Chapter 4: Crown of Thunder",
       difficulty: "Master",
       diffClass: "diff-master",
-      mechanic: "4.2km Storm Spire",
+      mechanic: "5.8km Storm Spire • 6 Zones",
       bgKey: "bg_storm_citadel",
       theme: "citadel",
-      worldW: 4200,
+      worldW: 5800,
       wallL: 52,
-      wallR: 4148,
+      wallR: 5748,
       bossName: "GRAND SHOGUN OVERLORD",
       enemyScale: 1.46,
-      bossHp: 540,
+      bossHp: 560,
       skyGrad: ["#141c2c", "#24344d", "#374d68", "#101622"],
       floorColors: ["#4f5b70", "#323c4e", "#1b2230", "#0f141e"],
       copingColor: "#f5b841",
@@ -793,16 +992,16 @@
       railMidColor: "#4b5870",
       moteColors: ["#8ceeff", "#ffe08a"],
       weather: "rain",
-      helipadX: 3670,
+      helipadX: 5270,
       introDialogue: (f) =>
         f.id === "crimson_fan"
           ? [
-              { speaker: "hero", text: "Above the clouds at last, M.Wilder. Pouring rain, live lightning, and the Overlord's whole guard." },
+              { speaker: "hero", text: "Above the clouds at last, M.Wilder. Pouring rain, live lightning, and six sectors of the Overlord's elite guard." },
               { speaker: "partner", text: "Static's trying to jam our frequency, Valeena—watch for the vertical warning beams before lightning strikes!" },
-              { speaker: "hero", text: "I'll dash right past the thunder and meet the Overlord on his summit helipad!" },
+              { speaker: "hero", text: "I'll dash right past the thunder, break their Enforcer squads, and meet the Overlord on his summit helipad!" },
             ]
           : [
-              { speaker: "partner", text: "M.Wilder, can you hear me through this storm? Storm Citadel's radar is lighting up red!" },
+              { speaker: "partner", text: "M.Wilder, can you hear me through this storm? Storm Citadel's radar is lighting up red across six tower decks!" },
               { speaker: "hero", text: "Loud enough, Valeena. Lightning's striking right across the approach bridge." },
               { speaker: "partner", text: "Shadow Dash straight out of the warning beams and hold Block if you get pinned—Grand Shogun Overlord's waiting at the summit!" },
               { speaker: "hero", text: "On my way. Stay on the line." },
@@ -825,77 +1024,139 @@
         },
       ],
       platforms: [
-        // Zone 1: Storm Approach Bridge
+        // Zone 1: Storm Approach Bridge (0..1120)
         { x: 170, y: 448, w: 260, h: 16, style: "citadel" },
         { x: 540, y: 404, w: 320, h: 15, style: "citadel" },
         { x: 320, y: 286, w: 240, h: 14, style: "gantry" },
-        { x: 960, y: 446, w: 240, h: 16, style: "citadel" },
-        // Zone 2: Thunder Gauntlet
-        { x: 1320, y: 438, w: 260, h: 16, style: "citadel" },
-        { x: 1660, y: 362, w: 310, h: 15, style: "gantry" },
-        { x: 1420, y: 234, w: 250, h: 14, style: "overlook" },
-        { x: 2040, y: 448, w: 250, h: 16, style: "citadel" },
-        // Zone 3: Command Gantry
-        { x: 2410, y: 426, w: 280, h: 15, style: "citadel" },
-        { x: 2770, y: 342, w: 290, h: 14, style: "gantry" },
-        { x: 2520, y: 214, w: 250, h: 14, style: "overlook" },
-        { x: 2980, y: 446, w: 220, h: 16, style: "citadel" },
-        // Zone 4: Grand Helipad Finale (3200..4148)
-        { x: 3280, y: 444, w: 240, h: 16, style: "citadel" },
-        { x: 3820, y: 444, w: 240, h: 16, style: "citadel" },
-        { x: 3510, y: 334, w: 320, h: 15, style: "gantry" },
-        { x: 3560, y: 202, w: 220, h: 15, style: "overlook" },
+        { x: 920, y: 446, w: 220, h: 16, style: "citadel" },
+        // Zone 2: Thunder Gauntlet (1120..2040)
+        { x: 1260, y: 438, w: 260, h: 16, style: "citadel" },
+        { x: 1590, y: 362, w: 300, h: 15, style: "gantry" },
+        { x: 1360, y: 234, w: 250, h: 14, style: "overlook" },
+        { x: 1900, y: 448, w: 220, h: 16, style: "citadel" },
+        // Zone 3: Radar Relay Spire (2040..2980)
+        { x: 2220, y: 434, w: 270, h: 16, style: "citadel" },
+        { x: 2560, y: 350, w: 290, h: 15, style: "gantry" },
+        { x: 2330, y: 222, w: 250, h: 14, style: "overlook" },
+        { x: 2820, y: 448, w: 220, h: 16, style: "citadel" },
+        // Zone 4: Skybridge Intercept (2980..3920)
+        { x: 3160, y: 430, w: 270, h: 16, style: "citadel" },
+        { x: 3500, y: 344, w: 290, h: 15, style: "gantry" },
+        { x: 3270, y: 218, w: 250, h: 14, style: "overlook" },
+        { x: 3760, y: 448, w: 220, h: 16, style: "citadel" },
+        // Zone 5: Command Gantry (3920..4840)
+        { x: 4080, y: 426, w: 280, h: 15, style: "citadel" },
+        { x: 4430, y: 342, w: 290, h: 14, style: "gantry" },
+        { x: 4190, y: 214, w: 250, h: 14, style: "overlook" },
+        { x: 4650, y: 446, w: 210, h: 16, style: "citadel" },
+        // Zone 6: Grand Helipad Finale (4840..5748)
+        { x: 4920, y: 444, w: 240, h: 16, style: "citadel" },
+        { x: 5420, y: 444, w: 240, h: 16, style: "citadel" },
+        { x: 5130, y: 334, w: 310, h: 15, style: "gantry" },
+        { x: 5180, y: 202, w: 220, h: 15, style: "overlook" },
       ],
       pillars: [],
       steamVents: [],
       teslaPads: [],
       lightningEnabled: true,
       stagePickups: [
-        { x: 1180, y: GROUND_Y - 22, kind: "chi" },
-        { x: 1540, y: 204, kind: "heart" },
-        { x: 2640, y: 184, kind: "heart" },
-        { x: 3140, y: GROUND_Y - 22, kind: "heart" },
-        { x: 3180, y: GROUND_Y - 22, kind: "chi" },
+        { x: 1120, y: GROUND_Y - 22, kind: "chi" },
+        { x: 1480, y: 204, kind: "heart" },
+        { x: 2450, y: 192, kind: "chi" },
+        { x: 3390, y: 188, kind: "heart" },
+        { x: 4310, y: 184, kind: "heart" },
+        { x: 4780, y: GROUND_Y - 22, kind: "chi" },
       ],
       zones: [
         {
           title: "STORM APPROACH BRIDGE",
           triggerX: 240,
           lockL: 52,
-          lockR: 1220,
-          queue: ["ronin", "ronin", "kunai", "ronin", "kunai", "ronin"],
+          lockR: 1160,
+          queue: ["grunt", "overwatch", "ronin", "cybershadow", "grunt"],
         },
         {
           title: "THUNDER GAUNTLET",
-          triggerX: 1360,
-          lockL: 1200,
-          lockR: 2300,
-          queue: ["kunai", "ronin", "ronin", "kunai", "ronin", "kunai", "ronin"],
+          triggerX: 1280,
+          lockL: 1120,
+          lockR: 2120,
+          queue: ["overwatch", "grunt", "cybershadow", "ronin", "overwatch", "kunai"],
           dialogue: (f) => [
-            { speaker: "boss", name: "GRAND OVERLORD", text: "Let the storm strike them down! Hold the bridge at all costs!" },
+            { speaker: "boss", name: "GRAND OVERLORD", text: "Let the storm strike them down! Overwatch, calibrate the weather spire on their position!" },
+            { speaker: "villain", name: "TECH OVERWATCH", portrait: "portrait_overwatch", text: "Spire locked! Drones tracking through the rain—nowhere left to step!" },
             {
               speaker: "partner",
               text:
                 f.id === "crimson_fan"
-                  ? "Weather array is surging, Valeena—keep moving between lightning strikes!"
+                  ? "Weather array is surging, Valeena—lure their squad into the lightning beams and dash clear!"
                   : "Don't stand still on the deck, Wilder—the Overlord's firing up the storm grid!",
             },
           ],
         },
         {
+          title: "RADAR RELAY SPIRE",
+          triggerX: 2240,
+          lockL: 2080,
+          lockR: 3060,
+          queue: ["enforcer", "overwatch", "grunt", "cybershadow", "ronin"],
+          dialogue: (f) => [
+            { speaker: "villain", name: "HEAVY ENFORCER", portrait: "portrait_enforcer", text: "Relay spire's under Heavy Shield lockdown! One kinetic slam and you're off this tower!" },
+            {
+              speaker: "hero",
+              text:
+                f.id === "crimson_fan"
+                  ? "Let's see how well your armor grounds a lightning bolt, big guy!"
+                  : "Your shield won't stop a low sweep or a Shadow Slide.",
+            },
+          ],
+        },
+        {
+          title: "SKYBRIDGE INTERCEPT",
+          triggerX: 3180,
+          lockL: 3020,
+          lockR: 4000,
+          queue: ["cybershadow", "cybershadow", "overwatch", "ronin", "grunt", "kunai"],
+          dialogue: (f) => [
+            { speaker: "villain", name: "CYBER-SHADOW", portrait: "portrait_cybershadow", text: "Lightning masks our footsteps, intruder. Our twin blades strike before the thunder rolls!" },
+            {
+              speaker: "partner",
+              text:
+                f.id === "crimson_fan"
+                  ? "Twin Cyber-Shadows on the skybridge, Valeena—bait their dash, Perfect Parry, and counter!"
+                  : "Fast stealth contacts closing from both sides, Wilder! Hold the center and counter their rush!",
+            },
+          ],
+        },
+        {
           title: "COMMAND GANTRY",
-          triggerX: 2440,
-          lockL: 2260,
-          lockR: 3220,
-          queue: ["ronin", "kunai", "ronin", "kunai", "ronin", "ronin", "kunai", "ronin"],
+          triggerX: 4100,
+          lockL: 3940,
+          lockR: 4860,
+          queue: ["enforcer", "cybershadow", "overwatch", "enforcer", "ronin", "grunt"],
+          dialogue: (f) => [
+            {
+              speaker: "partner",
+              text:
+                f.id === "crimson_fan"
+                  ? "Summit Helipad is straight ahead, Valeena! Two Heavy Enforcers are anchoring the Overlord's command gantry!"
+                  : "Final bridge before the summit, Wilder! Break the double-Enforcer line and grab the Heart orb!",
+            },
+            {
+              speaker: "hero",
+              text:
+                f.id === "crimson_fan"
+                  ? "Double shields, double the fireworks. Here I go!"
+                  : "Copy that, Valeena. Pushing to the helipad.",
+            },
+          ],
         },
         {
           title: "GRAND SHOGUN OVERLORD",
           isBoss: true,
-          triggerX: 3320,
-          lockL: 3180,
-          lockR: 4148,
-          queue: ["boss", "ronin", "kunai", "ronin", "kunai"],
+          triggerX: 4940,
+          lockL: 4800,
+          lockR: 5748,
+          queue: ["boss", "enforcer", "cybershadow", "overwatch", "ronin"],
           dialogue: (f) => [
             { speaker: "boss", name: "GRAND SHOGUN OVERLORD", text: `So you broke through my entire empire, ${f.name}. Face the Crown of Thunder!` },
             {
@@ -924,15 +1185,15 @@
       fullName: "Chapter 5: Harbor Lockdown",
       difficulty: "Legend",
       diffClass: "diff-legend",
-      mechanic: "4.3km Port • Coils + Steam",
+      mechanic: "6.0km Port • Coils + Steam",
       bgKey: "bg_shadow_docks",
       theme: "docks",
-      worldW: 4300,
+      worldW: 6000,
       wallL: 52,
-      wallR: 4248,
+      wallR: 5948,
       bossName: "IRON KRAKEN WARLORD",
       enemyScale: 1.56,
-      bossHp: 620,
+      bossHp: 640,
       skyGrad: ["#0e1828", "#172a42", "#22405d", "#0b111c"],
       floorColors: ["#465568", "#2d3848", "#19202c", "#0e131b"],
       copingColor: "#22c7e5",
@@ -943,14 +1204,14 @@
       introDialogue: (f) =>
         f.id === "crimson_fan"
           ? [
-              { speaker: "partner", text: "Valeena, you're inside Pier 7. Watch the deck—armored containers, live arc coils, and high-pressure steam pipes everywhere." },
+              { speaker: "partner", text: "Valeena, you're inside Pier 7. Six kilometers of armored containers, live arc coils, and Syndicate boarding squads." },
               { speaker: "hero", text: "Nothing a little Blaze Dash and a war fan can't handle, M.Wilder. Where's the Iron Kraken Warlord?" },
               { speaker: "partner", text: "Guarding the flagship at the end of the drydock. Cut through the cranes—I'll jam their harbor alarms from here!" },
               { speaker: "hero", text: "Best partner in the city. Time to sink this smuggling fleet!" },
             ]
           : [
-              { speaker: "partner", text: "M.Wilder, welcome to Shadow Docks Pier 7! Iron Kraken Warlord's got the ferry locked down for Kurogane." },
-              { speaker: "hero", text: "I see the cargo cranes and live arc coils, Valeena. Any bypass?" },
+              { speaker: "partner", text: "M.Wilder, welcome to Shadow Docks Pier 7! Iron Kraken Warlord's got all six harbor berths locked down for Kurogane." },
+              { speaker: "hero", text: "I see the cargo cranes, Syndicate Grunts, and live arc coils, Valeena. Any bypass?" },
               { speaker: "partner", text: "Use the steam vents to vault over the energized coils—and save a Perfect Parry Counter for the Warlord!" },
               { speaker: "hero", text: "Copy that. Clearing the pier now." },
             ],
@@ -972,86 +1233,144 @@
         },
       ],
       platforms: [
-        // Zone 1: Container Pier 7
+        // Zone 1: Container Pier 7 (0..1120)
         { x: 160, y: 462, w: 280, h: 16, style: "train" },
         { x: 560, y: 416, w: 300, h: 16, style: "train" },
         { x: 350, y: 294, w: 220, h: 14, style: "gantry" },
-        { x: 960, y: 454, w: 250, h: 16, style: "hvac" },
-        // Zone 2: Crane Gantry Lockdown
-        { x: 1340, y: 444, w: 270, h: 16, style: "train" },
-        { x: 1680, y: 350, w: 320, h: 15, style: "gantry" },
-        { x: 1440, y: 218, w: 250, h: 14, style: "catwalk" },
-        { x: 2070, y: 452, w: 240, h: 16, style: "hvac" },
-        // Zone 3: High-Voltage Drydock
-        { x: 2440, y: 432, w: 290, h: 16, style: "train" },
-        { x: 2810, y: 336, w: 300, h: 15, style: "gantry" },
-        { x: 2540, y: 206, w: 250, h: 14, style: "overlook" },
-        { x: 3020, y: 452, w: 230, h: 16, style: "hvac" },
-        // Zone 4: Warship Dock Boss Arena (3280..4248)
-        { x: 3360, y: 446, w: 250, h: 16, style: "train" },
-        { x: 3910, y: 446, w: 250, h: 16, style: "train" },
-        { x: 3600, y: 328, w: 320, h: 15, style: "gantry" },
-        { x: 3650, y: 198, w: 220, h: 14, style: "catwalk" },
+        { x: 920, y: 454, w: 220, h: 16, style: "hvac" },
+        // Zone 2: Crane Gantry Lockdown (1120..2080)
+        { x: 1260, y: 444, w: 270, h: 16, style: "train" },
+        { x: 1600, y: 350, w: 310, h: 15, style: "gantry" },
+        { x: 1360, y: 218, w: 250, h: 14, style: "catwalk" },
+        { x: 1920, y: 452, w: 220, h: 16, style: "hvac" },
+        // Zone 3: Cargo Vault Deck (2080..3040)
+        { x: 2240, y: 442, w: 280, h: 16, style: "train" },
+        { x: 2590, y: 344, w: 300, h: 15, style: "gantry" },
+        { x: 2350, y: 214, w: 250, h: 14, style: "overlook" },
+        { x: 2880, y: 452, w: 220, h: 16, style: "hvac" },
+        // Zone 4: High-Voltage Drydock (3040..4020)
+        { x: 3220, y: 432, w: 290, h: 16, style: "train" },
+        { x: 3580, y: 336, w: 300, h: 15, style: "gantry" },
+        { x: 3330, y: 206, w: 250, h: 14, style: "overlook" },
+        { x: 3840, y: 452, w: 220, h: 16, style: "hvac" },
+        // Zone 5: Armada Boarding Ramp (4020..4980)
+        { x: 4180, y: 438, w: 290, h: 16, style: "train" },
+        { x: 4540, y: 340, w: 300, h: 15, style: "gantry" },
+        { x: 4290, y: 210, w: 250, h: 14, style: "catwalk" },
+        { x: 4780, y: 452, w: 220, h: 16, style: "hvac" },
+        // Zone 6: Warship Dock Boss Arena (4980..5948)
+        { x: 5080, y: 446, w: 250, h: 16, style: "train" },
+        { x: 5610, y: 446, w: 250, h: 16, style: "train" },
+        { x: 5320, y: 328, w: 320, h: 15, style: "gantry" },
+        { x: 5370, y: 198, w: 220, h: 14, style: "catwalk" },
       ],
       pillars: [],
       steamVents: [
         { x: 500, y: GROUND_Y, w: 66 },
-        { x: 1615, y: GROUND_Y, w: 66 },
-        { x: 2740, y: GROUND_Y, w: 66 },
-        { x: 3760, y: GROUND_Y, w: 66 },
+        { x: 1540, y: GROUND_Y, w: 66 },
+        { x: 2520, y: GROUND_Y, w: 66 },
+        { x: 3500, y: GROUND_Y, w: 66 },
+        { x: 4460, y: GROUND_Y, w: 66 },
+        { x: 5470, y: GROUND_Y, w: 66 },
       ],
       teslaPads: [
         { x: 760, y: GROUND_Y, w: 92, phaseOffset: 0.2 },
-        { x: 1860, y: GROUND_Y, w: 96, phaseOffset: 1.5 },
-        { x: 2930, y: GROUND_Y, w: 96, phaseOffset: 2.8 },
+        { x: 1780, y: GROUND_Y, w: 94, phaseOffset: 1.5 },
+        { x: 2740, y: GROUND_Y, w: 94, phaseOffset: 2.8 },
+        { x: 3710, y: GROUND_Y, w: 94, phaseOffset: 1.1 },
+        { x: 4660, y: GROUND_Y, w: 94, phaseOffset: 2.4 },
       ],
       lightningEnabled: false,
       stagePickups: [
-        { x: 1210, y: GROUND_Y - 22, kind: "chi" },
-        { x: 1565, y: 188, kind: "heart" },
-        { x: 2665, y: 176, kind: "heart" },
-        { x: 3210, y: GROUND_Y - 22, kind: "heart" },
-        { x: 3255, y: GROUND_Y - 22, kind: "chi" },
+        { x: 1130, y: GROUND_Y - 22, kind: "chi" },
+        { x: 1480, y: 188, kind: "heart" },
+        { x: 2475, y: 184, kind: "chi" },
+        { x: 3455, y: 176, kind: "heart" },
+        { x: 4415, y: 180, kind: "heart" },
+        { x: 4930, y: GROUND_Y - 22, kind: "chi" },
       ],
       zones: [
         {
           title: "CONTAINER PIER 7",
           triggerX: 240,
           lockL: 52,
-          lockR: 1250,
-          queue: ["ronin", "kunai", "ronin", "ronin", "kunai", "ronin", "kunai"],
+          lockR: 1160,
+          queue: ["grunt", "overwatch", "ronin", "grunt", "cybershadow", "kunai"],
         },
         {
           title: "CRANE GANTRY LOCKDOWN",
-          triggerX: 1380,
-          lockL: 1220,
-          lockR: 2350,
-          queue: ["kunai", "ronin", "ronin", "kunai", "ronin", "kunai", "ronin", "ronin"],
+          triggerX: 1280,
+          lockL: 1120,
+          lockR: 2140,
+          queue: ["overwatch", "grunt", "cybershadow", "ronin", "overwatch", "grunt"],
           dialogue: (f) => [
-            { speaker: "boss", name: "IRON KRAKEN WARLORD", text: "Flood the pier with high voltage! Drop those ninjas into the bay!" },
+            { speaker: "villain", name: "SYNDICATE GRUNT", portrait: "portrait_grunt", text: "Warlord's orders: energize the drydock coils and seal the crane gantries! Drop these ninjas into the bay!" },
             {
               speaker: "partner",
               text:
                 f.id === "crimson_fan"
-                  ? "Drydock coils just spiked red, Valeena! Stay aloft on the cranes!"
+                  ? "Drydock coils just spiked red, Valeena! Ride the steam vents and stay aloft on the cranes!"
                   : "Pier voltage is surging, Wilder! Use the steam pipes to stay off the deck!",
             },
           ],
         },
         {
+          title: "CARGO VAULT DECK",
+          triggerX: 2260,
+          lockL: 2100,
+          lockR: 3120,
+          queue: ["enforcer", "overwatch", "grunt", "ronin", "cybershadow"],
+          dialogue: (f) => [
+            { speaker: "villain", name: "HEAVY ENFORCER", portrait: "portrait_enforcer", text: "This weapons shipment is bound for Emperor Kurogane! You aren't touching a single crate!" },
+            {
+              speaker: "hero",
+              text:
+                f.id === "crimson_fan"
+                  ? "Don't worry—I'm sinking the crates AND your riot shield!"
+                  : "Then Kurogane can wait in the dark. Coming through.",
+            },
+          ],
+        },
+        {
           title: "HIGH-VOLTAGE DRYDOCK",
-          triggerX: 2480,
-          lockL: 2300,
-          lockR: 3300,
-          queue: ["ronin", "kunai", "ronin", "ronin", "kunai", "ronin", "kunai", "ronin"],
+          triggerX: 3240,
+          lockL: 3080,
+          lockR: 4080,
+          queue: ["cybershadow", "overwatch", "kunai", "enforcer", "ronin", "grunt"],
+          dialogue: (f) => [
+            { speaker: "villain", name: "TECH OVERWATCH", portrait: "portrait_overwatch", text: "Harbor drones scrambled! Crossfire matrix online—lock every exit!" },
+            {
+              speaker: "partner",
+              text:
+                f.id === "crimson_fan"
+                  ? "Overwatch drones and an Enforcer backing them up, Valeena! Take out the ranged guys first!"
+                  : "Heavy crossfire across the drydock, Wilder! Clear the Tech Overwatch units before tackling the Enforcer!",
+            },
+          ],
+        },
+        {
+          title: "ARMADA BOARDING RAMP",
+          triggerX: 4200,
+          lockL: 4040,
+          lockR: 5000,
+          queue: ["enforcer", "cybershadow", "overwatch", "cybershadow", "ronin", "grunt"],
+          dialogue: (f) => [
+            {
+              speaker: "partner",
+              text:
+                f.id === "crimson_fan"
+                  ? "That's the flagship ramp straight ahead, Valeena! Iron Kraken's whole Syndicate Squad is stacked on the dock!"
+                  : "Last pier before Iron Kraken Warlord, Wilder! Break through their boarding squad!",
+            },
+          ],
         },
         {
           title: "IRON KRAKEN WARLORD",
           isBoss: true,
-          triggerX: 3420,
-          lockL: 3260,
-          lockR: 4248,
-          queue: ["boss", "ronin", "kunai", "ronin", "kunai"],
+          triggerX: 5100,
+          lockL: 4960,
+          lockR: 5948,
+          queue: ["boss", "enforcer", "overwatch", "cybershadow", "grunt"],
           dialogue: (f) => [
             { speaker: "boss", name: "IRON KRAKEN WARLORD", text: `Nobody boards the Syndicate armada alive, ${f.name}! Feel the iron tide!` },
             {
@@ -1080,15 +1399,15 @@
       fullName: "Chapter 6: Heart of the Syndicate",
       difficulty: "Mythic",
       diffClass: "diff-mythic",
-      mechanic: "4.5km Finale • Pillars + Storm",
+      mechanic: "6.2km Finale • Pillars + Storm",
       bgKey: "bg_obsidian_dojo",
       theme: "pagoda",
-      worldW: 4500,
+      worldW: 6200,
       wallL: 52,
-      wallR: 4448,
+      wallR: 6148,
       bossName: "EMPEROR KUROGANE",
       enemyScale: 1.68,
-      bossHp: 740,
+      bossHp: 780,
       skyGrad: ["#190d14", "#33141c", "#54201f", "#12090e"],
       floorColors: ["#40272f", "#2a1820", "#180e14", "#0e080c"],
       copingColor: "#f5b841",
@@ -1099,13 +1418,13 @@
       introDialogue: (f) =>
         f.id === "crimson_fan"
           ? [
-              { speaker: "partner", text: "Valeena, you made it inside the volcanic Obsidian Dojo. Lava vents, dragon pillars, and storm lightning pouring through the roof." },
-              { speaker: "hero", text: "Every district, every ambush, every boss led straight to this hall, M.Wilder." },
+              { speaker: "partner", text: "Valeena, you made it inside the volcanic Obsidian Dojo. Six inner halls, dragon pillars, magma vents, and storm lightning." },
+              { speaker: "hero", text: "Every district, every Syndicate Squad commander, every boss led straight to this hall, M.Wilder." },
               { speaker: "partner", text: "I'm sealing off Kurogane's escape tunnels from the outside. End his reign—and come back in one piece." },
               { speaker: "hero", text: "Save me a seat on the penthouse roof at sunrise, Wilder. Here I go!" },
             ]
           : [
-              { speaker: "partner", text: "M.Wilder, this is it—the innermost sanctum of the Crimson Syndicate! Heat sensors are off the charts!" },
+              { speaker: "partner", text: "M.Wilder, this is it—the innermost sanctum of the Crimson Syndicate! Six fortified chambers to Emperor Kurogane!" },
               { speaker: "hero", text: "I can feel the magma updrafts from here, Valeena. Obsidian pillars and storm lightning ahead." },
               { speaker: "partner", text: "I've cut off Kurogane's outer perimeter—there's nowhere left for him to run. Show him the full Shadow Suit!" },
               { speaker: "hero", text: "Locking in, Valeena. Let's end the Syndicate for good." },
@@ -1135,62 +1454,79 @@
         },
       ],
       platforms: [
-        // Zone 1: Magma Gate Approach
+        // Zone 1: Magma Gate Approach (0..1140)
         { x: 165, y: 454, w: 260, h: 16, style: "pagoda", lanterns: true },
         { x: 540, y: 392, w: 290, h: 15, style: "pagoda", lanterns: true },
         { x: 320, y: 262, w: 220, h: 14, style: "overlook" },
-        { x: 960, y: 446, w: 250, h: 16, style: "pagoda" },
-        // Zone 2: Dragon Pillar Hall
-        { x: 1360, y: 440, w: 250, h: 16, style: "pagoda", lanterns: true },
-        { x: 1710, y: 344, w: 300, h: 15, style: "pagoda", lanterns: true },
-        { x: 1480, y: 214, w: 250, h: 14, style: "overlook" },
-        { x: 2120, y: 446, w: 250, h: 16, style: "pagoda" },
-        // Zone 3: Sanctum of Ember
-        { x: 2520, y: 430, w: 280, h: 16, style: "pagoda", lanterns: true },
-        { x: 2890, y: 334, w: 310, h: 15, style: "pagoda", lanterns: true },
-        { x: 2640, y: 200, w: 240, h: 14, style: "overlook" },
-        { x: 3140, y: 448, w: 240, h: 16, style: "pagoda" },
-        // Zone 4: Emperor's Obsidian Throne (3440..4448)
-        { x: 3540, y: 442, w: 250, h: 16, style: "pagoda", lanterns: true },
-        { x: 4100, y: 442, w: 250, h: 16, style: "pagoda", lanterns: true },
-        { x: 3780, y: 326, w: 320, h: 15, style: "pagoda", lanterns: true },
-        { x: 3830, y: 196, w: 220, h: 14, style: "overlook" },
+        { x: 920, y: 446, w: 220, h: 16, style: "pagoda" },
+        // Zone 2: Dragon Pillar Hall (1140..2120)
+        { x: 1280, y: 440, w: 250, h: 16, style: "pagoda", lanterns: true },
+        { x: 1630, y: 344, w: 300, h: 15, style: "pagoda", lanterns: true },
+        { x: 1400, y: 214, w: 250, h: 14, style: "overlook" },
+        { x: 1960, y: 446, w: 220, h: 16, style: "pagoda" },
+        // Zone 3: Forge of Shadows (2120..3120)
+        { x: 2290, y: 438, w: 260, h: 16, style: "pagoda", lanterns: true },
+        { x: 2640, y: 340, w: 300, h: 15, style: "pagoda", lanterns: true },
+        { x: 2410, y: 210, w: 240, h: 14, style: "overlook" },
+        { x: 2960, y: 448, w: 220, h: 16, style: "pagoda" },
+        // Zone 4: Sanctum of Ember (3120..4120)
+        { x: 3290, y: 430, w: 280, h: 16, style: "pagoda", lanterns: true },
+        { x: 3650, y: 334, w: 310, h: 15, style: "pagoda", lanterns: true },
+        { x: 3410, y: 200, w: 240, h: 14, style: "overlook" },
+        { x: 3940, y: 448, w: 220, h: 16, style: "pagoda" },
+        // Zone 5: Imperial Honor Guard (4120..5140)
+        { x: 4300, y: 434, w: 270, h: 16, style: "pagoda", lanterns: true },
+        { x: 4660, y: 336, w: 300, h: 15, style: "pagoda", lanterns: true },
+        { x: 4420, y: 204, w: 240, h: 14, style: "overlook" },
+        { x: 4940, y: 448, w: 220, h: 16, style: "pagoda" },
+        // Zone 6: Emperor's Obsidian Throne (5140..6148)
+        { x: 5240, y: 442, w: 250, h: 16, style: "pagoda", lanterns: true },
+        { x: 5800, y: 442, w: 250, h: 16, style: "pagoda", lanterns: true },
+        { x: 5480, y: 326, w: 320, h: 15, style: "pagoda", lanterns: true },
+        { x: 5530, y: 196, w: 220, h: 14, style: "overlook" },
       ],
       pillars: [
-        { x: 1630, y: 225, w: 38, h: GROUND_Y - 225 },
-        { x: 2815, y: 215, w: 38, h: GROUND_Y - 215 },
-        { x: 3920, y: 255, w: 38, h: GROUND_Y - 255 },
+        { x: 1555, y: 225, w: 38, h: GROUND_Y - 225 },
+        { x: 2565, y: 220, w: 38, h: GROUND_Y - 220 },
+        { x: 3575, y: 215, w: 38, h: GROUND_Y - 215 },
+        { x: 4585, y: 220, w: 38, h: GROUND_Y - 220 },
+        { x: 5620, y: 255, w: 38, h: GROUND_Y - 255 },
       ],
       steamVents: [
-        { x: 890, y: GROUND_Y, w: 66 },
-        { x: 2440, y: GROUND_Y, w: 66 },
-        { x: 3670, y: GROUND_Y, w: 66 },
+        { x: 860, y: GROUND_Y, w: 66 },
+        { x: 2210, y: GROUND_Y, w: 66 },
+        { x: 3210, y: GROUND_Y, w: 66 },
+        { x: 4220, y: GROUND_Y, w: 66 },
+        { x: 5370, y: GROUND_Y, w: 66 },
       ],
       teslaPads: [],
       lightningEnabled: true,
       stagePickups: [
-        { x: 1230, y: GROUND_Y - 22, kind: "chi" },
-        { x: 1605, y: 184, kind: "heart" },
-        { x: 2760, y: 170, kind: "heart" },
-        { x: 3340, y: GROUND_Y - 22, kind: "heart" },
-        { x: 3390, y: GROUND_Y - 22, kind: "chi" },
+        { x: 1140, y: GROUND_Y - 22, kind: "chi" },
+        { x: 1525, y: 184, kind: "heart" },
+        { x: 2530, y: 180, kind: "chi" },
+        { x: 3530, y: 170, kind: "heart" },
+        { x: 4540, y: 174, kind: "heart" },
+        { x: 5060, y: GROUND_Y - 22, kind: "heart" },
+        { x: 5110, y: GROUND_Y - 22, kind: "chi" },
       ],
       zones: [
         {
           title: "MAGMA GATE APPROACH",
           triggerX: 250,
           lockL: 52,
-          lockR: 1290,
-          queue: ["ronin", "ronin", "kunai", "ronin", "kunai", "ronin", "ronin"],
+          lockR: 1180,
+          queue: ["grunt", "cybershadow", "overwatch", "ronin", "grunt", "kunai"],
         },
         {
           title: "DRAGON PILLAR HALL",
-          triggerX: 1420,
-          lockL: 1260,
-          lockR: 2440,
-          queue: ["kunai", "ronin", "ronin", "kunai", "ronin", "kunai", "ronin", "ronin"],
+          triggerX: 1320,
+          lockL: 1160,
+          lockR: 2180,
+          queue: ["enforcer", "cybershadow", "overwatch", "ronin", "grunt", "cybershadow"],
           dialogue: (f) => [
             { speaker: "boss", name: "EMPEROR KUROGANE", text: "Show them the true fury of the Obsidian Guard! Leave no shadow standing!" },
+            { speaker: "villain", name: "CYBER-SHADOW", portrait: "portrait_cybershadow", text: "By the Emperor's decree—your legacy ends inside the Dragon Hall!" },
             {
               speaker: "partner",
               text:
@@ -1201,21 +1537,66 @@
           ],
         },
         {
+          title: "FORGE OF SHADOWS",
+          triggerX: 2320,
+          lockL: 2160,
+          lockR: 3180,
+          queue: ["enforcer", "overwatch", "grunt", "cybershadow", "enforcer", "ronin"],
+          dialogue: (f) => [
+            { speaker: "villain", name: "HEAVY ENFORCER", portrait: "portrait_enforcer", text: "Every cyber-blade and riot shield in this city was forged right here—and we'll bury you in it!" },
+            { speaker: "villain", name: "TECH OVERWATCH", portrait: "portrait_overwatch", text: "Dual Enforcers up front, Recon Drones high! Lock all firing arcs!" },
+            {
+              speaker: "hero",
+              text:
+                f.id === "crimson_fan"
+                  ? "Then let's melt this forge down to ash, Wilder!"
+                  : "Two Enforcers and Overwatch support—breaking their formation now.",
+            },
+          ],
+        },
+        {
           title: "SANCTUM OF EMBER",
-          triggerX: 2560,
-          lockL: 2380,
-          lockR: 3440,
-          queue: ["ronin", "kunai", "ronin", "kunai", "ronin", "ronin", "kunai", "ronin", "kunai"],
+          triggerX: 3320,
+          lockL: 3160,
+          lockR: 4180,
+          queue: ["cybershadow", "overwatch", "ronin", "kunai", "enforcer", "cybershadow", "grunt"],
+          dialogue: (f) => [
+            {
+              speaker: "partner",
+              text:
+                f.id === "crimson_fan"
+                  ? "Halfway through Kurogane's inner dojo, Valeena! Thermal vents are active—use them to dodge ground shockwaves!"
+                  : "You're tearing right through the Sanctum, Wilder! Stay sharp—his inner assassins are closing fast!",
+            },
+          ],
+        },
+        {
+          title: "IMPERIAL HONOR GUARD",
+          triggerX: 4320,
+          lockL: 4160,
+          lockR: 5160,
+          queue: ["enforcer", "cybershadow", "overwatch", "enforcer", "ronin", "cybershadow"],
+          dialogue: (f) => [
+            { speaker: "villain", name: "SYNDICATE GRUNT", portrait: "portrait_grunt", text: "All Syndicate Squad veterans—form the final wall before the Obsidian Throne! Do not yield!" },
+            { speaker: "villain", name: "TECH OVERWATCH", portrait: "portrait_overwatch", text: "Maximum power to every drone and kinetic shield! Stop them here!" },
+            {
+              speaker: "hero",
+              text:
+                f.id === "crimson_fan"
+                  ? "Last line of defense before Kurogane, Wilder. Time to unleash everything!"
+                  : "One final wall between us and the Emperor, Valeena. Breaking straight through.",
+            },
+          ],
         },
         {
           title: "EMPEROR KUROGANE",
           isBoss: true,
-          triggerX: 3580,
-          lockL: 3420,
-          lockR: 4448,
-          queue: ["boss", "ronin", "kunai", "ronin", "kunai", "ronin"],
+          triggerX: 5260,
+          lockL: 5120,
+          lockR: 6148,
+          queue: ["boss", "enforcer", "cybershadow", "overwatch", "ronin", "grunt"],
           dialogue: (f) => [
-            { speaker: "boss", name: "EMPEROR KUROGANE", text: `Five strongholds fallen... Now stand before the Sovereign of Obsidian, ${f.name}!` },
+            { speaker: "boss", name: "EMPEROR KUROGANE", text: `Five strongholds and my entire Syndicate Squad fallen... Now stand before the Sovereign of Obsidian, ${f.name}!` },
             {
               speaker: "partner",
               text:
@@ -1276,6 +1657,18 @@
     "enemy_boss_run",
     "enemy_boss_windup",
     "enemy_boss_atk",
+    "enemy_grunt_idle",
+    "enemy_grunt_atk",
+    "enemy_cybershadow_idle",
+    "enemy_cybershadow_atk",
+    "enemy_enforcer_idle",
+    "enemy_enforcer_atk",
+    "enemy_overwatch_idle",
+    "enemy_overwatch_atk",
+    "portrait_grunt",
+    "portrait_cybershadow",
+    "portrait_enforcer",
+    "portrait_overwatch",
   ];
 
   const sprites = {};
@@ -1324,6 +1717,14 @@
     enemy_boss_run: { h: 144, offsetX: 14 },
     enemy_boss_windup: { h: 160, offsetX: 8 },
     enemy_boss_atk: { h: 146, offsetX: 30 },
+    enemy_grunt_idle: { h: 106, offsetX: 6 },
+    enemy_grunt_atk: { h: 116, offsetX: 12 },
+    enemy_cybershadow_idle: { h: 106, offsetX: 4 },
+    enemy_cybershadow_atk: { h: 110, offsetX: 18 },
+    enemy_enforcer_idle: { h: 128, offsetX: 10 },
+    enemy_enforcer_atk: { h: 140, offsetX: 10 },
+    enemy_overwatch_idle: { h: 112, offsetX: 4 },
+    enemy_overwatch_atk: { h: 114, offsetX: 12 },
   };
 
   // --------------------------------------------------------------------------
@@ -1865,11 +2266,11 @@
     let channelHtml = "ON FIELD";
     let isComms = false;
 
-    if (sp === "boss") {
+    if (sp === "boss" || sp === "villain") {
       isBoss = true;
-      portraitKey = "boss_portrait";
+      portraitKey = line.portrait || "boss_portrait";
       speakerName = line.name || state.stage.bossName;
-      channelHtml = "HOSTILE SIGNAL";
+      channelHtml = line.channel || (line.portrait ? "SYNDICATE SQUAD" : "HOSTILE SIGNAL");
     } else if (sp === "partner") {
       isPartner = true;
       isComms = true;
@@ -2302,16 +2703,28 @@
       }
     }
 
-    let sy = type === "kunai" ? 210 : 120;
-    if (type === "boss") sy = 150;
+    let sy = type === "kunai" || type === "overwatch" ? 210 : 120;
+    if (type === "boss" || type === "enforcer") sy = 150;
 
-    const waveScale = st.enemyScale * (1 + state.zoneIndex * 0.1);
+    const waveScale = st.enemyScale * (1 + state.zoneIndex * 0.08);
     const isBoss = type === "boss";
+    const isEnforcer = type === "enforcer";
+    const isCyberShadow = type === "cybershadow";
+    const isOverwatch = type === "overwatch";
+    const isGrunt = type === "grunt";
     const isKunai = type === "kunai";
     const maxHp = isBoss
       ? st.bossHp
+      : isEnforcer
+      ? Math.round(156 * waveScale)
+      : isCyberShadow
+      ? Math.round(78 * waveScale)
+      : isOverwatch
+      ? Math.round(74 * waveScale)
+      : isGrunt
+      ? Math.round(64 * waveScale)
       : isKunai
-      ? Math.round(46 * waveScale)
+      ? Math.round(48 * waveScale)
       : Math.round(62 * waveScale);
 
     const enemy = {
@@ -2319,8 +2732,8 @@
       type,
       x: sx,
       y: sy,
-      w: isBoss ? 62 : 42,
-      h: isBoss ? 118 : 88,
+      w: isBoss ? 62 : isEnforcer ? 58 : isCyberShadow ? 40 : 42,
+      h: isBoss ? 118 : isEnforcer ? 112 : isCyberShadow ? 86 : 88,
       vx: 0,
       vy: 0,
       facing: sx > p.x ? -1 : 1,
@@ -2332,14 +2745,26 @@
       attackKind: "melee",
       attackHitDone: false,
       flashTimer: 0,
+      shieldFlashTimer: 0,
+      burstShotsLeft: 0,
+      burstTimer: 0,
       hazardCooldown: 0,
-      aiCooldown: 0.55 + Math.random() * 0.4,
+      aiCooldown: 0.5 + Math.random() * 0.4,
       jumpCooldown: 0.9,
       animT: Math.random() * 6,
     };
 
     state.enemies.push(enemy);
-    spawnBurst(sx + enemy.w / 2, sy + enemy.h / 2, isBoss ? "#ff5247" : "#a8b7d4", isBoss ? 18 : 10);
+    const spawnColor = isBoss
+      ? "#ff5247"
+      : isEnforcer
+      ? "#f5b841"
+      : isCyberShadow || isOverwatch
+      ? "#56e8ff"
+      : isGrunt
+      ? "#ffe17d"
+      : "#a8b7d4";
+    spawnBurst(sx + enemy.w / 2, sy + enemy.h / 2, spawnColor, isBoss ? 18 : isEnforcer ? 15 : 10);
   }
 
   // --------------------------------------------------------------------------
@@ -3081,44 +3506,104 @@
   }
 
   function damageEnemy(enemy, dmg, knockDir, label = null, labelColor = "#ffd29d", isHeavy = false) {
-    enemy.hp -= dmg;
-    enemy.flashTimer = 0.12;
-    addCombo(1);
-    const mult = 1 + Math.min(3, Math.floor(state.combo / 5) * 0.25);
-
+    const p = state.player;
     const cx = enemy.x + enemy.w / 2;
     const cy = enemy.y + enemy.h * 0.35;
 
-    if (enemy.type !== "boss") {
+    // Heavy Enforcer Energy Riot Shield blocks frontal light standing attacks!
+    // Bypass via Crouching Sweeps, Low Ninja Slide, behind-the-back flanks, Heavy Finishers, or Parry Counters!
+    let finalDmg = dmg;
+    let finalLabel = label;
+    let finalColor = labelColor;
+    let shieldBlocked = false;
+    if (enemy.type === "enforcer" && (enemy.state === "chase" || enemy.state === "windup")) {
+      const hitFromFront = knockDir !== 0 && Math.sign(knockDir) === -enemy.facing;
+      const bypassLow = p && (p.crouching || p.sliding);
+      if (hitFromFront && !isHeavy && !bypassLow) {
+        shieldBlocked = true;
+        finalDmg = Math.max(6, Math.round(dmg * 0.45));
+        enemy.shieldFlashTimer = 0.22;
+        finalLabel = `SHIELDED ${finalDmg}`;
+        finalColor = "#56e8ff";
+      } else if (hitFromFront && (isHeavy || bypassLow)) {
+        enemy.shieldFlashTimer = 0.24;
+        if (!finalLabel) {
+          finalLabel = bypassLow ? `LOW BREAK ${finalDmg}!` : `SHIELD CRUSH ${finalDmg}!`;
+          finalColor = "#ffe17d";
+        }
+      }
+    }
+
+    enemy.hp -= finalDmg;
+    enemy.flashTimer = shieldBlocked ? 0.06 : 0.12;
+    addCombo(1);
+    const mult = 1 + Math.min(3, Math.floor(state.combo / 5) * 0.25);
+
+    if (enemy.type === "boss") {
+      enemy.vx += knockDir * 70;
+    } else if (enemy.type === "enforcer") {
+      if (shieldBlocked) {
+        enemy.vx += knockDir * 55;
+      } else if (isHeavy) {
+        enemy.vx = knockDir * 190;
+        enemy.vy = -125;
+        enemy.state = "hurt";
+        enemy.stateTimer = 0.26;
+      } else {
+        enemy.vx += knockDir * 95;
+      }
+    } else {
       enemy.vx = knockDir * (isHeavy ? 320 : 210);
       enemy.vy = isHeavy ? -240 : -140;
       enemy.state = "hurt";
       enemy.stateTimer = isHeavy ? 0.32 : 0.2;
-    } else {
-      enemy.vx += knockDir * 70;
     }
 
-    spawnBurst(cx, cy, isHeavy ? "#f5a453" : "#ff4d4d", isHeavy ? 14 : 9, isHeavy ? 320 : 230);
-    spawnFloatText(cx, cy - 16, label || `${dmg}`, labelColor, isHeavy ? 19 : 15);
-    SFX.hit(isHeavy);
+    if (shieldBlocked) {
+      spawnBurst(cx + enemy.facing * 26, cy, "#56e8ff", 10, 220);
+      SFX.block();
+    } else {
+      spawnBurst(cx, cy, isHeavy ? "#f5a453" : "#ff4d4d", isHeavy ? 14 : 9, isHeavy ? 320 : 230);
+      SFX.hit(isHeavy);
+    }
+    spawnFloatText(cx, cy - 16, finalLabel || `${finalDmg}`, finalColor, isHeavy ? 19 : 15);
     state.hitStop = Math.max(state.hitStop, isHeavy ? 0.055 : 0.032);
     addShake(isHeavy ? 7 : 3.5);
 
     if (enemy.hp <= 0) {
       enemy.dead = true;
       state.kills++;
-      const basePts = enemy.type === "boss" ? 1500 : enemy.type === "kunai" ? 180 : 140;
+      const basePts =
+        enemy.type === "boss"
+          ? 1500
+          : enemy.type === "enforcer"
+          ? 380
+          : enemy.type === "cybershadow"
+          ? 220
+          : enemy.type === "overwatch"
+          ? 210
+          : enemy.type === "kunai"
+          ? 180
+          : enemy.type === "grunt"
+          ? 150
+          : 140;
       state.score += Math.round(basePts * mult);
-      spawnBurst(cx, enemy.y + enemy.h * 0.5, "#ff5d55", enemy.type === "boss" ? 36 : 18, 360);
-      spawnBurst(cx, enemy.y + enemy.h * 0.5, "#ffd29d", enemy.type === "boss" ? 22 : 8, 280);
-      addShake(enemy.type === "boss" ? 14 : 6);
-      state.hitStop = Math.max(state.hitStop, enemy.type === "boss" ? 0.11 : 0.05);
+      spawnBurst(cx, enemy.y + enemy.h * 0.5, "#ff5d55", enemy.type === "boss" ? 36 : enemy.type === "enforcer" ? 26 : 18, 360);
+      spawnBurst(cx, enemy.y + enemy.h * 0.5, "#ffd29d", enemy.type === "boss" ? 22 : enemy.type === "enforcer" ? 14 : 8, 280);
+      addShake(enemy.type === "boss" ? 14 : enemy.type === "enforcer" ? 9 : 6);
+      state.hitStop = Math.max(state.hitStop, enemy.type === "boss" ? 0.11 : enemy.type === "enforcer" ? 0.075 : 0.05);
 
       if (enemy.type === "boss") {
         spawnFloatText(cx, cy - 30, `${state.stage.bossName} DEFEATED!`, "#ffd29d", 20);
         spawnPickup(cx - 24, enemy.y + enemy.h - 24, "heart");
         spawnPickup(cx + 24, enemy.y + enemy.h - 24, "chi");
-      } else if (Math.random() < 0.22) {
+      } else if (enemy.type === "enforcer") {
+        spawnFloatText(cx, cy - 26, "ENFORCER DOWN!", "#ffe17d", 18);
+        if (Math.random() < 0.65) {
+          const kind = state.player.hp < state.player.maxHp * 0.72 ? "heart" : "chi";
+          spawnPickup(cx, enemy.y + enemy.h - 24, kind);
+        }
+      } else if (Math.random() < 0.24) {
         const kind = state.player.hp < state.player.maxHp * 0.65 && Math.random() < 0.65 ? "heart" : "chi";
         spawnPickup(cx, enemy.y + enemy.h - 24, kind);
       }
@@ -3894,6 +4379,7 @@
         e.runAnim += dt * (4.4 + Math.abs(e.vx) * 0.022);
       }
       if (e.flashTimer > 0) e.flashTimer -= dt;
+      if (e.shieldFlashTimer > 0) e.shieldFlashTimer -= dt;
       if (e.hazardCooldown > 0) e.hazardCooldown -= dt;
       if (e.aiCooldown > 0) e.aiCooldown -= dt;
       if (e.jumpCooldown > 0) e.jumpCooldown -= dt;
@@ -3933,6 +4419,117 @@
               color: "#ff3b3b",
             });
             spawnBurst(ex + e.facing * 44, e.y + e.h * 0.44, "#ff6b63", 6, 170);
+          } else if (e.type === "grunt") {
+            // Syndicate Grunt: Electric Shock Baton strike!
+            e.stateTimer = 0.26;
+            e.vx = e.facing * (350 + st.index * 20);
+            e.swingStep = (e.swingStep || 0) === 1 ? 2 : 1;
+            SFX.zap();
+            state.slashArcs.push({
+              x: ex + e.facing * 38,
+              y: e.y + e.h * 0.45,
+              facing: e.facing,
+              radius: 64,
+              step: e.swingStep,
+              style: "arc",
+              life: 0.2,
+              maxLife: 0.2,
+              color: "#ffe17d",
+            });
+            spawnBurst(ex + e.facing * 42, e.y + e.h * 0.45, "#ffe17d", 8, 200);
+            spawnBurst(ex + e.facing * 42, e.y + e.h * 0.45, "#56e8ff", 5, 160);
+          } else if (e.type === "cybershadow") {
+            // Cyber-Shadow: High-speed Stealth Dash + Dual Cyber-Kama Twin X-Slash!
+            e.stateTimer = 0.28;
+            e.vx = e.facing * (540 + st.index * 28);
+            SFX.dash();
+            SFX.slash(3);
+            state.afterimages.push({
+              key: "enemy_cybershadow_atk",
+              x: ex,
+              y: e.y + e.h,
+              facing: e.facing,
+              life: 0.2,
+              maxLife: 0.2,
+              tint: "shadow",
+            });
+            state.slashArcs.push({
+              x: ex + e.facing * 44,
+              y: e.y + e.h * 0.44,
+              facing: e.facing,
+              radius: 74,
+              step: 3,
+              style: "cross",
+              life: 0.22,
+              maxLife: 0.22,
+              color: "#56e8ff",
+            });
+            spawnBurst(ex + e.facing * 46, e.y + e.h * 0.44, "#56e8ff", 10, 230);
+          } else if (e.type === "enforcer") {
+            // Heavy Enforcer: Kinetic Hammer Cleave or Ground Shockwave Slam!
+            if (e.attackKind === "hammer_slam") {
+              e.stateTimer = 0.36;
+              addShake(9);
+              SFX.hit(true);
+              spawnBurst(ex + e.facing * 36, e.y + e.h, "#f5b841", 16, 280);
+              spawnBurst(ex + e.facing * 36, e.y + e.h, "#56e8ff", 8, 220);
+              const swSpd = 385 + st.index * 20;
+              state.shockwaves.push({
+                x: ex + e.facing * 30,
+                y: e.y + e.h,
+                vx: e.facing * swSpd,
+                life: 1.35,
+                w: 36,
+                h: 36,
+                dmg: 17,
+              });
+            } else {
+              e.stateTimer = 0.32;
+              e.vx = e.facing * (270 + st.index * 16);
+              SFX.hit(true);
+              addShake(7);
+              state.slashArcs.push({
+                x: ex + e.facing * 52,
+                y: e.y + e.h * 0.48,
+                facing: e.facing,
+                radius: 92,
+                step: 5,
+                style: "arc",
+                life: 0.24,
+                maxLife: 0.24,
+                color: "#f5b841",
+              });
+              spawnBurst(ex + e.facing * 58, e.y + e.h * 0.5, "#ffe17d", 11, 240);
+            }
+          } else if (e.type === "overwatch") {
+            // Tech Overwatch: SMG 2-round burst (duckable!) OR Recon Drone aerial pulse bolt!
+            if (e.attackKind === "drone_shot") {
+              e.stateTimer = 0.26;
+              const droneX = ex + e.facing * 18;
+              const droneY = e.y - 10;
+              const ang = Math.atan2(py - droneY, px - droneX);
+              const spd = 460 + st.index * 26;
+              state.projectiles.push({
+                id: state.nextEntityId++,
+                owner: "enemy",
+                kind: "drone_bolt",
+                x: droneX,
+                y: droneY,
+                vx: Math.cos(ang) * spd,
+                vy: Math.sin(ang) * spd,
+                r: 10,
+                rot: ang,
+                dmg: 13,
+                life: 2.5,
+                parried: false,
+              });
+              spawnBurst(droneX, droneY, "#56e8ff", 8, 180);
+              SFX.zap();
+            } else {
+              e.stateTimer = 0.34;
+              e.burstShotsLeft = 2;
+              e.burstTimer = 0;
+            }
           } else if (e.type === "kunai") {
             e.stateTimer = 0.22;
             const ang = Math.atan2(py - (e.y + e.h * 0.38), px - ex);
@@ -4012,35 +4609,91 @@
         e.stateTimer -= dt;
         e.vx *= Math.pow(0.08, dt);
 
+        // Tech Overwatch sequential 2-round SMG plasma burst (head height so ducking dodges cleanly!)
+        if (e.type === "overwatch" && e.burstShotsLeft > 0) {
+          e.burstTimer -= dt;
+          if (e.burstTimer <= 0) {
+            e.burstShotsLeft--;
+            e.burstTimer = 0.14;
+            const spd = 560 + st.index * 26;
+            const shotY = e.y + 30; // Chest/head level: ducking clears right underneath!
+            state.projectiles.push({
+              id: state.nextEntityId++,
+              owner: "enemy",
+              kind: "laser",
+              x: ex + e.facing * 32,
+              y: shotY,
+              vx: e.facing * spd,
+              vy: 0,
+              r: 9,
+              rot: e.facing === 1 ? 0 : Math.PI,
+              dmg: 11,
+              life: 2.2,
+              parried: false,
+            });
+            spawnBurst(ex + e.facing * 34, shotY, "#ffb347", 5, 140);
+            SFX.shuriken();
+          }
+        }
+
         const isBossSword = e.type === "boss" && (e.attackKind === "charge" || e.attackKind === "cleave");
-        if ((e.type === "ronin" || isBossSword) && !e.attackHitDone) {
-          const reach = e.type === "boss" ? 112 : 78;
+        const isEnforcerHit = e.type === "enforcer" && e.attackKind === "hammer_cleave";
+        const isMeleeAttacker =
+          e.type === "ronin" || e.type === "grunt" || e.type === "cybershadow" || isEnforcerHit || isBossSword;
+        if (isMeleeAttacker && !e.attackHitDone) {
+          const reach =
+            e.type === "boss"
+              ? 112
+              : e.type === "enforcer"
+              ? 98
+              : e.type === "cybershadow"
+              ? 84
+              : e.type === "grunt"
+              ? 74
+              : 78;
           const hx = e.facing === 1 ? e.x + e.w * 0.35 : e.x + e.w * 0.65 - reach;
           if (rectsOverlap(hx, e.y + 4, reach, e.h - 6, p.x, p.y, p.w, p.h)) {
             e.attackHitDone = true;
-            damagePlayer(e.type === "boss" ? 22 : 14, e.facing, null, {
+            const atkDmg =
+              e.type === "boss"
+                ? 22
+                : e.type === "enforcer"
+                ? 20
+                : e.type === "cybershadow"
+                ? 15
+                : e.type === "grunt"
+                ? 13
+                : 14;
+            damagePlayer(atkDmg, e.facing, null, {
               sourceEnemy: e,
-              isHeavy: e.type === "boss",
+              isHeavy: e.type === "boss" || e.type === "enforcer",
             });
           }
         }
 
         if (e.stateTimer <= 0) {
-          // Ronin occasionally chains a rapid 2nd reverse katana swing when player stays close!
+          // Ronin & Cyber-Shadow occasionally chain a rapid 2nd strike when player stays close!
           if (
-            e.type === "ronin" &&
+            (e.type === "ronin" || e.type === "cybershadow") &&
             !e.chainedSwing &&
-            distX < 115 &&
+            distX < 120 &&
             Math.abs(dy) < 84 &&
-            Math.random() < 0.32 + st.index * 0.08
+            Math.random() < (e.type === "cybershadow" ? 0.44 : 0.32) + st.index * 0.06
           ) {
             e.chainedSwing = true;
             e.state = "windup";
-            e.stateTimer = 0.22;
+            e.stateTimer = e.type === "cybershadow" ? 0.18 : 0.22;
           } else {
             e.chainedSwing = false;
             e.state = "recover";
-            e.stateTimer = e.type === "boss" ? Math.max(0.34, 0.5 - st.index * 0.04) : 0.38;
+            e.stateTimer =
+              e.type === "boss"
+                ? Math.max(0.34, 0.5 - st.index * 0.04)
+                : e.type === "enforcer"
+                ? 0.52
+                : e.type === "cybershadow"
+                ? 0.28
+                : 0.38;
           }
         }
       } else if (e.state === "recover") {
@@ -4048,30 +4701,89 @@
         e.vx *= Math.pow(0.02, dt);
         if (e.stateTimer <= 0) {
           e.state = "chase";
-          e.aiCooldown = e.type === "boss" ? Math.max(0.34, 0.5 - st.index * 0.04) : 0.36 + Math.random() * 0.34;
+          e.aiCooldown =
+            e.type === "boss"
+              ? Math.max(0.34, 0.5 - st.index * 0.04)
+              : e.type === "enforcer"
+              ? 0.58 + Math.random() * 0.3
+              : e.type === "cybershadow"
+              ? 0.28 + Math.random() * 0.25
+              : 0.36 + Math.random() * 0.34;
         }
       } else {
         e.facing = dx >= 0 ? 1 : -1;
-        const speed = e.type === "boss" ? 225 + st.index * 16 : e.type === "kunai" ? 215 : 245 + st.index * 18;
+        const speed =
+          e.type === "boss"
+            ? 225 + st.index * 16
+            : e.type === "enforcer"
+            ? 148 + st.index * 10
+            : e.type === "cybershadow"
+            ? 315 + st.index * 18
+            : e.type === "overwatch"
+            ? 205 + st.index * 10
+            : e.type === "grunt"
+            ? 232 + st.index * 15
+            : e.type === "kunai"
+            ? 215
+            : 245 + st.index * 18;
 
-        if (e.type === "kunai") {
-          if (distX < 185) e.vx = -e.facing * speed;
-          else if (distX > 420) e.vx = e.facing * speed;
+        if (e.type === "kunai" || e.type === "overwatch") {
+          const minDist = e.type === "overwatch" ? 210 : 185;
+          const maxDist = e.type === "overwatch" ? 450 : 420;
+          if (distX < minDist) e.vx = -e.facing * speed;
+          else if (distX > maxDist) e.vx = e.facing * speed;
           else {
             e.vx *= Math.pow(0.05, dt);
             if (e.aiCooldown <= 0) {
+              if (e.type === "overwatch") {
+                e.attackKind = Math.random() < 0.56 ? "smg_burst" : "drone_shot";
+                e.stateTimer = Math.max(0.32, 0.42 - st.index * 0.015);
+              } else {
+                e.stateTimer = Math.max(0.34, 0.44 - st.index * 0.02);
+              }
               e.state = "windup";
-              e.stateTimer = Math.max(0.34, 0.44 - st.index * 0.02);
             }
           }
-        } else if (e.type === "ronin") {
-          if (distX > 98) e.vx = e.facing * speed;
+        } else if (e.type === "ronin" || e.type === "grunt") {
+          const engageDist = e.type === "grunt" ? 90 : 98;
+          if (distX > engageDist) e.vx = e.facing * speed;
           else {
             e.vx *= Math.pow(0.06, dt);
             if (e.aiCooldown <= 0 && Math.abs(dy) < 92) {
               e.chainedSwing = false;
               e.state = "windup";
-              e.stateTimer = Math.max(0.28, 0.36 - st.index * 0.015);
+              e.stateTimer = Math.max(0.28, (e.type === "grunt" ? 0.34 : 0.36) - st.index * 0.015);
+            }
+          }
+        } else if (e.type === "cybershadow") {
+          if (distX > 118) {
+            e.vx = e.facing * speed;
+            // Stealth dash lunge from mid-range!
+            if (distX < 250 && Math.abs(dy) < 88 && e.aiCooldown <= 0) {
+              e.chainedSwing = false;
+              e.state = "windup";
+              e.stateTimer = 0.24;
+            }
+          } else {
+            e.vx *= Math.pow(0.06, dt);
+            if (e.aiCooldown <= 0 && Math.abs(dy) < 92) {
+              e.chainedSwing = false;
+              e.state = "windup";
+              e.stateTimer = 0.23;
+            }
+          }
+        } else if (e.type === "enforcer") {
+          if (distX > 116) e.vx = e.facing * speed;
+          else e.vx *= Math.pow(0.05, dt);
+          if (e.aiCooldown <= 0 && Math.abs(dy) < 115) {
+            if (distX < 138 && Math.random() < 0.62) {
+              e.attackKind = "hammer_cleave";
+              e.stateTimer = 0.46;
+              e.state = "windup";
+            } else if (distX < 265) {
+              e.attackKind = "hammer_slam";
+              e.stateTimer = 0.52;
+              e.state = "windup";
             }
           }
         } else if (e.type === "boss") {
@@ -4096,10 +4808,10 @@
           }
         }
 
-        if (e.onGround && dy < -95 && distX < 340 && e.jumpCooldown <= 0) {
-          e.vy = -660;
+        if (e.type !== "enforcer" && e.onGround && dy < -95 && distX < 340 && e.jumpCooldown <= 0) {
+          e.vy = e.type === "cybershadow" ? -710 : -660;
           e.onGround = false;
-          e.jumpCooldown = 1.5 + Math.random() * 0.7;
+          e.jumpCooldown = e.type === "cybershadow" ? 1.15 : 1.5 + Math.random() * 0.7;
         }
       }
 
@@ -5730,7 +6442,7 @@
       const e = state.enemies[i];
       const cx = e.x + e.w / 2;
       const footY = e.y + e.h;
-      drawGroundShadow(cx, footY, e.type === "boss" ? 38 : 25);
+      drawGroundShadow(cx, footY, e.type === "boss" ? 38 : e.type === "enforcer" ? 34 : 25);
 
       const isMoving = e.onGround && Math.abs(e.vx) > 35;
       const strideFrame = Math.floor(e.runAnim || 0) % 2;
@@ -5759,6 +6471,79 @@
           rotation = 0.04;
         } else {
           key = "enemy_boss";
+        }
+      } else if (e.type === "enforcer") {
+        // Heavy Enforcer: towering Kinetic Hammer & Cyan Energy Riot Shield brute!
+        if (e.state === "windup") {
+          key = "enemy_enforcer_atk";
+          rotation = -0.06;
+          scaleY = 1.04;
+          bobY = 0;
+        } else if (e.state === "attack") {
+          key = "enemy_enforcer_atk";
+          rotation = 0.1;
+          scaleX = 1.06;
+          scaleY = 0.95;
+          bobY = 2;
+        } else {
+          key = "enemy_enforcer_idle";
+          if (isMoving) {
+            bobY = Math.abs(Math.sin((e.runAnim || 0) * Math.PI)) * -3.2;
+            rotation = 0.035;
+          }
+        }
+      } else if (e.type === "cybershadow") {
+        // Cyber-Shadow: hooded stealth ninja with crimson scarf & twin glowing cyan Cyber-Kama!
+        if (e.state === "windup") {
+          key = "enemy_cybershadow_idle";
+          rotation = -0.1;
+          scaleY = 0.94;
+          bobY = 3;
+        } else if (e.state === "attack") {
+          key = "enemy_cybershadow_atk";
+          rotation = 0.11;
+          scaleX = 1.07;
+          scaleY = 0.95;
+          bobY = 1;
+        } else {
+          key = "enemy_cybershadow_idle";
+          if (isMoving) {
+            bobY = Math.sin((e.runAnim || 0) * Math.PI * 1.15) * -4.6;
+            rotation = 0.08;
+          }
+        }
+      } else if (e.type === "overwatch") {
+        // Tech Overwatch: AR visor specialist with SMG & hovering Recon Drone!
+        if (e.state === "attack" || e.state === "windup") {
+          key = "enemy_overwatch_atk";
+          rotation = e.state === "windup" ? -0.04 : 0.04;
+          bobY = 0;
+        } else {
+          key = "enemy_overwatch_idle";
+          if (isMoving) {
+            bobY = Math.sin((e.runAnim || 0) * Math.PI) * -3.4;
+            rotation = Math.sign(e.vx) === e.facing ? 0.05 : -0.05;
+          }
+        }
+      } else if (e.type === "grunt") {
+        // Syndicate Grunt: armored patrol with red visor & electric shock baton!
+        if (e.state === "windup") {
+          key = "enemy_grunt_atk";
+          rotation = -0.08;
+          scaleY = 1.04;
+          bobY = 0;
+        } else if (e.state === "attack") {
+          key = "enemy_grunt_atk";
+          rotation = 0.11;
+          scaleX = 1.07;
+          scaleY = 0.94;
+          bobY = 2;
+        } else {
+          key = "enemy_grunt_idle";
+          if (isMoving) {
+            bobY = Math.sin((e.runAnim || 0) * Math.PI) * -3.6;
+            rotation = 0.05;
+          }
         }
       } else if (e.type === "kunai") {
         key = "enemy_kunai";
@@ -5806,19 +6591,54 @@
         tint: e.flashTimer > 0 ? "flash" : null,
       });
 
+      // Heavy Enforcer active frontal Energy Riot Shield shimmer
+      if (e.type === "enforcer" && (e.state === "chase" || e.state === "windup" || e.shieldFlashTimer > 0)) {
+        const sx = cx + e.facing * 32;
+        const sy = e.y + e.h * 0.48;
+        const alpha = e.shieldFlashTimer > 0 ? 0.72 : 0.24 + Math.sin(state.time * 7) * 0.06;
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = "#56e8ff";
+        ctx.fillStyle = "rgba(86, 232, 255, 0.22)";
+        ctx.lineWidth = e.shieldFlashTimer > 0 ? 4 : 2.2;
+        ctx.beginPath();
+        ctx.roundRect(sx - 6, sy - 36, 12, 72, 6);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
       if (e.state === "windup") {
-        // Steel glint star right on the raised katana blade to telegraph the incoming swing!
-        if (e.type === "ronin" || e.type === "boss") {
-          const glintX = cx + e.facing * (e.type === "boss" ? 36 : 22);
-          const glintY = e.y - (e.type === "boss" ? 16 : 12);
-          const glintR = (e.type === "boss" ? 20 : 14) + Math.sin(state.time * 48) * 4;
-          drawBladeGlint(glintX, glintY, glintR, e.type === "boss" ? "#ffe17d" : "#ff5247");
+        // Weapon glint / laser lock telegraph!
+        if (e.type === "ronin" || e.type === "boss" || e.type === "enforcer" || e.type === "grunt" || e.type === "cybershadow") {
+          const glintX = cx + e.facing * (e.type === "boss" ? 36 : e.type === "enforcer" ? 30 : 22);
+          const glintY = e.y - (e.type === "boss" ? 16 : e.type === "enforcer" ? 14 : 10);
+          const glintR = (e.type === "boss" ? 20 : e.type === "enforcer" ? 18 : 13) + Math.sin(state.time * 48) * 4;
+          const glintCol =
+            e.type === "boss" || e.type === "enforcer" || e.type === "grunt"
+              ? "#ffe17d"
+              : e.type === "cybershadow"
+              ? "#56e8ff"
+              : "#ff5247";
+          drawBladeGlint(glintX, glintY, glintR, glintCol);
+        } else if (e.type === "overwatch") {
+          // Faint cyan laser sight line telegraphing SMG / Drone shot
+          ctx.save();
+          ctx.strokeStyle = e.attackKind === "drone_shot" ? "rgba(86, 232, 255, 0.65)" : "rgba(255, 168, 76, 0.6)";
+          ctx.lineWidth = 2;
+          ctx.setLineDash([6, 6]);
+          ctx.beginPath();
+          const startY = e.attackKind === "drone_shot" ? e.y - 10 : e.y + 30;
+          ctx.moveTo(cx + e.facing * 24, startY);
+          ctx.lineTo(cx + e.facing * 220, startY);
+          ctx.stroke();
+          ctx.restore();
         }
         const pulse = 1 + Math.sin(state.time * 45) * 0.2;
         ctx.save();
-        ctx.translate(cx, e.y - (e.type === "boss" ? 36 : 24));
+        ctx.translate(cx, e.y - (e.type === "boss" ? 36 : e.type === "enforcer" ? 30 : 24));
         ctx.scale(pulse, pulse);
-        ctx.fillStyle = "#ff2e2e";
+        ctx.fillStyle = e.type === "cybershadow" || e.type === "overwatch" ? "#56e8ff" : "#ff2e2e";
         ctx.strokeStyle = "#111622";
         ctx.lineWidth = 3;
         ctx.font = "900 22px system-ui, sans-serif";
@@ -5828,15 +6648,15 @@
         ctx.restore();
       }
 
-      if (e.type !== "boss" && e.hp < e.maxHp) {
-        const bw = 46;
+      if (e.type !== "boss" && (e.hp < e.maxHp || e.type === "enforcer")) {
+        const bw = e.type === "enforcer" ? 66 : 46;
         const bx = cx - bw / 2;
-        const by = e.y - 12;
+        const by = e.y - (e.type === "enforcer" ? 16 : 12);
         ctx.fillStyle = "#111622";
         ctx.fillRect(bx - 1.5, by - 1.5, bw + 3, 8);
         ctx.fillStyle = "#3a4252";
         ctx.fillRect(bx, by, bw, 5);
-        ctx.fillStyle = "#e62e2d";
+        ctx.fillStyle = e.type === "enforcer" ? "#f5b841" : "#e62e2d";
         ctx.fillRect(bx, by, bw * Math.max(0, e.hp / e.maxHp), 5);
       }
     }
@@ -5995,6 +6815,48 @@
         ctx.fillStyle = "#18b8d6";
         ctx.beginPath();
         ctx.arc(0, 0, 3, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (pr.kind === "laser") {
+        // Tech Overwatch SMG plasma bolt
+        const ang = Math.atan2(pr.vy, pr.vx);
+        ctx.rotate(ang);
+        ctx.strokeStyle = pr.parried ? "rgba(86, 232, 255, 0.85)" : "rgba(255, 165, 66, 0.78)";
+        ctx.lineWidth = 7;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(10, 0);
+        ctx.lineTo(-28, 0);
+        ctx.stroke();
+
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(11, 0);
+        ctx.lineTo(-14, 0);
+        ctx.stroke();
+      } else if (pr.kind === "drone_bolt") {
+        // Tech Overwatch Recon Drone cyan plasma orb
+        const ang = Math.atan2(pr.vy, pr.vx);
+        ctx.rotate(ang);
+        ctx.strokeStyle = pr.parried ? "rgba(255, 225, 125, 0.8)" : "rgba(86, 232, 255, 0.75)";
+        ctx.lineWidth = 5;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(-26, 0);
+        ctx.stroke();
+
+        ctx.fillStyle = pr.parried ? "#ffe17d" : "#56e8ff";
+        ctx.strokeStyle = "#111622";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, 0, 7.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(2, -1, 3, 0, Math.PI * 2);
         ctx.fill();
       } else {
         const ang = Math.atan2(pr.vy, pr.vx);
